@@ -1,0 +1,8 @@
+test_causal_window_boundaries (test_temporal_neural.TemporalChecks) ... ok
+test_grouped_montage (test_temporal_neural.TemporalChecks) ... ok
+test_network_shape_and_receptive_field (test_temporal_neural.TemporalChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.038s
+
+OK

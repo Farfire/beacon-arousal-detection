@@ -1,0 +1,2 @@
+# In addition to the project's common requirements:
+torch==2.14.1
