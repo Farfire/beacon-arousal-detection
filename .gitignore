@@ -8,3 +8,11 @@ reports/**/cache/
 reports/**/*_predictions.csv
 reports/**/predictions_night_*.npz
 artifacts/
+.env
+.env.*
+.kaggle/
+.worktrees/
+.venv
+baseline/artifacts
+reports/**/cache
+beacon-biosignals-arousal-detection-challenge-2026 - kaggle rawr untouched data

@@ -13,3 +13,10 @@
 - Independent audit passed prediction coverage, labels, pooled/fold/night metrics and representative raw feature/context calculations. Main limitations recorded explicitly.
 - Fitted selected model on60k seconds from nights0–8, cutoff on night9; no refit. Wrote and checked145260-row submission. No new Kaggle upload.
 - Updated original Word CV project entry to two concise bullets; rendered/inspected all3 pages, reopened saved original. Prior source backed up in task work directory. Only project title/bullets changed.
+
+## Ongoing research and scheduled development
+- Created and verified private GitHub repository Farfire/beacon-arousal-detection; initial main commitf7e048b.
+- Added RULES.md and daily research workflow; independent idea branches, no automatic merges.
+- Rechecked all15 array headers, every sample finite, all281520 CSV/NPY labels and145260 testIDs exactly match;12channels at250Hz. Zero training arousal seconds coincide with58,620 annotated wake seconds.
+- Submitted contextual HGB model; Kaggle verified Success/publicF1 .60577, improving from .16500.
+- Three new isolated branches running multiscale normalization/offline context, CatBoost and a temporal convolution model.

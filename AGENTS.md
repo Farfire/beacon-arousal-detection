@@ -13,3 +13,5 @@
 - Limit each experiment to two CPU threads to allow parallel runs.
 - Log failures and unfinished ideas honestly. Do not claim tried techniques that were only proposed.
 - Download external models/data only after recording the source/license and checking compatibility.
+- Read RULES.md and reports/research_index.json before a daily research run. Follow branch-only experiment development; main receives registry/docs updates without automatic merges.
+- A standing daily run authorizes researched experiments and checked Kaggle predictions, subject to the live5/day quota and RULES.md.

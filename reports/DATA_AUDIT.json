@@ -1,0 +1,302 @@
+{
+  "status": "passed",
+  "recordings": [
+    {
+      "record": 0,
+      "split": "train",
+      "shape": [
+        12,
+        6165000
+      ],
+      "seconds": 24660,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 1611
+    },
+    {
+      "record": 1,
+      "split": "train",
+      "shape": [
+        12,
+        7207500
+      ],
+      "seconds": 28830,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 303
+    },
+    {
+      "record": 2,
+      "split": "train",
+      "shape": [
+        12,
+        8295000
+      ],
+      "seconds": 33180,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 1061
+    },
+    {
+      "record": 3,
+      "split": "train",
+      "shape": [
+        12,
+        5677500
+      ],
+      "seconds": 22710,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 740
+    },
+    {
+      "record": 4,
+      "split": "train",
+      "shape": [
+        12,
+        6945000
+      ],
+      "seconds": 27780,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 486
+    },
+    {
+      "record": 5,
+      "split": "train",
+      "shape": [
+        12,
+        7740000
+      ],
+      "seconds": 30960,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 899
+    },
+    {
+      "record": 6,
+      "split": "train",
+      "shape": [
+        12,
+        7297500
+      ],
+      "seconds": 29190,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 1237
+    },
+    {
+      "record": 7,
+      "split": "train",
+      "shape": [
+        12,
+        6885000
+      ],
+      "seconds": 27540,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 453
+    },
+    {
+      "record": 8,
+      "split": "train",
+      "shape": [
+        12,
+        7680000
+      ],
+      "seconds": 30720,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 767
+    },
+    {
+      "record": 9,
+      "split": "train",
+      "shape": [
+        12,
+        6487500
+      ],
+      "seconds": 25950,
+      "dtype": "float32",
+      "finite": true,
+      "arousal_seconds": 342
+    },
+    {
+      "record": 10,
+      "split": "test",
+      "shape": [
+        12,
+        6510000
+      ],
+      "seconds": 26040,
+      "dtype": "float32",
+      "finite": true
+    },
+    {
+      "record": 11,
+      "split": "test",
+      "shape": [
+        12,
+        6457500
+      ],
+      "seconds": 25830,
+      "dtype": "float32",
+      "finite": true
+    },
+    {
+      "record": 12,
+      "split": "test",
+      "shape": [
+        12,
+        7462500
+      ],
+      "seconds": 29850,
+      "dtype": "float32",
+      "finite": true
+    },
+    {
+      "record": 13,
+      "split": "test",
+      "shape": [
+        12,
+        6787500
+      ],
+      "seconds": 27150,
+      "dtype": "float32",
+      "finite": true
+    },
+    {
+      "record": 14,
+      "split": "test",
+      "shape": [
+        12,
+        9097500
+      ],
+      "seconds": 36390,
+      "dtype": "float32",
+      "finite": true
+    }
+  ],
+  "expected_channels": [
+    {
+      "cohort": "dodo",
+      "index": 0,
+      "name": "C3_M2",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 1,
+      "name": "C4_M1",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 2,
+      "name": "F3_F4",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 3,
+      "name": "F3_M2",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 4,
+      "name": "F3_O1",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 5,
+      "name": "F4_O2",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 6,
+      "name": "O1_M2",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 7,
+      "name": "O2_M1",
+      "type": "eeg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 8,
+      "name": "EOG1",
+      "type": "eog",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 9,
+      "name": "EOG2",
+      "type": "eog",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 10,
+      "name": "EMG",
+      "type": "emg",
+      "unit": "microvolt"
+    },
+    {
+      "cohort": "dodo",
+      "index": 11,
+      "name": "ECG",
+      "type": "ecg",
+      "unit": "microvolt"
+    }
+  ],
+  "walkthrough": "arousals-walkthrough-notebook.ipynb",
+  "notebook_sha256": "885194b8c81009e3b0e687ae9535c72e5e60e4648bfc42be8336754fe9ae67bb",
+  "labelled_seconds": 281520,
+  "test_seconds": 145260,
+  "stage_label_overlap": {
+    "-1": {
+      "seconds": 0,
+      "arousal_seconds": 0
+    },
+    "0": {
+      "seconds": 58620,
+      "arousal_seconds": 0
+    },
+    "1": {
+      "seconds": 12360,
+      "arousal_seconds": 824
+    },
+    "2": {
+      "seconds": 148200,
+      "arousal_seconds": 6028
+    },
+    "3": {
+      "seconds": 24090,
+      "arousal_seconds": 124
+    },
+    "4": {
+      "seconds": 38250,
+      "arousal_seconds": 923
+    }
+  },
+  "notes": [
+    "Loaded every provided signal channel and night; all samples finite.",
+    "Targets match NPY and CSV representations exactly.",
+    "Sleep stages are30-second annotations; wake-associated arousal seconds must be measured before hard masking.",
+    "Notebook loader shape(channels,samples),250Hz,1target/sec and record*100000+second match implementation."
+  ]
+}

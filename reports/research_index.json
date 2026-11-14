@@ -1,0 +1,269 @@
+{
+  "repository": "https://github.com/Farfire/beacon-arousal-detection",
+  "evaluation_protocol": "configs/cv.json",
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "updated_at": "2026-11-14T23:14:10.933258+01:00",
+  "reference_branch": "main",
+  "entries": [
+    {
+      "name": "hgb_enriched_stage_context",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/supervised/hgb_enriched_stage_context.json",
+      "pooled": {
+        "f1": 0.5800728872997318,
+        "precision": 0.6348585189644792,
+        "recall": 0.5339916445119636,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6644,
+        "average_precision": 0.643241515115121
+      },
+      "status": "complete"
+    },
+    {
+      "name": "hgb_combined_smooth5_context",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/wavelet_context/hgb_combined_smooth5_context.json",
+      "pooled": {
+        "f1": 0.5426997245179064,
+        "precision": 0.4544988464496283,
+        "recall": 0.6733763767565515,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 11703,
+        "average_precision": 0.651715218512864
+      },
+      "status": "complete"
+    },
+    {
+      "name": "hgb_combined_context",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/wavelet_context/hgb_combined_context.json",
+      "pooled": {
+        "f1": 0.5252912759306622,
+        "precision": 0.598510603853003,
+        "recall": 0.4680339283453602,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6177,
+        "average_precision": 0.5721643780947971
+      },
+      "status": "complete"
+    },
+    {
+      "name": "hgb_wavelet_context",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/wavelet_context/hgb_wavelet_context.json",
+      "pooled": {
+        "f1": 0.44571249902290316,
+        "precision": 0.5825500612995504,
+        "recall": 0.3609317635143689,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 4894,
+        "average_precision": 0.49924635905525405
+      },
+      "status": "complete"
+    },
+    {
+      "name": "hgb_enriched_stage",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/supervised/hgb_enriched_stage.json",
+      "pooled": {
+        "f1": 0.3636885540007176,
+        "precision": 0.41981444665341283,
+        "recall": 0.3208001012786429,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6036,
+        "average_precision": 0.47347602978004844
+      },
+      "status": "complete"
+    },
+    {
+      "name": "hgb_spectral_context",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/wavelet_context/hgb_spectral_context.json",
+      "pooled": {
+        "f1": 0.2817808112929497,
+        "precision": 0.203108402750601,
+        "recall": 0.4599316369160653,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 17887,
+        "average_precision": 0.3351295602205978
+      },
+      "status": "complete"
+    },
+    {
+      "name": "hgb72",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/supervised/hgb72.json",
+      "pooled": {
+        "f1": 0.212849564477045,
+        "precision": 0.22048846675712347,
+        "recall": 0.20572224332193947,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7370,
+        "average_precision": 0.14151414467866671
+      },
+      "status": "complete"
+    },
+    {
+      "name": "rf72",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/supervised/rf72.json",
+      "pooled": {
+        "f1": 0.18404819968440683,
+        "precision": 0.21231176567929835,
+        "recall": 0.16242562349664513,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6043,
+        "average_precision": 0.13881679809573838
+      },
+      "status": "complete"
+    },
+    {
+      "name": "autoencoder_context8",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/anomaly/autoencoder_context8/result.json",
+      "pooled": {
+        "f1": 0.15868766944644636,
+        "precision": 0.1088512241054614,
+        "recall": 0.2926952778832764,
+        "average_precision": 0.08408341294875082,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 21240
+      },
+      "status": "complete"
+    },
+    {
+      "name": "autoencoder_8",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/anomaly/autoencoder_8/result.json",
+      "pooled": {
+        "f1": 0.13839555568348638,
+        "precision": 0.08956113553386484,
+        "recall": 0.30434232181288773,
+        "average_precision": 0.08810908979140368,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 26842
+      },
+      "status": "complete"
+    },
+    {
+      "name": "dbscan_pca8",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/anomaly/dbscan_pca8/result.json",
+      "pooled": {
+        "f1": 0.11840517875533324,
+        "precision": 0.07712949474814076,
+        "recall": 0.25471578680845675,
+        "average_precision": 0.06870717193419208,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 26086
+      },
+      "status": "complete"
+    },
+    {
+      "name": "autoencoder_3",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/anomaly/autoencoder_3/result.json",
+      "pooled": {
+        "f1": 0.11625734393489588,
+        "precision": 0.06953066799106035,
+        "recall": 0.3544752500316496,
+        "average_precision": 0.08151663435719224,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 40270
+      },
+      "status": "complete"
+    },
+    {
+      "name": "all_positive",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/references/all_positive.json",
+      "pooled": {
+        "f1": 0.054585220735335276,
+        "precision": 0.028058397271952258,
+        "recall": 1.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 281520
+      },
+      "status": "complete"
+    },
+    {
+      "name": "random_prevalence",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/references/random_prevalence.json",
+      "pooled": {
+        "f1": 0.028352919231486664,
+        "precision": 0.02785923753665689,
+        "recall": 0.028864413216862894,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8184
+      },
+      "status": "complete"
+    },
+    {
+      "name": "all_negative",
+      "branch": "main",
+      "commit": "f7e048b",
+      "result_file": "reports/references/all_negative.json",
+      "pooled": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 0
+      },
+      "status": "complete"
+    }
+  ],
+  "active_ideas": [
+    {
+      "branch": "experiment/2026-11-14-multiscale",
+      "idea": "Per-night robust normalization, multiscale past/future context and fixed smoothing"
+    },
+    {
+      "branch": "experiment/2026-11-14-catboost",
+      "idea": "Stronger boosting on causal and offline features"
+    },
+    {
+      "branch": "experiment/2026-11-14-temporal",
+      "idea": "Small learned temporal convolution and pretrained feasibility audit"
+    }
+  ],
+  "public_champion": {
+    "filename": "submission_selected.csv",
+    "model": "hgb_enriched_stage_context",
+    "public_f1": 0.60577,
+    "rank_at_check": 8,
+    "previous_public_f1": 0.165,
+    "verified_at": "2026-11-14T23:14:10.933258+01:00"
+  },
+  "note": "Main indexes branch results without merging experiment code. Local F1 and public F1 use different data."
+}

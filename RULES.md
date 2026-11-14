@@ -1,0 +1,45 @@
+# Daily research and publishing rules
+
+Applies to all experiments and scheduled research. AGENTS.md remains the concise entry point.
+
+## GitHub workflow
+
+- Repository: private Farfire/beacon-arousal-detection. Never change it to public.
+- main holds the stable reference implementation, shared evaluation, documentation and global research registry.
+- New substantial ideas use experiment/YYYY-MM-DD-short-name branches and isolated worktrees. Multiple parameter runs belong in one idea branch, not one branch per setting.
+- Commit and push executable code, exact configs, aggregate metrics, sources and notes on each idea branch. Do not merge branches automatically.
+- After each completed idea, add a compact result to reports/research_index.json on main: branch, commit, script, settings/result paths, protocol hash, fold/pooled results, outcome and next step. Commit this index update directly on main.
+- Never commit raw signals, labels, feature caches, full prediction files, models, credentials, symlinks into local datasets, or environment folders. Use explicit file staging and inspect the staged list before every push.
+
+## Evaluation
+
+- Freeze configs/cv.json for this comparison series. It fixes whole-night fit/calibration/validation sets, seeds and uniform60k fitting sample. Use every validation second.
+- No labels from calibration or validation may enter feature fitting or classifier training. Choose cutoffs only on calibration nights. Never refit after calibration and pretend the cutoff has been validated for that changed model.
+- Use the shared201-quantile cutoff grid and >= decision convention. Independent feature construction within each night may use future signal samples for offline predictions, but must explicitly state that latency and whether full-night label-free normalization is used.
+- A different data fraction, evaluation split, sample scheme or metric defines a new protocol. Version it, rerun reference and champion, and keep it separate from historical comparisons.
+- Report pooled F1 and every fold/night, precision, recall, calibration cutoffs, fit rows, exact preprocessing, model settings/default versions, seed, runtime, source hash and warnings. Save predictions locally for audit.
+- Model selection already reused these nights; call scores exploratory development scores. Never describe them as untouched test performance or compare them directly with Kaggle F1.
+- Inspect convergence warnings. Count a failed install or failed fit as failed, not as a tested successful technique.
+
+## Research and data
+
+- Read primary papers, author repositories, official model cards and package docs; record exact links, access date and which tested idea they motivated.
+- Before pretrained weights or external data, check license, required channels/derivations, sampling rate, output resolution and overlap with competition nights. Do not treat unavailable channels as interchangeable. Log incompatibility; do not force an invalid comparison.
+- Verify loader against recordings.csv, channels.csv, targets_train.csv, sample.csv and supplied original walkthrough. Preserve all15 nights,12channels,250Hz, one target per second; identifier=record*100000+second.
+- Treat the supplied expert hypnogram as allowed input. Check labels before imposing wake masking; coarse sleep-stage epochs may overlap arousal seconds.
+- No paid compute, credential changes, dataset publication or contact with other teams without further authorization.
+
+## Kaggle submissions
+
+- User authorizes submissions to this competition as part of daily research. Read the live remaining quota and reset notice first. Maximum5 per Kaggle day, including manual submissions; local midnight may differ from reset.
+- Submit only distinct, documented candidates selected on local validation; do not tune thresholds against leaderboard feedback or fill quota with arbitrary variants.
+- Verify CSV columns identifier,target, all145260 expected unique IDs in sample order, finite0/1 targets, file hash and provenance. Do not upload raw data or labels.
+- Log local result and live public score separately in logs/submissions.jsonl, with timestamp/filename/hash/model commit/quota. Verify Success and leaderboard display before claiming publication. Do not overwrite historical submissions.
+- If login, CAPTCHA, quota, computer availability or competition closure prevents upload, retain the checked artifact and report the exact blocker. Do not bypass confirmations or silently switch accounts.
+
+## Daily execution
+
+- Schedule midnight Europe/Paris; run locally on this computer. Check for another active campaign to avoid overlapping training or duplicate submissions.
+- Inspect latest index, champion, failures and backlog first. Research, prerecord a bounded candidate plan, then implement3–5 useful candidates if resources permit.
+- Prioritize repeatable gains: preprocessing, normalization, spectral/wavelet changes, past/future context, sleep-stage interactions, temporal neural models, convergence, ensembles and eligible pretrained encoders.
+- Push experiment branches and main metadata, update progress/backlog, and report meaningful changes and blockers concisely. Do not claim0.81+ until measured. Do not modify the CV automatically.
