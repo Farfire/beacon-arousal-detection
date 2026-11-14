@@ -1,0 +1,44 @@
+{
+  "experiment_source_sha256": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+  "final_fit_source_sha256": "49f57f9623c1b6b55b8b28c3225377a98cf10505c02647f1712a7c29c82dffcc",
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "shared_evaluator_sha256": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+  "model_all_parameters_seed42": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 3.0,
+    "learning_rate": 0.065,
+    "loss": "log_loss",
+    "max_bins": 127,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 35,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.7.2"
+  },
+  "checks": {
+    "past_future_exclusion_and_boundaries_all_windows": "passed",
+    "robust_median_translation_invariance": "passed",
+    "constant_input_finite": "passed",
+    "grouped_dimension16": "passed",
+    "wake_gate_after_smoothing": "passed",
+    "class_probabilities_sum_to_one": "passed",
+    "source_compilation": "passed"
+  },
+  "normalization_scope": "Deterministic label-free adaptation per whole recording at fit and inference, not train-fitted global scaling."
+}

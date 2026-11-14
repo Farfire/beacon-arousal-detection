@@ -1,0 +1,40 @@
+{
+  "variant": "combined_smooth5",
+  "fit_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "calibration_records": [
+    9
+  ],
+  "fit_sample_seconds": 60000,
+  "seed": 42,
+  "refit_after_calibration": false,
+  "feature_count": 502,
+  "threshold": 0.29424873841145816,
+  "calibration_metrics": {
+    "f1": 0.7978142076502732,
+    "precision": 0.7487179487179487,
+    "recall": 0.8538011695906432,
+    "seconds": 25950,
+    "positive_seconds": 342,
+    "predicted_positive_seconds": 390,
+    "average_precision": 0.8923118464672362
+  },
+  "fit_indices_sha256": "db2494559d08ed305aa67553209aa41ba6a6035d3962c1165d35e45ae8fcbcc0",
+  "submission_rows": 145260,
+  "predicted_positive_seconds": 6457,
+  "submission_sha256": "e34d30dcaf02db0a5c535bce9287b6e273a3a0b64588e8cbe59f430b76479085",
+  "model_sha256": "cc09e1754e5b823dd8219a1b8fdbd18e365d2d006317972b6a94882ef9c35f1e",
+  "source_sha256": "49f57f9623c1b6b55b8b28c3225377a98cf10505c02647f1712a7c29c82dffcc",
+  "feature_model_source_sha256": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+  "runtime_seconds": 22.33,
+  "notes": "Full-night label-free median/IQR and future context used per record; calibration score is not outer-validation performance. No Kaggle upload."
+}

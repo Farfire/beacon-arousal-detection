@@ -1,0 +1,52 @@
+Prepared normalized 0 (24660, 382)
+Prepared normalized 1 (28830, 382)
+Prepared normalized 2 (33180, 382)
+Prepared normalized 3 (22710, 382)
+Prepared normalized 4 (27780, 382)
+Prepared normalized 5 (30960, 382)
+Prepared normalized 6 (29190, 382)
+Prepared normalized 7 (27540, 382)
+Prepared normalized 8 (30720, 382)
+Prepared normalized 9 (25950, 382)
+hgb_multiscale_normalized {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.7747121140392882, 'calibration_f1': 0.8078175895765473, 'elapsed_seconds': 14.32, 'f1': 0.6928199189345686, 'precision': 0.8035594358629953, 'recall': 0.6089058524173028, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 2978, 'average_precision': 0.7974870581773135}
+hgb_multiscale_normalized {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.31158570749130254, 'calibration_f1': 0.7759562841530054, 'elapsed_seconds': 17.67, 'f1': 0.6393682363264113, 'precision': 0.5020670647680294, 'recall': 0.8800322061191627, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 2177, 'average_precision': 0.8255770589347903}
+hgb_multiscale_normalized {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.2508391559832059, 'calibration_f1': 0.7595628415300546, 'elapsed_seconds': 15.86, 'f1': 0.7526525198938993, 'precision': 0.686838124054463, 'recall': 0.8324165749908324, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 3305, 'average_precision': 0.8431001599506913}
+Prepared combined 0 (24660, 502)
+Prepared combined 1 (28830, 502)
+Prepared combined 2 (33180, 502)
+Prepared combined 3 (22710, 502)
+Prepared combined 4 (27780, 502)
+Prepared combined 5 (30960, 502)
+Prepared combined 6 (29190, 502)
+Prepared combined 7 (27540, 502)
+Prepared combined 8 (30720, 502)
+Prepared combined 9 (25950, 502)
+hgb_multiscale_combined {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.7537433953434803, 'calibration_f1': 0.8104234527687296, 'elapsed_seconds': 25.26, 'f1': 0.701190646966002, 'precision': 0.8036829990134824, 'recall': 0.621882951653944, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 3041, 'average_precision': 0.8019917954089837}
+hgb_multiscale_combined {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.7225434763386446, 'calibration_f1': 0.770764119601329, 'elapsed_seconds': 24.06, 'f1': 0.734375, 'precision': 0.7132018209408194, 'recall': 0.7568438003220612, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 1318, 'average_precision': 0.8407246228580716}
+hgb_multiscale_combined {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.2915881079349003, 'calibration_f1': 0.773224043715847, 'elapsed_seconds': 22.22, 'f1': 0.7648870636550308, 'precision': 0.7170356111645814, 'recall': 0.8195819581958196, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 3117, 'average_precision': 0.8503248789765387}
+Prepared combined_smooth5 0 (24660, 502)
+Prepared combined_smooth5 1 (28830, 502)
+Prepared combined_smooth5 2 (33180, 502)
+Prepared combined_smooth5 3 (22710, 502)
+Prepared combined_smooth5 4 (27780, 502)
+Prepared combined_smooth5 5 (30960, 502)
+Prepared combined_smooth5 6 (29190, 502)
+Prepared combined_smooth5 7 (27540, 502)
+Prepared combined_smooth5 8 (30720, 502)
+Prepared combined_smooth5 9 (25950, 502)
+hgb_multiscale_combined_smooth5 {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.5848183117413448, 'calibration_f1': 0.8351791530944626, 'elapsed_seconds': 27.46, 'f1': 0.7230948225712623, 'precision': 0.8438560760353021, 'recall': 0.6325699745547074, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 2946, 'average_precision': 0.8393459110410727}
+hgb_multiscale_combined_smooth5 {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.574881645269529, 'calibration_f1': 0.7973421926910299, 'elapsed_seconds': 26.61, 'f1': 0.7553784860557768, 'precision': 0.7476340694006309, 'recall': 0.7632850241545893, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 1268, 'average_precision': 0.8439346301369666}
+hgb_multiscale_combined_smooth5 {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.5620731283487957, 'calibration_f1': 0.7973421926910299, 'elapsed_seconds': 22.06, 'f1': 0.7651438921312135, 'precision': 0.8479036574487065, 'recall': 0.6971030436376972, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 2242, 'average_precision': 0.8596363240854135}
+Prepared combined_smooth5_wakegate 0 (24660, 502)
+Prepared combined_smooth5_wakegate 1 (28830, 502)
+Prepared combined_smooth5_wakegate 2 (33180, 502)
+Prepared combined_smooth5_wakegate 3 (22710, 502)
+Prepared combined_smooth5_wakegate 4 (27780, 502)
+Prepared combined_smooth5_wakegate 5 (30960, 502)
+Prepared combined_smooth5_wakegate 6 (29190, 502)
+Prepared combined_smooth5_wakegate 7 (27540, 502)
+Prepared combined_smooth5_wakegate 8 (30720, 502)
+Prepared combined_smooth5_wakegate 9 (25950, 502)
+hgb_multiscale_combined_smooth5_wakegate {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.5848183117413448, 'calibration_f1': 0.8351791530944626, 'elapsed_seconds': 20.27, 'f1': 0.7230948225712623, 'precision': 0.8438560760353021, 'recall': 0.6325699745547074, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 2946, 'average_precision': 0.8399598591012957}
+hgb_multiscale_combined_smooth5_wakegate {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.574881645269529, 'calibration_f1': 0.7973421926910299, 'elapsed_seconds': 19.99, 'f1': 0.7553784860557768, 'precision': 0.7476340694006309, 'recall': 0.7632850241545893, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 1268, 'average_precision': 0.8445544976789049}
+hgb_multiscale_combined_smooth5_wakegate {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.5620731283487957, 'calibration_f1': 0.7973421926910299, 'elapsed_seconds': 19.2, 'f1': 0.7651438921312135, 'precision': 0.8479036574487065, 'recall': 0.6971030436376972, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 2242, 'average_precision': 0.8611091236130305}
