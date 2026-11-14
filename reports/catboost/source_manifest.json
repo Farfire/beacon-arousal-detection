@@ -1,0 +1,15 @@
+{
+  "source_hashes": {
+    "experiments/catboost_round2.py": "8cc5f19a3cbfcfc8db6b395aa4ff2da4506bf2d9c01d82a4d190d5a7deeedd00",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+    "configs/cv.json": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15"
+  },
+  "package": "catboost==1.2.10",
+  "license": "Apache-2.0",
+  "installation_source": "official PyPI catboost package",
+  "documentation": [
+    "https://catboost.ai/docs/en/concepts/python-reference_catboostclassifier",
+    "https://catboost.ai/docs/en/references/training-parameters/common"
+  ]
+}

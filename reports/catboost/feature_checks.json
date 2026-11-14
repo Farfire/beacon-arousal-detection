@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checks": [
+    "526 finite features per second",
+    "366 base columns unchanged",
+    "centered11 window matches direct \u00b15 mean",
+    "centered31 window matches direct \u00b115 mean",
+    "short-window difference exact"
+  ]
+}

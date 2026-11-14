@@ -1,0 +1,344 @@
+{
+  "name": "catboost_context_d6",
+  "params": {
+    "estimator": {
+      "iterations": 400,
+      "learning_rate": 0.08,
+      "depth": 6,
+      "l2_leaf_reg": 5.0,
+      "loss_function": "Logloss",
+      "border_count": 64,
+      "thread_count": 2,
+      "random_seed": 42,
+      "use_best_model": false,
+      "verbose": false,
+      "auto_class_weights": "Balanced",
+      "random_strength": 1.0,
+      "allow_writing_files": false,
+      "task_type": "CPU",
+      "bootstrap_type": "Bernoulli",
+      "subsample": 0.8
+    },
+    "base_features": {
+      "amplitude": [
+        "log1p_std",
+        "log1p_rms",
+        "log1p_peak_to_peak",
+        "log1p_mean_absolute_first_difference"
+      ],
+      "frequency": {
+        "relative_power_bands_hz": [
+          [
+            0.5,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            30
+          ],
+          [
+            30,
+            45
+          ]
+        ],
+        "transform": "log10(relative_power + 1e-6)",
+        "window": "250 samples (1 second), channelwise demean, Hann taper, FFT"
+      },
+      "stage": "one-hot expert hypnogram stages -1,0,1,2,3,4; repeated across each 30-second epoch",
+      "context": "past 30-second mean and current-minus-past for every channel measurement; first observed second padded before recording start; no labels used",
+      "sampling_hz": 250
+    },
+    "causal_context_seconds": 30,
+    "feature_count": 366,
+    "offline_context": {
+      "enabled": false,
+      "window_width_seconds": [],
+      "summary_measurements": 0,
+      "summary_spec": "EEG mean10/std10, EOG mean10, EMG10; centered means and deviations; nearest boundary",
+      "future_signals_allowed": "Full test recordings are available; labels never used in feature extraction"
+    },
+    "versions": {
+      "catboost": "1.2.10",
+      "numpy": "2.2.6",
+      "python": "3.10.11"
+    },
+    "source_sha256": "8cc5f19a3cbfcfc8db6b395aa4ff2da4506bf2d9c01d82a4d190d5a7deeedd00",
+    "sources": [
+      "https://catboost.ai/docs/en/concepts/python-reference_catboostclassifier",
+      "https://catboost.ai/docs/en/references/training-parameters/common"
+    ]
+  },
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "status": "complete",
+  "feature_count": 366,
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.8836331860774328,
+      "calibration_f1": 0.6671490593342981,
+      "elapsed_seconds": 15.0,
+      "f1": 0.590625,
+      "precision": 0.7651821862348178,
+      "recall": 0.48091603053435117,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 2470,
+      "average_precision": 0.7047615102117658
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.7517858938082485,
+      "calibration_f1": 0.6644518272425249,
+      "elapsed_seconds": 14.53,
+      "f1": 0.6324225865209472,
+      "precision": 0.5775116433799069,
+      "recall": 0.6988727858293076,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 1503,
+      "average_precision": 0.7113529549316114
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.8308780606288884,
+      "calibration_f1": 0.6677740863787376,
+      "elapsed_seconds": 17.23,
+      "f1": 0.546960210058574,
+      "precision": 0.6088129496402878,
+      "recall": 0.4965163182984965,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 2224,
+      "average_precision": 0.5819150877673872
+    }
+  ],
+  "pooled": {
+    "f1": 0.583427922814983,
+    "precision": 0.6635468775213813,
+    "recall": 0.520572224332194,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 6197,
+    "average_precision": 0.6575928819347855
+  },
+  "per_night": {
+    "0": {
+      "f1": 0.6780354706684857,
+      "precision": 0.7524602573807722,
+      "recall": 0.617008069522036,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 1321,
+      "average_precision": 0.7700700116167152
+    },
+    "1": {
+      "f1": 0.7283950617283951,
+      "precision": 0.6840579710144927,
+      "recall": 0.7788778877887789,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 345,
+      "average_precision": 0.8258167092809341
+    },
+    "2": {
+      "f1": 0.46124941286989196,
+      "precision": 0.4597378277153558,
+      "recall": 0.46277097078228085,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 1068,
+      "average_precision": 0.43358400864983315
+    },
+    "3": {
+      "f1": 0.4142857142857143,
+      "precision": 0.8458333333333333,
+      "recall": 0.2743243243243243,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 240,
+      "average_precision": 0.6366886112089476
+    },
+    "4": {
+      "f1": 0.4979114452798663,
+      "precision": 0.4191279887482419,
+      "recall": 0.6131687242798354,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 711,
+      "average_precision": 0.49390029276864744
+    },
+    "5": {
+      "f1": 0.6250939143501127,
+      "precision": 0.9629629629629629,
+      "recall": 0.46273637374860954,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 432,
+      "average_precision": 0.8793620299947504
+    },
+    "6": {
+      "f1": 0.5364583333333334,
+      "precision": 0.7540263543191801,
+      "recall": 0.41632983023443815,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 683,
+      "average_precision": 0.6607781948224929
+    },
+    "7": {
+      "f1": 0.7422222222222222,
+      "precision": 0.7472035794183445,
+      "recall": 0.7373068432671082,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 447,
+      "average_precision": 0.8159100614953434
+    },
+    "8": {
+      "f1": 0.5995975855130785,
+      "precision": 0.6174033149171271,
+      "recall": 0.5827900912646675,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 724,
+      "average_precision": 0.650870886832942
+    },
+    "9": {
+      "f1": 0.6267605633802817,
+      "precision": 0.7876106194690266,
+      "recall": 0.52046783625731,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 226,
+      "average_precision": 0.7239143140765629
+    }
+  },
+  "elapsed_seconds": 48.16,
+  "source_sha256": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8"
+}
