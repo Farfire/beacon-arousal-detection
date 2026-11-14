@@ -1,0 +1,347 @@
+{
+  "name": "dbscan_pca8",
+  "family": "semi-supervised anomaly detection",
+  "params": {
+    "kind": "dbscan",
+    "pca_components": 8,
+    "min_samples": 15,
+    "eps_k_distance_quantile": 0.9,
+    "max_normal_fit_seconds": 6000
+  },
+  "cv_config": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "feature_settings": {
+    "source": "baseline",
+    "context_definition": "if context_changes: 48 current-minus-preceding30s features; log1p(std), log1p(range), peak_frequency, mean_frequency for12 channels; pad beginning with first second",
+    "scaler": "StandardScaler fit on normal training sample",
+    "clip_scaled": [
+      -8,
+      8
+    ]
+  },
+  "score_definition": "distance to nearest fitted DBSCAN core point divided by fit-only eps",
+  "calibration": {
+    "grid": "201 quantiles linspace(0,1,201) of calibration scores",
+    "prediction": "score >= threshold",
+    "selection": "maximum calibration F1"
+  },
+  "pooled": {
+    "f1": 0.11840517875533324,
+    "precision": 0.07712949474814076,
+    "recall": 0.25471578680845675,
+    "average_precision": 0.06870717193419208,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 26086
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "fit_normal_rows": 6000,
+      "threshold": 1.8638380876930711,
+      "calibration_f1": 0.21788040260509178,
+      "fit_details": {
+        "eps": 1.8310248768099218,
+        "core_points": 5400,
+        "fit_noise_fraction": 0.05266666666666667,
+        "clusters": 1,
+        "pca_explained_variance": 0.7342116832733154
+      },
+      "elapsed_seconds": 1.9,
+      "f1": 0.12288025045656144,
+      "precision": 0.12607066381156318,
+      "recall": 0.11984732824427481,
+      "average_precision": 0.09067121838492234,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 3736
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "fit_normal_rows": 6000,
+      "threshold": 0.8753620933181488,
+      "calibration_f1": 0.09752198241406874,
+      "fit_details": {
+        "eps": 1.9084541152203853,
+        "core_points": 5400,
+        "fit_noise_fraction": 0.043166666666666666,
+        "clusters": 2,
+        "pca_explained_variance": 0.7105469703674316
+      },
+      "elapsed_seconds": 1.6,
+      "f1": 0.09687152612355089,
+      "precision": 0.06033630069238378,
+      "recall": 0.24557165861513688,
+      "average_precision": 0.041609078827386736,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 5055
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "fit_normal_rows": 6000,
+      "threshold": 1.0189166641948346,
+      "calibration_f1": 0.10198675496688742,
+      "fit_details": {
+        "eps": 1.682788697644598,
+        "core_points": 5400,
+        "fit_noise_fraction": 0.0545,
+        "clusters": 1,
+        "pca_explained_variance": 0.6992026567459106
+      },
+      "elapsed_seconds": 1.88,
+      "f1": 0.12346418939166916,
+      "precision": 0.07146574154379878,
+      "recall": 0.45324532453245325,
+      "average_precision": 0.07121302889538338,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 17295
+    }
+  ],
+  "per_night": [
+    {
+      "record": 0,
+      "fold": 0,
+      "f1": 0.18484555984555984,
+      "precision": 0.1512041058033952,
+      "recall": 0.2377405338299193,
+      "average_precision": 0.1368678162763712,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 2533
+    },
+    {
+      "record": 3,
+      "fold": 0,
+      "f1": 0.041060735671514116,
+      "precision": 0.055944055944055944,
+      "recall": 0.032432432432432434,
+      "average_precision": 0.04986376132753118,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 429
+    },
+    {
+      "record": 6,
+      "fold": 0,
+      "f1": 0.059163987138263666,
+      "precision": 0.14465408805031446,
+      "recall": 0.037186742118027485,
+      "average_precision": 0.12406462136676094,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 318
+    },
+    {
+      "record": 9,
+      "fold": 0,
+      "f1": 0.045112781954887216,
+      "precision": 0.039473684210526314,
+      "recall": 0.05263157894736842,
+      "average_precision": 0.025886201499830036,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 456
+    },
+    {
+      "record": 1,
+      "fold": 1,
+      "f1": 0.1771058315334773,
+      "precision": 0.1132596685082873,
+      "recall": 0.40594059405940597,
+      "average_precision": 0.09221877443327992,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 1086
+    },
+    {
+      "record": 4,
+      "fold": 1,
+      "f1": 0.010299625468164793,
+      "precision": 0.006666666666666667,
+      "recall": 0.02263374485596708,
+      "average_precision": 0.01985937972908523,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 1650
+    },
+    {
+      "record": 7,
+      "fold": 1,
+      "f1": 0.12337662337662338,
+      "precision": 0.07373868046571798,
+      "recall": 0.37748344370860926,
+      "average_precision": 0.06331096631040264,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 2319
+    },
+    {
+      "record": 2,
+      "fold": 2,
+      "f1": 0.11431991620529702,
+      "precision": 0.06794734969761651,
+      "recall": 0.3600377002827521,
+      "average_precision": 0.06098564408768679,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 5622
+    },
+    {
+      "record": 5,
+      "fold": 2,
+      "f1": 0.0986737400530504,
+      "precision": 0.05601566029212468,
+      "recall": 0.41379310344827586,
+      "average_precision": 0.06188582698125556,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 6641
+    },
+    {
+      "record": 8,
+      "fold": 2,
+      "f1": 0.16623555785480254,
+      "precision": 0.09578696343402225,
+      "recall": 0.6284224250325945,
+      "average_precision": 0.1382813428380041,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 5032
+    }
+  ],
+  "elapsed_seconds": 5.61,
+  "source_sha256": "467f4a65c1223973437903c9ed64e24a85722b8a7664536e2309858d184cf715",
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2"
+  },
+  "warnings": [],
+  "limitations": [
+    "Normal class labels are used for fit selection, so this is semi-supervised, not fully unsupervised.",
+    "Fit sample cap differs by detector; compare as bounded exploratory experiments.",
+    "Anomalies include artifacts and sleep stage transitions, not only arousals.",
+    "Pooled average precision mixes raw fold-specific score scales; use fold AP for interpretation.",
+    "Baseline feature variants have no temporal context; context_changes uses only earlier seconds within each separate night."
+  ],
+  "verification": {
+    "all_ten_nights_once": true,
+    "predictions_match_saved_thresholds": true,
+    "pooled_f1_recomputed": true,
+    "target_arrays_match_raw": true
+  }
+}

@@ -1,0 +1,15 @@
+# Project rules (all files)
+
+- Keep replies concise; define unfamiliar metrics and terms.
+- Preserve original competition data and baseline history. Never publish raw data.
+- Split by entire recording/night, never randomly by neighbouring seconds.
+- Fit preprocessing, normalisation, dimensionality reduction and models on fit nights only.
+- Select thresholds and postprocessing using calibration nights only; never outer validation or Kaggle scores.
+- Use configs/cv.json for every directly comparable experiment; report deviations explicitly.
+- Record seeds, exact estimator and feature settings, fit/calibration/validation nights, runtime and versions.
+- Save per-night predictions and pooled/fold/per-night F1, precision and recall. Never average fold scores and call that pooled F1.
+- Keep output files and caches excluded from git; scripts go in experiments/, reusable code in src/beacon/.
+- Agents own separate scripts and result directories; do not modify another agent's files or shared utilities without coordination.
+- Limit each experiment to two CPU threads to allow parallel runs.
+- Log failures and unfinished ideas honestly. Do not claim tried techniques that were only proposed.
+- Download external models/data only after recording the source/license and checking compatibility.

@@ -1,0 +1,15 @@
+# Progress log
+
+## 2026-11-14 — experiment campaign
+- User requested independent subagents, cross-validation, precise parameter logs and project rules.
+- Preserved existing raw data, first baseline and Kaggle result (public F1 0.16500).
+- Created TODO.md, AGENTS.md, configs/cv.json and src/experiments/reports/logs/tests layout.
+- Fixed evaluation protocol: three folds by whole night, separate calibration night for thresholds, at most 60,000 uniformly sampled fit seconds per fold. Validation uses every second and all ten labelled nights once.
+- Explicit requested anomaly experiments: autoencoder and DBSCAN.
+
+- Completed three reference, four supervised, four wavelet/context and four anomaly configurations (15 total; 12 trained variants).
+- Aligned anomaly cutoff grid and >= convention to the shared evaluator, then reran all four; final log is reports/anomaly/run_aligned.log. Pre-alignment results retained for provenance.
+- Winner: hgb_enriched_stage_context, pooled F1 0.5800728872997318 (rounded0.58007); foldF1 .576495/.634164/.556564.
+- Independent audit passed prediction coverage, labels, pooled/fold/night metrics and representative raw feature/context calculations. Main limitations recorded explicitly.
+- Fitted selected model on60k seconds from nights0–8, cutoff on night9; no refit. Wrote and checked145260-row submission. No new Kaggle upload.
+- Updated original Word CV project entry to two concise bullets; rendered/inspected all3 pages, reopened saved original. Prior source backed up in task work directory. Only project title/bullets changed.

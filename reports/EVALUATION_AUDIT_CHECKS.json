@@ -1,0 +1,148 @@
+{
+  "metric_checks": [
+    "hgb72",
+    "hgb_enriched_stage",
+    "hgb_enriched_stage_context",
+    "rf72",
+    "hgb_combined_smooth5_context",
+    "hgb_wavelet_context",
+    "hgb_spectral_context",
+    "hgb_combined_context",
+    "all_positive",
+    "random_prevalence",
+    "all_negative"
+  ],
+  "cache_checks": [
+    {
+      "record": 0,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        12330,
+        24659
+      ]
+    },
+    {
+      "record": 1,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        14415,
+        28829
+      ]
+    },
+    {
+      "record": 2,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        16590,
+        33179
+      ]
+    },
+    {
+      "record": 3,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        11355,
+        22709
+      ]
+    },
+    {
+      "record": 4,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        13890,
+        27779
+      ]
+    },
+    {
+      "record": 5,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        15480,
+        30959
+      ]
+    },
+    {
+      "record": 6,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        14595,
+        29189
+      ]
+    },
+    {
+      "record": 7,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        13770,
+        27539
+      ]
+    },
+    {
+      "record": 8,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        15360,
+        30719
+      ]
+    },
+    {
+      "record": 9,
+      "seconds_checked": [
+        0,
+        1,
+        29,
+        30,
+        31,
+        1000,
+        12975,
+        25949
+      ]
+    }
+  ],
+  "warnings": []
+}

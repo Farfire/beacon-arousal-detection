@@ -1,0 +1,10 @@
+[project]
+name = "beacon-arousal"
+version = "0.1.0"
+description = "Reproducible sleep arousal experiments with night-separated validation"
+requires-python = ">=3.10"
+dependencies = ["numpy==2.2.6", "pandas==2.3.3", "scipy==1.13.1", "scikit-learn==1.7.2", "joblib==1.6.0", "threadpoolctl==3.8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

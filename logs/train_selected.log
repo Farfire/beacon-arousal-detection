@@ -1,0 +1,139 @@
+Fit nights [0, 1, 2, 3, 4, 5, 6, 7, 8]; calibration only [9]; threshold 0.7966255647703185
+Enriched features record 10, context=False: (26040, 126)
+Predicted test night 10: 26040 seconds
+Enriched features record 11, context=False: (25830, 126)
+Predicted test night 11: 25830 seconds
+Enriched features record 12, context=False: (29850, 126)
+Predicted test night 12: 29850 seconds
+Enriched features record 13, context=False: (27150, 126)
+Predicted test night 13: 27150 seconds
+Enriched features record 14, context=False: (36390, 126)
+Predicted test night 14: 36390 seconds
+{
+  "name": "hgb_enriched_stage_context",
+  "status": "ready_not_uploaded",
+  "fit_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "calibration_records": [
+    9
+  ],
+  "test_records": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "refit_after_calibration": false,
+  "protocol_note": "Fit on a uniform 60,000-second sample from nights 0\u20138. Night 9 is exclusively held out for cutoff calibration; model is NOT refitted afterwards. Calibration score is not independent validation.",
+  "seed": 42,
+  "fit_sample_seconds": 60000,
+  "available_fit_seconds": 255570,
+  "fit_sample_indices_sha256": "db2494559d08ed305aa67553209aa41ba6a6035d3962c1165d35e45ae8fcbcc0",
+  "threshold": 0.7966255647703185,
+  "threshold_candidates": "201 empirical calibration-score quantiles; maximize calibration F1",
+  "feature_spec": {
+    "amplitude": [
+      "log1p_std",
+      "log1p_rms",
+      "log1p_peak_to_peak",
+      "log1p_mean_absolute_first_difference"
+    ],
+    "frequency": {
+      "relative_power_bands_hz": [
+        [
+          0.5,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          30,
+          45
+        ]
+      ],
+      "transform": "log10(relative_power + 1e-6)",
+      "window": "250 samples (1 second), channelwise demean, Hann taper, FFT"
+    },
+    "stage": "one-hot expert hypnogram stages -1,0,1,2,3,4; repeated across each 30-second epoch",
+    "context": "past 30-second mean and current-minus-past for every channel measurement; first observed second padded before recording start; no labels used",
+    "sampling_hz": 250
+  },
+  "context_enabled": true,
+  "feature_count": 366,
+  "estimator_parameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 150,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 30,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threads": 2,
+  "calibration_metrics": {
+    "f1": 0.6411960132890365,
+    "precision": 0.7423076923076923,
+    "recall": 0.564327485380117,
+    "seconds": 25950,
+    "positive_seconds": 342,
+    "predicted_positive_seconds": 260,
+    "average_precision": 0.7063200890880683
+  },
+  "submission_rows": 145260,
+  "predicted_arousal_seconds": 3719,
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.7.2",
+    "joblib": "1.6.0"
+  },
+  "sha256": {
+    "model.joblib": "283cf62868616623769da9ab13ec8a7192d7485da8e575c3afaafdf7f0de7563",
+    "submission_selected.csv": "48eb747f40130de42938eaf8e174f8de2819a2515e9447da4fe43b38110aab0e",
+    "fit_sample_indices.npy": "ca9fb9d81f5742b7bc8e7b44b069604fc42831d9dccfb9c3b9da490237168672",
+    "experiments/train_selected.py": "667446cba06ee8e3b3f2943233a534ff3954cee12807e1cfd3d30b2b7673d5e4",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8"
+  },
+  "elapsed_seconds": 18.51
+}

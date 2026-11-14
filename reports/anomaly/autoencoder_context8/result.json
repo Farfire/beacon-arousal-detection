@@ -1,0 +1,437 @@
+{
+  "name": "autoencoder_context8",
+  "family": "semi-supervised anomaly detection",
+  "params": {
+    "kind": "autoencoder",
+    "feature_set": "context_changes",
+    "hidden_layer_sizes": [
+      32,
+      8,
+      32
+    ],
+    "alpha": 0.001,
+    "batch_size": 256,
+    "learning_rate_init": 0.001,
+    "max_iter": 35,
+    "max_normal_fit_seconds": 20000
+  },
+  "cv_config": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "feature_settings": {
+    "source": "context_changes",
+    "context_definition": "if context_changes: 48 current-minus-preceding30s features; log1p(std), log1p(range), peak_frequency, mean_frequency for12 channels; pad beginning with first second",
+    "scaler": "StandardScaler fit on normal training sample",
+    "clip_scaled": [
+      -8,
+      8
+    ]
+  },
+  "score_definition": "mean squared feature reconstruction error",
+  "calibration": {
+    "grid": "201 quantiles linspace(0,1,201) of calibration scores",
+    "prediction": "score >= threshold",
+    "selection": "maximum calibration F1"
+  },
+  "pooled": {
+    "f1": 0.15868766944644636,
+    "precision": 0.1088512241054614,
+    "recall": 0.2926952778832764,
+    "average_precision": 0.08408341294875082,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 21240
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "fit_normal_rows": 20000,
+      "threshold": 0.6020180869102478,
+      "calibration_f1": 0.21195973949082297,
+      "fit_details": {
+        "iterations": 35,
+        "final_loss": 0.15330806529521943,
+        "estimator_parameters": {
+          "activation": "relu",
+          "alpha": 0.001,
+          "batch_size": 256,
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": false,
+          "epsilon": 1e-08,
+          "hidden_layer_sizes": [
+            32,
+            8,
+            32
+          ],
+          "learning_rate": "constant",
+          "learning_rate_init": 0.001,
+          "loss": "squared_error",
+          "max_fun": 15000,
+          "max_iter": 35,
+          "momentum": 0.9,
+          "n_iter_no_change": 8,
+          "nesterovs_momentum": true,
+          "power_t": 0.5,
+          "random_state": 42,
+          "shuffle": true,
+          "solver": "adam",
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": false,
+          "warm_start": false
+        }
+      },
+      "elapsed_seconds": 2.05,
+      "f1": 0.17303205206926195,
+      "precision": 0.11403366785367433,
+      "recall": 0.35852417302798983,
+      "average_precision": 0.0988922133483778,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 12356
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "fit_normal_rows": 20000,
+      "threshold": 0.7473563221097008,
+      "calibration_f1": 0.12450331125827814,
+      "fit_details": {
+        "iterations": 35,
+        "final_loss": 0.15778012959957122,
+        "estimator_parameters": {
+          "activation": "relu",
+          "alpha": 0.001,
+          "batch_size": 256,
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": false,
+          "epsilon": 1e-08,
+          "hidden_layer_sizes": [
+            32,
+            8,
+            32
+          ],
+          "learning_rate": "constant",
+          "learning_rate_init": 0.001,
+          "loss": "squared_error",
+          "max_fun": 15000,
+          "max_iter": 35,
+          "momentum": 0.9,
+          "n_iter_no_change": 8,
+          "nesterovs_momentum": true,
+          "power_t": 0.5,
+          "random_state": 43,
+          "shuffle": true,
+          "solver": "adam",
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": false,
+          "warm_start": false
+        }
+      },
+      "elapsed_seconds": 1.68,
+      "f1": 0.14772401946750643,
+      "precision": 0.11461572634384717,
+      "recall": 0.20772946859903382,
+      "average_precision": 0.06998378265950339,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 2251
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "fit_normal_rows": 20000,
+      "threshold": 0.8644218516349794,
+      "calibration_f1": 0.1246376811594203,
+      "fit_details": {
+        "iterations": 35,
+        "final_loss": 0.15482338087558747,
+        "estimator_parameters": {
+          "activation": "relu",
+          "alpha": 0.001,
+          "batch_size": 256,
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": false,
+          "epsilon": 1e-08,
+          "hidden_layer_sizes": [
+            32,
+            8,
+            32
+          ],
+          "learning_rate": "constant",
+          "learning_rate_init": 0.001,
+          "loss": "squared_error",
+          "max_fun": 15000,
+          "max_iter": 35,
+          "momentum": 0.9,
+          "n_iter_no_change": 8,
+          "nesterovs_momentum": true,
+          "power_t": 0.5,
+          "random_state": 44,
+          "shuffle": true,
+          "solver": "adam",
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": false,
+          "warm_start": false
+        }
+      },
+      "elapsed_seconds": 1.71,
+      "f1": 0.13782051282051283,
+      "precision": 0.09724106739032112,
+      "recall": 0.23652365236523654,
+      "average_precision": 0.07857104862293186,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 6633
+    }
+  ],
+  "per_night": [
+    {
+      "record": 0,
+      "fold": 0,
+      "f1": 0.21516960256223613,
+      "precision": 0.1405477367820464,
+      "recall": 0.4587212911235258,
+      "average_precision": 0.13284329679388457,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 5258
+    },
+    {
+      "record": 3,
+      "fold": 0,
+      "f1": 0.14998636487592037,
+      "precision": 0.09395285275025624,
+      "recall": 0.3716216216216216,
+      "average_precision": 0.08325278605478448,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 2927
+    },
+    {
+      "record": 6,
+      "fold": 0,
+      "f1": 0.1589213998852553,
+      "precision": 0.1231658514895509,
+      "recall": 0.22392886014551333,
+      "average_precision": 0.0986652795692168,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 2249
+    },
+    {
+      "record": 9,
+      "fold": 0,
+      "f1": 0.10424028268551237,
+      "precision": 0.061394380853277836,
+      "recall": 0.34502923976608185,
+      "average_precision": 0.05074741944649903,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 1922
+    },
+    {
+      "record": 1,
+      "fold": 1,
+      "f1": 0.15061295971978983,
+      "precision": 0.10250297973778308,
+      "recall": 0.2838283828382838,
+      "average_precision": 0.07034959387958903,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 839
+    },
+    {
+      "record": 4,
+      "fold": 1,
+      "f1": 0.029081295439524125,
+      "precision": 0.021421616358325218,
+      "recall": 0.04526748971193416,
+      "average_precision": 0.02528057310067897,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 1027
+    },
+    {
+      "record": 7,
+      "fold": 1,
+      "f1": 0.35799522673031026,
+      "precision": 0.38961038961038963,
+      "recall": 0.33112582781456956,
+      "average_precision": 0.2720443106390011,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 385
+    },
+    {
+      "record": 2,
+      "fold": 2,
+      "f1": 0.21104536489151873,
+      "precision": 0.22130299896587383,
+      "recall": 0.20169651272384542,
+      "average_precision": 0.15348369463187095,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 967
+    },
+    {
+      "record": 5,
+      "fold": 2,
+      "f1": 0.1150088098670511,
+      "precision": 0.06717814371257486,
+      "recall": 0.39933259176863184,
+      "average_precision": 0.06436760331161051,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 5344
+    },
+    {
+      "record": 8,
+      "fold": 2,
+      "f1": 0.1322314049586777,
+      "precision": 0.2236024844720497,
+      "recall": 0.0938722294654498,
+      "average_precision": 0.10985525811675649,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 322
+    }
+  ],
+  "elapsed_seconds": 5.63,
+  "source_sha256": "467f4a65c1223973437903c9ed64e24a85722b8a7664536e2309858d184cf715",
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2"
+  },
+  "warnings": [
+    "Stochastic Optimizer: Maximum iterations (35) reached and the optimization hasn't converged yet."
+  ],
+  "limitations": [
+    "Normal class labels are used for fit selection, so this is semi-supervised, not fully unsupervised.",
+    "Fit sample cap differs by detector; compare as bounded exploratory experiments.",
+    "Anomalies include artifacts and sleep stage transitions, not only arousals.",
+    "Pooled average precision mixes raw fold-specific score scales; use fold AP for interpretation.",
+    "Baseline feature variants have no temporal context; context_changes uses only earlier seconds within each separate night."
+  ],
+  "verification": {
+    "all_ten_nights_once": true,
+    "predictions_match_saved_thresholds": true,
+    "pooled_f1_recomputed": true,
+    "target_arrays_match_raw": true
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "autoencoder_3",
+    "pooled": {
+      "f1": 0.11625734393489588,
+      "precision": 0.06953066799106035,
+      "recall": 0.3544752500316496,
+      "average_precision": 0.08151663435719224,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 40270
+    },
+    "elapsed_seconds": 5.3
+  },
+  {
+    "name": "autoencoder_8",
+    "pooled": {
+      "f1": 0.13839555568348638,
+      "precision": 0.08956113553386484,
+      "recall": 0.30434232181288773,
+      "average_precision": 0.08810908979140368,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 26842
+    },
+    "elapsed_seconds": 5.3
+  },
+  {
+    "name": "autoencoder_context8",
+    "pooled": {
+      "f1": 0.15868766944644636,
+      "precision": 0.1088512241054614,
+      "recall": 0.2926952778832764,
+      "average_precision": 0.08408341294875082,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 21240
+    },
+    "elapsed_seconds": 5.63
+  },
+  {
+    "name": "dbscan_pca8",
+    "pooled": {
+      "f1": 0.11840517875533324,
+      "precision": 0.07712949474814076,
+      "recall": 0.25471578680845675,
+      "average_precision": 0.06870717193419208,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 26086
+    },
+    "elapsed_seconds": 5.61
+  }
+]

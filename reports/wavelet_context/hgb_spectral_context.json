@@ -1,0 +1,287 @@
+{
+  "name": "hgb_spectral_context",
+  "params": {
+    "feature_version": "v1",
+    "kind": "spectral",
+    "sample_rate_hz": 250,
+    "spectrum": "demean each second; log1p(abs(rfft)^2), bins 1\u201340Hz; average eight EEG channels",
+    "wavelet": "orthonormal Haar, symmetric pad 250 to 256, five detail levels plus final approximation, log1p(mean squared coefficients), average within EEG8/EOG2 groups; retain EMG/ECG",
+    "context_seconds": 30,
+    "context": "now; preceding-only mean padded with first second; now-minus-past",
+    "sleep_stage": "one-hot [-1,0,1,2,3,4], expert provided 30s epochs",
+    "model": {
+      "loss": "log_loss",
+      "learning_rate": 0.08,
+      "max_iter": 120,
+      "max_leaf_nodes": 15,
+      "max_depth": null,
+      "min_samples_leaf": 30,
+      "l2_regularization": 2.0,
+      "max_bins": 127,
+      "early_stopping": false,
+      "class_weight": "balanced"
+    },
+    "threads": 2
+  },
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "status": "complete",
+  "feature_count": 126,
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.9122655249777711,
+      "calibration_f1": 0.5172638436482084,
+      "elapsed_seconds": 4.8,
+      "f1": 0.3420807742415783,
+      "precision": 0.6368676368676369,
+      "recall": 0.23384223918575064,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 1443,
+      "average_precision": 0.44362168482595266
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.85288790671227,
+      "calibration_f1": 0.4883720930232558,
+      "elapsed_seconds": 4.34,
+      "f1": 0.45191740412979353,
+      "precision": 0.35661080074487894,
+      "recall": 0.6167471819645732,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 2148,
+      "average_precision": 0.5092976616059918
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.868060297786474,
+      "calibration_f1": 0.4950166112956811,
+      "elapsed_seconds": 3.59,
+      "f1": 0.22886682723374258,
+      "precision": 0.13626189143816453,
+      "recall": 0.7143381004767143,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 14296,
+      "average_precision": 0.37380102540972415
+    }
+  ],
+  "pooled": {
+    "f1": 0.2817808112929497,
+    "precision": 0.203108402750601,
+    "recall": 0.4599316369160653,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 17887,
+    "average_precision": 0.3351295602205978
+  },
+  "per_night": {
+    "0": {
+      "f1": 0.3007228915662651,
+      "precision": 0.6724137931034483,
+      "recall": 0.19366852886405958,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 464,
+      "average_precision": 0.5016163486954529
+    },
+    "1": {
+      "f1": 0.5695006747638327,
+      "precision": 0.4817351598173516,
+      "recall": 0.6963696369636964,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 438,
+      "average_precision": 0.6829699869219921
+    },
+    "2": {
+      "f1": 0.19290871861191938,
+      "precision": 0.10890727670966172,
+      "recall": 0.8435438265786993,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 8218,
+      "average_precision": 0.30024620413370195
+    },
+    "3": {
+      "f1": 0.48337388483373883,
+      "precision": 0.6044624746450304,
+      "recall": 0.4027027027027027,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 493,
+      "average_precision": 0.5421195055563881
+    },
+    "4": {
+      "f1": 0.4173441734417344,
+      "precision": 0.3111111111111111,
+      "recall": 0.6337448559670782,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 990,
+      "average_precision": 0.3920629310999195
+    },
+    "5": {
+      "f1": 0.5957767722473605,
+      "precision": 0.9250585480093677,
+      "recall": 0.43937708565072303,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 427,
+      "average_precision": 0.8189189263502961
+    },
+    "6": {
+      "f1": 0.2653190145293746,
+      "precision": 0.6069364161849711,
+      "recall": 0.16976556184316896,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 346,
+      "average_precision": 0.35026728856924966
+    },
+    "7": {
+      "f1": 0.42114236999147486,
+      "precision": 0.34305555555555556,
+      "recall": 0.5452538631346578,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 720,
+      "average_precision": 0.48118972791742654
+    },
+    "8": {
+      "f1": 0.20504830165160487,
+      "precision": 0.11643956821801452,
+      "recall": 0.8578878748370273,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 5651,
+      "average_precision": 0.41388197138763894
+    },
+    "9": {
+      "f1": 0.4107883817427386,
+      "precision": 0.7071428571428572,
+      "recall": 0.2894736842105263,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 140,
+      "average_precision": 0.49456649892021787
+    }
+  },
+  "elapsed_seconds": 38.04,
+  "source_sha256": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8"
+}

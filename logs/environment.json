@@ -1,0 +1,37 @@
+{
+  "python": "3.10.11",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": [
+    "cloudpickle==3.1.2",
+    "contourpy==1.3.2",
+    "cycler==0.12.1",
+    "fonttools==4.65.0",
+    "joblib==1.6.0",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.10.9",
+    "numpy==2.2.6",
+    "packaging==26.3",
+    "pandas==2.3.3",
+    "pillow==12.3.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==3.0.0",
+    "pytz==2026.6",
+    "scikit-learn==1.7.2",
+    "scipy==1.13.1",
+    "six==1.17.0",
+    "threadpoolctl==3.8.0",
+    "tzdata==2026.6"
+  ],
+  "file_sha256": {
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+    "src/beacon/__init__.py": "9a7ffe11a901caeeb46fef2bf6d7b94cb5b2590bb2fbd4702a3dacb94a6ea82c",
+    "experiments/references.py": "e6363b4f5a9b1f7669a5841f3653ebf8235b0720bfb82cb6354b01408741c062",
+    "experiments/summarize.py": "64495b1d4fdd9001ba59fa4f9ce84567a745c030160eb79c0aa62abee49b376d",
+    "experiments/train_selected.py": "667446cba06ee8e3b3f2943233a534ff3954cee12807e1cfd3d30b2b7673d5e4",
+    "experiments/anomaly.py": "467f4a65c1223973437903c9ed64e24a85722b8a7664536e2309858d184cf715",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "experiments/wavelet_context.py": "d485bb70543de8f59df37c0a9460c7380d7f1582fbac9ce29aa268d22a285d99",
+    "configs/cv.json": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+    "tests/test_evaluation.py": "4edc24c4bea8fd0883150953df407350eef41137114004d6e841c97f7421a6f3"
+  }
+}

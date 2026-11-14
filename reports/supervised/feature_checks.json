@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks": [
+    "feature shape",
+    "raw RMS correspondence",
+    "base feature preservation",
+    "zero initial context difference",
+    "past excludes current second",
+    "one-hot sleep stage"
+  ]
+}

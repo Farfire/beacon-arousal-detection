@@ -1,0 +1,36 @@
+Running rf72
+rf72 {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.4901197223895646, 'calibration_f1': 0.2772093023255814, 'elapsed_seconds': 13.62, 'f1': 0.19625334522747548, 'precision': 0.3283582089552239, 'recall': 0.13994910941475827, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 1675, 'average_precision': 0.19398086934634745}
+rf72 {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.5596848670968028, 'calibration_f1': 0.12624584717607973, 'elapsed_seconds': 15.59, 'f1': 0.2089149031967582, 'precision': 0.236976506639428, 'recall': 0.18679549114331723, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 979, 'average_precision': 0.13440833367122926}
+rf72 {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.44355794583905706, 'calibration_f1': 0.10860927152317881, 'elapsed_seconds': 17.2, 'f1': 0.16383257030739046, 'precision': 0.1478312186485689, 'recall': 0.18371837183718373, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 3389, 'average_precision': 0.11442130945878588}
+Running hgb72
+hgb72 {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.8446831179781483, 'calibration_f1': 0.3197158081705151, 'elapsed_seconds': 2.65, 'f1': 0.24792488773982854, 'precision': 0.2664521789997075, 'recall': 0.23180661577608141, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 3419, 'average_precision': 0.18253062818892157}
+hgb72 {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.8085950125107955, 'calibration_f1': 0.10898082744702321, 'elapsed_seconds': 2.42, 'f1': 0.2546938775510204, 'precision': 0.2582781456953642, 'recall': 0.25120772946859904, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 1208, 'average_precision': 0.15926114632237076}
+hgb72 {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.8730039107196796, 'calibration_f1': 0.10220673635307782, 'elapsed_seconds': 2.54, 'f1': 0.1469835466179159, 'precision': 0.14655486693401384, 'recall': 0.1474147414741474, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 2743, 'average_precision': 0.10377890102629388}
+Running hgb_enriched_stage
+Enriched features record 0, context=False: (24660, 126)
+Enriched features record 1, context=False: (28830, 126)
+Enriched features record 2, context=False: (33180, 126)
+Enriched features record 3, context=False: (22710, 126)
+Enriched features record 4, context=False: (27780, 126)
+Enriched features record 5, context=False: (30960, 126)
+Enriched features record 6, context=False: (29190, 126)
+Enriched features record 7, context=False: (27540, 126)
+Enriched features record 8, context=False: (30720, 126)
+Enriched features record 9, context=False: (25950, 126)
+hgb_enriched_stage {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.9897218225879613, 'calibration_f1': 0.5962373371924746, 'elapsed_seconds': 4.2, 'f1': 0.20103673653369394, 'precision': 0.8796844181459567, 'recall': 0.11348600508905853, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 507, 'average_precision': 0.5506457436876324}
+hgb_enriched_stage {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.7133722989859872, 'calibration_f1': 0.5156794425087108, 'elapsed_seconds': 3.81, 'f1': 0.4649845520082389, 'precision': 0.3417865253595761, 'recall': 0.7270531400966184, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 2642, 'average_precision': 0.5504036074699257}
+hgb_enriched_stage {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.9413486549962607, 'calibration_f1': 0.5149501661129569, 'elapsed_seconds': 3.73, 'f1': 0.4221588884930531, 'precision': 0.4104606858330447, 'recall': 0.43454345434543457, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 2887, 'average_precision': 0.4356705708817937}
+Running hgb_enriched_stage_context
+Enriched features record 0, context=True: (24660, 366)
+Enriched features record 1, context=True: (28830, 366)
+Enriched features record 2, context=True: (33180, 366)
+Enriched features record 3, context=True: (22710, 366)
+Enriched features record 4, context=True: (27780, 366)
+Enriched features record 5, context=True: (30960, 366)
+Enriched features record 6, context=True: (29190, 366)
+Enriched features record 7, context=True: (27540, 366)
+Enriched features record 8, context=True: (30720, 366)
+Enriched features record 9, context=True: (25950, 366)
+hgb_enriched_stage_context {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.9157814707376013, 'calibration_f1': 0.6541244573082489, 'elapsed_seconds': 10.76, 'f1': 0.5764945865369527, 'precision': 0.7519443307408924, 'recall': 0.4674300254452926, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 2443, 'average_precision': 0.6722139398329019}
+hgb_enriched_stage_context {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.7576988548265569, 'calibration_f1': 0.6578073089700996, 'elapsed_seconds': 9.06, 'f1': 0.63416395810762, 'precision': 0.5749836280288146, 'recall': 0.7069243156199678, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 1527, 'average_precision': 0.7112533289853857}
+hgb_enriched_stage_context {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.8647987032167463, 'calibration_f1': 0.6710963455149501, 'elapsed_seconds': 8.86, 'f1': 0.5565635993334568, 'precision': 0.5620792819745699, 'recall': 0.5511551155115512, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 2674, 'average_precision': 0.5922704939323535}

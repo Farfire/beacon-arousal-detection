@@ -1,0 +1,162 @@
+[
+  {
+    "file": "arousals-walkthrough-notebook.ipynb",
+    "bytes": 1791210,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "channels.csv",
+    "bytes": 348,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "events_train.csv",
+    "bytes": 11196,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "hypnograms.csv",
+    "bytes": 197163,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "recordings.csv",
+    "bytes": 518,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "sample.csv",
+    "bytes": 1452618,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_0.npy",
+    "bytes": 295920128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_1.npy",
+    "bytes": 345960128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_10.npy",
+    "bytes": 312480128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_11.npy",
+    "bytes": 309960128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_12.npy",
+    "bytes": 358200128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_13.npy",
+    "bytes": 325800128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_14.npy",
+    "bytes": 436680128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_2.npy",
+    "bytes": 398160128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_3.npy",
+    "bytes": 272520128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_4.npy",
+    "bytes": 333360128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_5.npy",
+    "bytes": 371520128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_6.npy",
+    "bytes": 350280128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_7.npy",
+    "bytes": 330480128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_8.npy",
+    "bytes": 368640128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "signal_9.npy",
+    "bytes": 311400128,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_0.npy",
+    "bytes": 24788,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_1.npy",
+    "bytes": 28958,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_2.npy",
+    "bytes": 33308,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_3.npy",
+    "bytes": 22838,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_4.npy",
+    "bytes": 27908,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_5.npy",
+    "bytes": 31088,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_6.npy",
+    "bytes": 29318,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_7.npy",
+    "bytes": 27668,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_8.npy",
+    "bytes": 30848,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "target_9.npy",
+    "bytes": 26078,
+    "matches_zip_crc": true
+  },
+  {
+    "file": "targets_train.csv",
+    "bytes": 4639002,
+    "matches_zip_crc": true
+  }
+]

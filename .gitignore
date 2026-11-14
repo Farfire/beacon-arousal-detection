@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+baseline/artifacts/
+beacon-biosignals-arousal-detection-challenge-2026 - kaggle rawr untouched data/
+data/cache/
+reports/**/cache/
+reports/**/*_predictions.csv
+reports/**/predictions_night_*.npz
+artifacts/
