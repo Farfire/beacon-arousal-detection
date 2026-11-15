@@ -2,13 +2,381 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-14T23:14:10.933258+01:00",
+  "updated_at": "2026-11-15T10:58:07.977900+01:00",
   "reference_branch": "main",
   "entries": [
     {
+      "name": "normalized_catboost_hgb_equalweight",
+      "branch": "experiment/2026-11-15-normalized-catboost",
+      "commit": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d",
+      "result_file": "reports/normalized_catboost/normalized_catboost_hgb_equalweight.json",
+      "pooled": {
+        "f1": 0.7472876788058876,
+        "precision": 0.8227328058429701,
+        "recall": 0.6845170274718319,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6572,
+        "average_precision": 0.8463101446255206
+      },
+      "fold_f1": [
+        0.7246293364042032,
+        0.7587025316455697,
+        0.7730184147317855
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_multiscale_combined_smooth5",
+      "branch": "experiment/2026-11-14-multiscale",
+      "commit": "8b6f547c573cbd63e37ca08f596fdbf9f9f7156a",
+      "result_file": "reports/multiscale/hgb_multiscale_combined_smooth5.json",
+      "pooled": {
+        "f1": 0.7432950191570882,
+        "precision": 0.826363073110285,
+        "recall": 0.6754019496138751,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6456,
+        "average_precision": 0.8410439335272459
+      },
+      "fold_f1": [
+        0.7230948225712623,
+        0.7553784860557768,
+        0.7651438921312135
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_multiscale_combined_smooth5_wakegate",
+      "branch": "experiment/2026-11-14-multiscale",
+      "commit": "8b6f547c573cbd63e37ca08f596fdbf9f9f7156a",
+      "result_file": "reports/multiscale/hgb_multiscale_combined_smooth5_wakegate.json",
+      "pooled": {
+        "f1": 0.7432950191570882,
+        "precision": 0.826363073110285,
+        "recall": 0.6754019496138751,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6456,
+        "average_precision": 0.8419459591867873
+      },
+      "fold_f1": [
+        0.7230948225712623,
+        0.7553784860557768,
+        0.7651438921312135
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "v2_control60k",
+      "branch": "experiment/2026-11-15-full-fit",
+      "commit": "05916a0e42dcd19985e8ffdaaa65a5b4978e045b",
+      "result_file": "reports/full_fit/v2_control60k.json",
+      "pooled": {
+        "f1": 0.7432950191570882,
+        "precision": 0.826363073110285,
+        "recall": 0.6754019496138751,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6456,
+        "average_precision": 0.8410439335272459
+      },
+      "fold_f1": [
+        0.7230948225712623,
+        0.7553784860557768,
+        0.7651438921312135
+      ],
+      "protocol_sha256": "7eb76b0b1fbf82efd426e4718d9a61a550b8c696ae83bada196add54be829ad6",
+      "protocol_version": "cv_fullfit_v2",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_smooth5_closing_opening3",
+      "branch": "experiment/2026-11-15-event-duration",
+      "commit": "114bb14bb45721a7f75941d69cb0b0428fcc9dc1",
+      "result_file": "reports/event_duration/hgb_smooth5_closing_opening3.json",
+      "pooled": {
+        "f1": 0.742359902540898,
+        "precision": 0.8246210949582431,
+        "recall": 0.675022154703127,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6466,
+        "average_precision": 0.8416701960601638
+      },
+      "fold_f1": [
+        0.7190323520839406,
+        0.7586206896551724,
+        0.7662208025554003
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_smooth5_opening3",
+      "branch": "experiment/2026-11-15-event-duration",
+      "commit": "114bb14bb45721a7f75941d69cb0b0428fcc9dc1",
+      "result_file": "reports/event_duration/hgb_smooth5_opening3.json",
+      "pooled": {
+        "f1": 0.7418207185211022,
+        "precision": 0.8261342448725917,
+        "recall": 0.673123180149386,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6436,
+        "average_precision": 0.8419986657516451
+      },
+      "fold_f1": [
+        0.7179637214745466,
+        0.7574059247397918,
+        0.7666466706658668
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "normalized_catboost_depth6",
+      "branch": "experiment/2026-11-15-normalized-catboost",
+      "commit": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d",
+      "result_file": "reports/normalized_catboost/normalized_catboost_depth6.json",
+      "pooled": {
+        "f1": 0.7416580247666688,
+        "precision": 0.7156816576406876,
+        "recall": 0.7695910874794277,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8494,
+        "average_precision": 0.842439799347916
+      },
+      "fold_f1": [
+        0.7535474234503361,
+        0.6759314015375517,
+        0.7671287924452481
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "v2_all_fit_seconds",
+      "branch": "experiment/2026-11-15-full-fit",
+      "commit": "05916a0e42dcd19985e8ffdaaa65a5b4978e045b",
+      "result_file": "reports/full_fit/v2_all_fit_seconds.json",
+      "pooled": {
+        "f1": 0.7335243553008596,
+        "precision": 0.6940020332090817,
+        "recall": 0.7778199772123053,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8853,
+        "average_precision": 0.8383388628632451
+      },
+      "fold_f1": [
+        0.7259727760208993,
+        0.6749555950266429,
+        0.7749549254220619
+      ],
+      "protocol_sha256": "7e49708ddb0c53ec87d303a8720eaa6505d7d4b7787d453de6d9dac4da5c08af",
+      "protocol_version": "cv_fullfit_v2",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_multiscale_combined",
+      "branch": "experiment/2026-11-14-multiscale",
+      "commit": "8b6f547c573cbd63e37ca08f596fdbf9f9f7156a",
+      "result_file": "reports/multiscale/hgb_multiscale_combined.json",
+      "pooled": {
+        "f1": 0.7309268292682927,
+        "precision": 0.7516051364365971,
+        "recall": 0.7113558678313711,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7476,
+        "average_precision": 0.8184612831761799
+      },
+      "fold_f1": [
+        0.701190646966002,
+        0.734375,
+        0.7648870636550308
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_haar_context_smooth5",
+      "branch": "experiment/2026-11-15-wavelet-multiscale",
+      "commit": "35104ab0bb97245eff2092f193574d2ffd7d9f56",
+      "result_file": "reports/wavelet_multiscale/hgb_haar_context_smooth5.json",
+      "pooled": {
+        "f1": 0.7279336734693878,
+        "precision": 0.733453283639635,
+        "recall": 0.7224965185466514,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7781,
+        "average_precision": 0.8437080493971323
+      },
+      "fold_f1": [
+        0.7277705721285488,
+        0.6392224128073185,
+        0.7873354949456418
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "normalized_catboost_depth8",
+      "branch": "experiment/2026-11-15-normalized-catboost",
+      "commit": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d",
+      "result_file": "reports/normalized_catboost/normalized_catboost_depth8.json",
+      "pooled": {
+        "f1": 0.7273665205055455,
+        "precision": 0.7412274937573926,
+        "recall": 0.7140144322066084,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7609,
+        "average_precision": 0.8388642509907258
+      },
+      "fold_f1": [
+        0.722183344996501,
+        0.6728247914183552,
+        0.7713201517874975
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_haar_compact_smooth5",
+      "branch": "experiment/2026-11-15-wavelet-multiscale",
+      "commit": "35104ab0bb97245eff2092f193574d2ffd7d9f56",
+      "result_file": "reports/wavelet_multiscale/hgb_haar_compact_smooth5.json",
+      "pooled": {
+        "f1": 0.7265761963508863,
+        "precision": 0.7458011197014129,
+        "recall": 0.7083175085453854,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7502,
+        "average_precision": 0.845690160312139
+      },
+      "fold_f1": [
+        0.7255611875452571,
+        0.6626016260162602,
+        0.771575613618369
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_haar_spectral_smooth5",
+      "branch": "experiment/2026-11-15-wavelet-multiscale",
+      "commit": "35104ab0bb97245eff2092f193574d2ffd7d9f56",
+      "result_file": "reports/wavelet_multiscale/hgb_haar_spectral_smooth5.json",
+      "pooled": {
+        "f1": 0.7222419717976063,
+        "precision": 0.6788061031295245,
+        "recall": 0.7716166603367515,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8979,
+        "average_precision": 0.8440183686735231
+      },
+      "fold_f1": [
+        0.7275325046435205,
+        0.663981588032221,
+        0.7480868342964235
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "hgb_multiscale_normalized",
+      "branch": "experiment/2026-11-14-multiscale",
+      "commit": "8b6f547c573cbd63e37ca08f596fdbf9f9f7156a",
+      "result_file": "reports/multiscale/hgb_multiscale_normalized.json",
+      "pooled": {
+        "f1": 0.7037104957515741,
+        "precision": 0.6803782505910165,
+        "recall": 0.7286998354222053,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8460,
+        "average_precision": 0.8108217302907461
+      },
+      "fold_f1": [
+        0.6928199189345686,
+        0.6393682363264113,
+        0.7526525198938993
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "catboost_offline_d6",
+      "branch": "experiment/2026-11-14-catboost",
+      "commit": "4a78b7a0019dda05af6c5e6828e26552192188f9",
+      "result_file": "reports/catboost/catboost_offline_d6.json",
+      "pooled": {
+        "f1": 0.609754741115622,
+        "precision": 0.5437413211664353,
+        "recall": 0.6940119002405368,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 10082,
+        "average_precision": 0.740860891048227
+      },
+      "fold_f1": [
+        0.6952892069171139,
+        0.6364678899082569,
+        0.5240847784200385
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "catboost_context_d6",
+      "branch": "experiment/2026-11-14-catboost",
+      "commit": "4a78b7a0019dda05af6c5e6828e26552192188f9",
+      "result_file": "reports/catboost/catboost_context_d6.json",
+      "pooled": {
+        "f1": 0.583427922814983,
+        "precision": 0.6635468775213813,
+        "recall": 0.520572224332194,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6197,
+        "average_precision": 0.6575928819347855
+      },
+      "fold_f1": [
+        0.590625,
+        0.6324225865209472,
+        0.546960210058574
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
       "name": "hgb_enriched_stage_context",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/supervised/hgb_enriched_stage_context.json",
       "pooled": {
         "f1": 0.5800728872997318,
@@ -19,12 +387,42 @@
         "predicted_positive_seconds": 6644,
         "average_precision": 0.643241515115121
       },
+      "fold_f1": [
+        0.5764945865369527,
+        0.63416395810762,
+        0.5565635993334568
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "catboost_offline_d7",
+      "branch": "experiment/2026-11-14-catboost",
+      "commit": "4a78b7a0019dda05af6c5e6828e26552192188f9",
+      "result_file": "reports/catboost/catboost_offline_d7.json",
+      "pooled": {
+        "f1": 0.5490820532034469,
+        "precision": 0.43573924031814465,
+        "recall": 0.7421192556019749,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 13453,
+        "average_precision": 0.6838587334009859
+      },
+      "fold_f1": [
+        0.7194971990709114,
+        0.6224575090554472,
+        0.40444274224435084
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "hgb_combined_smooth5_context",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/wavelet_context/hgb_combined_smooth5_context.json",
       "pooled": {
         "f1": 0.5426997245179064,
@@ -35,12 +433,19 @@
         "predicted_positive_seconds": 11703,
         "average_precision": 0.651715218512864
       },
+      "fold_f1": [
+        0.6118007662835249,
+        0.6381322957198443,
+        0.46364009860312244
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "hgb_combined_context",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/wavelet_context/hgb_combined_context.json",
       "pooled": {
         "f1": 0.5252912759306622,
@@ -51,12 +456,65 @@
         "predicted_positive_seconds": 6177,
         "average_precision": 0.5721643780947971
       },
+      "fold_f1": [
+        0.5077684821581014,
+        0.5811188811188811,
+        0.5146482552715059
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "conv46_causal31_e12",
+      "branch": "experiment/2026-11-14-temporal",
+      "commit": "2ba8ac1eeba63a2cb5d9734a1b807ea7b117dc1b",
+      "result_file": "reports/temporal/conv46_causal31_e12.json",
+      "pooled": {
+        "f1": 0.5227963525835866,
+        "precision": 0.4265941275302024,
+        "recall": 0.675022154703127,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 12499,
+        "average_precision": 0.6679502172597694
+      },
+      "fold_f1": [
+        0.6080900874203585,
+        0.626026531901453,
+        0.4367070495087284
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "conv46_causal31_e40",
+      "branch": "experiment/2026-11-14-temporal",
+      "commit": "2ba8ac1eeba63a2cb5d9734a1b807ea7b117dc1b",
+      "result_file": "reports/temporal/conv46_causal31_e40.json",
+      "pooled": {
+        "f1": 0.46808333679876907,
+        "precision": 0.34852613326727766,
+        "recall": 0.7124952525636157,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 16148,
+        "average_precision": 0.5498132044584891
+      },
+      "fold_f1": [
+        0.6296928327645052,
+        0.6742934051144011,
+        0.3435163426618244
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "hgb_wavelet_context",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/wavelet_context/hgb_wavelet_context.json",
       "pooled": {
         "f1": 0.44571249902290316,
@@ -67,12 +525,19 @@
         "predicted_positive_seconds": 4894,
         "average_precision": 0.49924635905525405
       },
+      "fold_f1": [
+        0.3665043816942551,
+        0.5423312883435583,
+        0.47841933627469785
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "hgb_enriched_stage",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/supervised/hgb_enriched_stage.json",
       "pooled": {
         "f1": 0.3636885540007176,
@@ -83,12 +548,19 @@
         "predicted_positive_seconds": 6036,
         "average_precision": 0.47347602978004844
       },
+      "fold_f1": [
+        0.20103673653369394,
+        0.4649845520082389,
+        0.4221588884930531
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "hgb_spectral_context",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/wavelet_context/hgb_spectral_context.json",
       "pooled": {
         "f1": 0.2817808112929497,
@@ -99,12 +571,42 @@
         "predicted_positive_seconds": 17887,
         "average_precision": 0.3351295602205978
       },
+      "fold_f1": [
+        0.3420807742415783,
+        0.45191740412979353,
+        0.22886682723374258
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "dbscan_context_pca8_q70_min15",
+      "branch": "experiment/2026-11-14-anomaly-refinement",
+      "commit": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
+      "result_file": "reports/anomaly_refinement/dbscan_context_pca8_q70_min15/result.json",
+      "pooled": {
+        "f1": 0.23096611529205027,
+        "precision": 0.16539008644271802,
+        "recall": 0.3827066717305988,
+        "average_precision": 0.14339067304280556,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 18278
+      },
+      "fold_f1": [
+        0.24062054772835206,
+        0.19919839679358717,
+        0.2352390973927277
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "hgb72",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/supervised/hgb72.json",
       "pooled": {
         "f1": 0.212849564477045,
@@ -115,12 +617,65 @@
         "predicted_positive_seconds": 7370,
         "average_precision": 0.14151414467866671
       },
+      "fold_f1": [
+        0.24792488773982854,
+        0.2546938775510204,
+        0.1469835466179159
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "dbscan_context_pca8_q95_min30",
+      "branch": "experiment/2026-11-14-anomaly-refinement",
+      "commit": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
+      "result_file": "reports/anomaly_refinement/dbscan_context_pca8_q95_min30/result.json",
+      "pooled": {
+        "f1": 0.21147093250097543,
+        "precision": 0.14689070661279197,
+        "recall": 0.37738954298012406,
+        "average_precision": 0.1274070503474825,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 20294
+      },
+      "fold_f1": [
+        0.22148079789877193,
+        0.1746814632141389,
+        0.21558441558441557
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "dbscan_context_pca16_q95_min30",
+      "branch": "experiment/2026-11-14-anomaly-refinement",
+      "commit": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
+      "result_file": "reports/anomaly_refinement/dbscan_context_pca16_q95_min30/result.json",
+      "pooled": {
+        "f1": 0.1963736383048026,
+        "precision": 0.13749239813500913,
+        "recall": 0.3434611976199519,
+        "average_precision": 0.11428745426462056,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 19732
+      },
+      "fold_f1": [
+        0.19803720521458912,
+        0.17811210871147778,
+        0.20170454545454544
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "rf72",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/supervised/rf72.json",
       "pooled": {
         "f1": 0.18404819968440683,
@@ -131,6 +686,13 @@
         "predicted_positive_seconds": 6043,
         "average_precision": 0.13881679809573838
       },
+      "fold_f1": [
+        0.19625334522747548,
+        0.2089149031967582,
+        0.16383257030739046
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
@@ -147,6 +709,52 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 21240
       },
+      "status": "complete"
+    },
+    {
+      "name": "autoencoder_context8_iter150",
+      "branch": "experiment/2026-11-14-anomaly-refinement",
+      "commit": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
+      "result_file": "reports/anomaly_refinement/autoencoder_context8_iter150/result.json",
+      "pooled": {
+        "f1": 0.1572299331717706,
+        "precision": 0.11073183346263253,
+        "recall": 0.2710469679706292,
+        "average_precision": 0.08483896406624272,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 19335
+      },
+      "fold_f1": [
+        0.17068258112644535,
+        0.14101184068891282,
+        0.14535746069415603
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "autoencoder_context16_iter300",
+      "branch": "experiment/2026-11-14-anomaly-refinement",
+      "commit": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
+      "result_file": "reports/anomaly_refinement/autoencoder_context16_iter300/result.json",
+      "pooled": {
+        "f1": 0.15366465123138182,
+        "precision": 0.10840052015604681,
+        "recall": 0.2638308646664135,
+        "average_precision": 0.078400392575505,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 19225
+      },
+      "fold_f1": [
+        0.1812217614656186,
+        0.11716247139588101,
+        0.11035319084432317
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
@@ -200,7 +808,7 @@
     {
       "name": "all_positive",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/references/all_positive.json",
       "pooled": {
         "f1": 0.054585220735335276,
@@ -210,12 +818,41 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 281520
       },
+      "fold_f1": [
+        0.07384441939120631,
+        0.0290893760539629,
+        0.05588859171815918
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "v2_all_positive",
+      "branch": "experiment/2026-11-15-full-fit",
+      "commit": "05916a0e42dcd19985e8ffdaaa65a5b4978e045b",
+      "result_file": "reports/full_fit/v2_all_positive.json",
+      "pooled": {
+        "f1": 0.054585220735335276,
+        "precision": 0.028058397271952258,
+        "recall": 1.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 281520
+      },
+      "fold_f1": [
+        0.07384441939120631,
+        0.0290893760539629,
+        0.05588859171815918
+      ],
+      "protocol_sha256": "3ad82b32b10fba3f4fa84cb125c9954815c821171dcbaeb8b56dc6f642279de6",
+      "protocol_version": "cv_fullfit_v2",
       "status": "complete"
     },
     {
       "name": "random_prevalence",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/references/random_prevalence.json",
       "pooled": {
         "f1": 0.028352919231486664,
@@ -225,12 +862,41 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 8184
       },
+      "fold_f1": [
+        0.033843150016270744,
+        0.01701931922723091,
+        0.031132581857219538
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "v2_random_prevalence",
+      "branch": "experiment/2026-11-15-full-fit",
+      "commit": "05916a0e42dcd19985e8ffdaaa65a5b4978e045b",
+      "result_file": "reports/full_fit/v2_random_prevalence.json",
+      "pooled": {
+        "f1": 0.028352919231486664,
+        "precision": 0.02785923753665689,
+        "recall": 0.028864413216862894,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8184
+      },
+      "fold_f1": [
+        0.033843150016270744,
+        0.01701931922723091,
+        0.031132581857219538
+      ],
+      "protocol_sha256": "3ad82b32b10fba3f4fa84cb125c9954815c821171dcbaeb8b56dc6f642279de6",
+      "protocol_version": "cv_fullfit_v2",
       "status": "complete"
     },
     {
       "name": "all_negative",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
       "result_file": "reports/references/all_negative.json",
       "pooled": {
         "f1": 0.0,
@@ -240,30 +906,157 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 0
       },
+      "fold_f1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    },
+    {
+      "name": "v2_all_negative",
+      "branch": "experiment/2026-11-15-full-fit",
+      "commit": "05916a0e42dcd19985e8ffdaaa65a5b4978e045b",
+      "result_file": "reports/full_fit/v2_all_negative.json",
+      "pooled": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 0
+      },
+      "fold_f1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "protocol_sha256": "3ad82b32b10fba3f4fa84cb125c9954815c821171dcbaeb8b56dc6f642279de6",
+      "protocol_version": "cv_fullfit_v2",
       "status": "complete"
     }
   ],
-  "active_ideas": [
-    {
-      "branch": "experiment/2026-11-14-multiscale",
-      "idea": "Per-night robust normalization, multiscale past/future context and fixed smoothing"
-    },
-    {
-      "branch": "experiment/2026-11-14-catboost",
-      "idea": "Stronger boosting on causal and offline features"
-    },
-    {
-      "branch": "experiment/2026-11-14-temporal",
-      "idea": "Small learned temporal convolution and pretrained feasibility audit"
-    }
-  ],
+  "active_ideas": [],
   "public_champion": {
-    "filename": "submission_selected.csv",
-    "model": "hgb_enriched_stage_context",
-    "public_f1": 0.60577,
-    "rank_at_check": 8,
-    "previous_public_f1": 0.165,
-    "verified_at": "2026-11-14T23:14:10.933258+01:00"
+    "verified_at": "2026-11-15T10:46:27.939223+01:00",
+    "competition": "beacon-biosignals-arousal-detection-challenge-2026",
+    "filename": "submission_multiscale_7433.csv",
+    "sha256": "e34d30dcaf02db0a5c535bce9287b6e273a3a0b64588e8cbe59f430b76479085",
+    "model": "hgb_multiscale_combined_smooth5",
+    "local_development_f1": 0.7432950191570882,
+    "public_f1": 0.745,
+    "rank_at_check": 6,
+    "team_display_name": "FARFIRE",
+    "status": "Success",
+    "quota_before_submit": 5,
+    "quota_reset_notice": "in14hours as displayed",
+    "branch": "experiment/2026-11-14-multiscale",
+    "commit": "8b6f547"
   },
-  "note": "Main indexes branch results without merging experiment code. Local F1 and public F1 use different data."
+  "note": "Main indexes branch results without merging experiment code. Local F1 and public F1 use different data.",
+  "branch_commits": {
+    "main": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+    "experiment/2026-11-14-anomaly-refinement": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
+    "experiment/2026-11-14-catboost": "4a78b7a0019dda05af6c5e6828e26552192188f9",
+    "experiment/2026-11-15-event-duration": "114bb14bb45721a7f75941d69cb0b0428fcc9dc1",
+    "experiment/2026-11-15-full-fit": "05916a0e42dcd19985e8ffdaaa65a5b4978e045b",
+    "experiment/2026-11-14-multiscale": "8b6f547c573cbd63e37ca08f596fdbf9f9f7156a",
+    "experiment/2026-11-15-normalized-catboost": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d",
+    "experiment/2026-11-14-temporal": "2ba8ac1eeba63a2cb5d9734a1b807ea7b117dc1b",
+    "experiment/2026-11-15-wavelet-multiscale": "35104ab0bb97245eff2092f193574d2ffd7d9f56"
+  },
+  "local_champion": {
+    "name": "normalized_catboost_hgb_equalweight",
+    "branch": "experiment/2026-11-15-normalized-catboost",
+    "commit": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d",
+    "result_file": "reports/normalized_catboost/normalized_catboost_hgb_equalweight.json",
+    "pooled": {
+      "f1": 0.7472876788058876,
+      "precision": 0.8227328058429701,
+      "recall": 0.6845170274718319,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 6572,
+      "average_precision": 0.8463101446255206
+    },
+    "fold_f1": [
+      0.7246293364042032,
+      0.7587025316455697,
+      0.7730184147317855
+    ],
+    "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+    "protocol_version": "cv_v1",
+    "status": "complete"
+  },
+  "champions_by_protocol": {
+    "cv_fullfit_v2": {
+      "name": "v2_control60k",
+      "branch": "experiment/2026-11-15-full-fit",
+      "commit": "05916a0e42dcd19985e8ffdaaa65a5b4978e045b",
+      "result_file": "reports/full_fit/v2_control60k.json",
+      "pooled": {
+        "f1": 0.7432950191570882,
+        "precision": 0.826363073110285,
+        "recall": 0.6754019496138751,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6456,
+        "average_precision": 0.8410439335272459
+      },
+      "fold_f1": [
+        0.7230948225712623,
+        0.7553784860557768,
+        0.7651438921312135
+      ],
+      "protocol_sha256": "7eb76b0b1fbf82efd426e4718d9a61a550b8c696ae83bada196add54be829ad6",
+      "protocol_version": "cv_fullfit_v2",
+      "status": "complete"
+    },
+    "cv_v1": {
+      "name": "normalized_catboost_hgb_equalweight",
+      "branch": "experiment/2026-11-15-normalized-catboost",
+      "commit": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d",
+      "result_file": "reports/normalized_catboost/normalized_catboost_hgb_equalweight.json",
+      "pooled": {
+        "f1": 0.7472876788058876,
+        "precision": 0.8227328058429701,
+        "recall": 0.6845170274718319,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6572,
+        "average_precision": 0.8463101446255206
+      },
+      "fold_f1": [
+        0.7246293364042032,
+        0.7587025316455697,
+        0.7730184147317855
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete"
+    }
+  },
+  "latest_submission": {
+    "verified_at": "2026-11-15T11:01:45.357722+01:00",
+    "competition": "beacon-biosignals-arousal-detection-challenge-2026",
+    "filename": "submission_ensemble_7473.csv",
+    "sha256": "0c563eec34baf7c9fc3efe8c4d48b7b956c67ff10739bcbbf81c3e9060935c2f",
+    "model": "normalized_catboost_hgb_equalweight",
+    "local_development_f1": 0.7472876788058876,
+    "public_f1": 0.65459,
+    "best_public_f1_after_submit": 0.745,
+    "rank_at_check": 6,
+    "team_display_name": "FARFIRE",
+    "status": "Success",
+    "quota_before_submit": 4,
+    "quota_reset_notice": "in14hours as displayed",
+    "branch": "experiment/2026-11-15-normalized-catboost",
+    "commit": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d"
+  },
+  "validation_references": [
+    "normalized_catboost_hgb_equalweight",
+    "hgb_multiscale_combined_smooth5"
+  ]
 }

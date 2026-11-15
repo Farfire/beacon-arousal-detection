@@ -20,3 +20,15 @@
 - Rechecked all15 array headers, every sample finite, all281520 CSV/NPY labels and145260 testIDs exactly match;12channels at250Hz. Zero training arousal seconds coincide with58,620 annotated wake seconds.
 - Submitted contextual HGB model; Kaggle verified Success/publicF1 .60577, improving from .16500.
 - Three new isolated branches running multiscale normalization/offline context, CatBoost and a temporal convolution model.
+
+## 2026-11-15 continuation
+- Verified and published multiscale502-feature HGB: localF1 .743295; publicKaggleF1 .74500, rank6 under user-updated teamnameFARFIRE. File145260 rows/SHA256checked;5slots available before submission.
+- Finalized completed temporal12/40epoch results and longer autoencoder/DBSCAN experiments on their own branches, without merging code.
+- Starting normalizedCatBoost and wavelet-plus-multiscale controlled extensions; no thresholds selected from leaderboardfeedback.
+- Daily automation beacon-daily-research-and-submissions remains configured ACTIVE at00:00 local time; previous execution success is not inferred from configuration.
+
+- Completed42 indexed configurations/reruns across originalprotocol and separateV2 budgetablation.
+- CatBoost/HGB equal-weight ensemble improves every localfold (pooledF1 .747288) but publishedpublicscore .65459 is worse. Bestpublicscore .74500/rank6 remains intact. No further parameters tuned againstpublicscore.
+- Using allfitnightseconds losesV2 comparison (.733524 versus rerun60kcontrol .743295); no final-testmodel or upload for that candidate.
+- Addedwavelet, durationrules, deeperneural and extendedanomaly negative results, allsource/metadata on idea branches without merging.
+- Nextpriority: predeclared multi-night innercalibration comparison with bothlocal/publicchampions rerun. No claimof0.81performance.

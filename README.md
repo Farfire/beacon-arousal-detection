@@ -4,9 +4,13 @@ Detect brief sleep arousals once per second in 12-channel overnight recordings.
 
 ## Current result
 
-Best exploratory night-separated cross-validation F1: **0.58007**, using gradient boosting with amplitude/frequency measurements, expert sleep stages and 30-second past context. All 15 configurations are complete, including autoencoders, DBSCAN, wavelets and random references. Read `reports/EXPERIMENT_REPORT.md` for conclusions and limitations.
+Verified public Kaggle F1: **0.74500**, rank **6** at the latest check, under team **FARFIRE**. The original score was0.16500; intermediate contextual model0.60577. F1 balances false alarms and missed arousal seconds.
 
-The public Kaggle score is still **0.16500**, from the first baseline. The new selected submission is ready locally and has not been uploaded. These scores use different data and are not directly comparable.
+The published model uses whole-night label-free robust normalization, amplitude/band-power inputs, sleep stages,5/15/30/60-second past/future context and fixed5-second probability smoothing. Its original-protocol exploratory pooled cross-validation F1 is0.743295. Source is kept on `experiment/2026-11-14-multiscale` rather than automatically merged.
+
+`reports/research_index.json` is the authoritative current cross-branch index and champion pointer; `reports/research_comparison.csv` contains compact results. These reused-night development scores are separate from Kaggle's hidden test score. The private repository keeps experiment code on idea branches; main tracks shared evaluation, aggregate results and documentation.
+
+Daily research is scheduled at midnight local Europe/Paris under automation `beacon-daily-research-and-submissions`. See `RULES.md` and `docs/DAILY_AUTOMATION_PROMPT.md`. Configuration does not establish that any particular scheduled run completed.
 
 ## Layout
 
