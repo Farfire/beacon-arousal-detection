@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "max_fit_seconds": 60000,
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8,
+        1
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "fold": 1,
+      "fit": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9,
+        0
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "fold": 2,
+      "fit": [
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9,
+        0
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ]
+    }
+  ],
+  "notes": "Exploratory development: original outer validation nights; move lowest-index fit night to calibration; same uniform60k, seeds and models. Single-original-night control, pooled-two-night and worst-night cutoff use identical fitted models. Never compare numerical gains directly with V1 due to changed fit nights. Offline label-free whole-night feature normalization retained.",
+  "protocol_version": "cv_calibration_v3",
+  "parent_protocol": "configs/cv.json"
+}
