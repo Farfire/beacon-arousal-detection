@@ -25,7 +25,7 @@ def main():
    if not name.endswith('.json') or '/registry_runs/' in name or name.endswith(('research_index.json','experiment_registry.json')):continue
    try:d=json.loads(git('show',f'HEAD:{name}',cwd=folder))
    except (ValueError,subprocess.CalledProcessError):continue
-   if not isinstance(d,dict) or d.get('status')!='complete' or 'pooled' not in d or len(d.get('folds',[]))!=3:continue
+   if not isinstance(d,dict) or d.get('status','complete')!='complete' or 'pooled' not in d or len(d.get('folds',[]))!=3:continue
    key=d['name'];previous=existing.get(key)
    if previous and previous['branch']!=branch:continue
    protocol=d.get('protocol',d.get('cv_config',{}))

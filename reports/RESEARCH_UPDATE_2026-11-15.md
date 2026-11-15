@@ -27,29 +27,29 @@ F1 balances false alarms and missed arousal seconds. Every labelled second of ea
 - **hgb_multiscale_normalized** — pooled F1 0.703710; fold F1 0.693/0.639/0.753. Branch `experiment/2026-11-14-multiscale`, commit `8b6f547c`.
 - **catboost_offline_d6** — pooled F1 0.609755; fold F1 0.695/0.636/0.524. Branch `experiment/2026-11-14-catboost`, commit `4a78b7a0`.
 - **catboost_context_d6** — pooled F1 0.583428; fold F1 0.591/0.632/0.547. Branch `experiment/2026-11-14-catboost`, commit `4a78b7a0`.
-- **hgb_enriched_stage_context** — pooled F1 0.580073; fold F1 0.576/0.634/0.557. Branch `main`, commit `fcf2d01e`.
+- **hgb_enriched_stage_context** — pooled F1 0.580073; fold F1 0.576/0.634/0.557. Branch `main`, commit `5ab142de`.
 - **catboost_offline_d7** — pooled F1 0.549082; fold F1 0.719/0.622/0.404. Branch `experiment/2026-11-14-catboost`, commit `4a78b7a0`.
-- **hgb_combined_smooth5_context** — pooled F1 0.542700; fold F1 0.612/0.638/0.464. Branch `main`, commit `fcf2d01e`.
-- **hgb_combined_context** — pooled F1 0.525291; fold F1 0.508/0.581/0.515. Branch `main`, commit `fcf2d01e`.
+- **hgb_combined_smooth5_context** — pooled F1 0.542700; fold F1 0.612/0.638/0.464. Branch `main`, commit `5ab142de`.
+- **hgb_combined_context** — pooled F1 0.525291; fold F1 0.508/0.581/0.515. Branch `main`, commit `5ab142de`.
 - **conv46_causal31_e12** — pooled F1 0.522796; fold F1 0.608/0.626/0.437. Branch `experiment/2026-11-14-temporal`, commit `2ba8ac1e`.
 - **conv46_causal31_e40** — pooled F1 0.468083; fold F1 0.630/0.674/0.344. Branch `experiment/2026-11-14-temporal`, commit `2ba8ac1e`.
-- **hgb_wavelet_context** — pooled F1 0.445712; fold F1 0.367/0.542/0.478. Branch `main`, commit `fcf2d01e`.
-- **hgb_enriched_stage** — pooled F1 0.363689; fold F1 0.201/0.465/0.422. Branch `main`, commit `fcf2d01e`.
-- **hgb_spectral_context** — pooled F1 0.281781; fold F1 0.342/0.452/0.229. Branch `main`, commit `fcf2d01e`.
+- **hgb_wavelet_context** — pooled F1 0.445712; fold F1 0.367/0.542/0.478. Branch `main`, commit `5ab142de`.
+- **hgb_enriched_stage** — pooled F1 0.363689; fold F1 0.201/0.465/0.422. Branch `main`, commit `5ab142de`.
+- **hgb_spectral_context** — pooled F1 0.281781; fold F1 0.342/0.452/0.229. Branch `main`, commit `5ab142de`.
 - **dbscan_context_pca8_q70_min15** — pooled F1 0.230966; fold F1 0.241/0.199/0.235. Branch `experiment/2026-11-14-anomaly-refinement`, commit `91eaccd1`.
-- **hgb72** — pooled F1 0.212850; fold F1 0.248/0.255/0.147. Branch `main`, commit `fcf2d01e`.
+- **hgb72** — pooled F1 0.212850; fold F1 0.248/0.255/0.147. Branch `main`, commit `5ab142de`.
 - **dbscan_context_pca8_q95_min30** — pooled F1 0.211471; fold F1 0.221/0.175/0.216. Branch `experiment/2026-11-14-anomaly-refinement`, commit `91eaccd1`.
 - **dbscan_context_pca16_q95_min30** — pooled F1 0.196374; fold F1 0.198/0.178/0.202. Branch `experiment/2026-11-14-anomaly-refinement`, commit `91eaccd1`.
-- **rf72** — pooled F1 0.184048; fold F1 0.196/0.209/0.164. Branch `main`, commit `fcf2d01e`.
-- **autoencoder_context8** — pooled F1 0.158688; fold F1 see exact result JSON. Branch `main`, commit `f7e048b`.
+- **rf72** — pooled F1 0.184048; fold F1 0.196/0.209/0.164. Branch `main`, commit `5ab142de`.
+- **autoencoder_context8** — pooled F1 0.158688; fold F1 0.173/0.148/0.138. Branch `main`, commit `5ab142de`.
 - **autoencoder_context8_iter150** — pooled F1 0.157230; fold F1 0.171/0.141/0.145. Branch `experiment/2026-11-14-anomaly-refinement`, commit `91eaccd1`.
 - **autoencoder_context16_iter300** — pooled F1 0.153665; fold F1 0.181/0.117/0.110. Branch `experiment/2026-11-14-anomaly-refinement`, commit `91eaccd1`.
-- **autoencoder_8** — pooled F1 0.138396; fold F1 see exact result JSON. Branch `main`, commit `f7e048b`.
-- **dbscan_pca8** — pooled F1 0.118405; fold F1 see exact result JSON. Branch `main`, commit `f7e048b`.
-- **autoencoder_3** — pooled F1 0.116257; fold F1 see exact result JSON. Branch `main`, commit `f7e048b`.
-- **all_positive** — pooled F1 0.054585; fold F1 0.074/0.029/0.056. Branch `main`, commit `fcf2d01e`.
-- **random_prevalence** — pooled F1 0.028353; fold F1 0.034/0.017/0.031. Branch `main`, commit `fcf2d01e`.
-- **all_negative** — pooled F1 0.000000; fold F1 0.000/0.000/0.000. Branch `main`, commit `fcf2d01e`.
+- **autoencoder_8** — pooled F1 0.138396; fold F1 0.183/0.109/0.128. Branch `main`, commit `5ab142de`.
+- **dbscan_pca8** — pooled F1 0.118405; fold F1 0.123/0.097/0.123. Branch `main`, commit `5ab142de`.
+- **autoencoder_3** — pooled F1 0.116257; fold F1 0.159/0.074/0.121. Branch `main`, commit `5ab142de`.
+- **all_positive** — pooled F1 0.054585; fold F1 0.074/0.029/0.056. Branch `main`, commit `5ab142de`.
+- **random_prevalence** — pooled F1 0.028353; fold F1 0.034/0.017/0.031. Branch `main`, commit `5ab142de`.
+- **all_negative** — pooled F1 0.000000; fold F1 0.000/0.000/0.000. Branch `main`, commit `5ab142de`.
 
 ## Separate V2 training-budget experiment
 

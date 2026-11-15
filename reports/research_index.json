@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-15T10:58:07.977900+01:00",
+  "updated_at": "2026-11-15T11:03:33.369147+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -376,7 +376,7 @@
     {
       "name": "hgb_enriched_stage_context",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/supervised/hgb_enriched_stage_context.json",
       "pooled": {
         "f1": 0.5800728872997318,
@@ -422,7 +422,7 @@
     {
       "name": "hgb_combined_smooth5_context",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/wavelet_context/hgb_combined_smooth5_context.json",
       "pooled": {
         "f1": 0.5426997245179064,
@@ -445,7 +445,7 @@
     {
       "name": "hgb_combined_context",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/wavelet_context/hgb_combined_context.json",
       "pooled": {
         "f1": 0.5252912759306622,
@@ -514,7 +514,7 @@
     {
       "name": "hgb_wavelet_context",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/wavelet_context/hgb_wavelet_context.json",
       "pooled": {
         "f1": 0.44571249902290316,
@@ -537,7 +537,7 @@
     {
       "name": "hgb_enriched_stage",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/supervised/hgb_enriched_stage.json",
       "pooled": {
         "f1": 0.3636885540007176,
@@ -560,7 +560,7 @@
     {
       "name": "hgb_spectral_context",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/wavelet_context/hgb_spectral_context.json",
       "pooled": {
         "f1": 0.2817808112929497,
@@ -606,7 +606,7 @@
     {
       "name": "hgb72",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/supervised/hgb72.json",
       "pooled": {
         "f1": 0.212849564477045,
@@ -675,7 +675,7 @@
     {
       "name": "rf72",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/supervised/rf72.json",
       "pooled": {
         "f1": 0.18404819968440683,
@@ -698,7 +698,7 @@
     {
       "name": "autoencoder_context8",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/anomaly/autoencoder_context8/result.json",
       "pooled": {
         "f1": 0.15868766944644636,
@@ -709,6 +709,13 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 21240
       },
+      "fold_f1": [
+        0.17303205206926195,
+        0.14772401946750643,
+        0.13782051282051283
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
@@ -760,7 +767,7 @@
     {
       "name": "autoencoder_8",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/anomaly/autoencoder_8/result.json",
       "pooled": {
         "f1": 0.13839555568348638,
@@ -771,12 +778,19 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 26842
       },
+      "fold_f1": [
+        0.18296320848525024,
+        0.10923648841864456,
+        0.1277278562259307
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "dbscan_pca8",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/anomaly/dbscan_pca8/result.json",
       "pooled": {
         "f1": 0.11840517875533324,
@@ -787,12 +801,19 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 26086
       },
+      "fold_f1": [
+        0.12288025045656144,
+        0.09687152612355089,
+        0.12346418939166916
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "autoencoder_3",
       "branch": "main",
-      "commit": "f7e048b",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/anomaly/autoencoder_3/result.json",
       "pooled": {
         "f1": 0.11625734393489588,
@@ -803,12 +824,19 @@
         "positive_seconds": 7899,
         "predicted_positive_seconds": 40270
       },
+      "fold_f1": [
+        0.15933268858800773,
+        0.07365737892238727,
+        0.12075736325385694
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
       "status": "complete"
     },
     {
       "name": "all_positive",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/references/all_positive.json",
       "pooled": {
         "f1": 0.054585220735335276,
@@ -852,7 +880,7 @@
     {
       "name": "random_prevalence",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/references/random_prevalence.json",
       "pooled": {
         "f1": 0.028352919231486664,
@@ -896,7 +924,7 @@
     {
       "name": "all_negative",
       "branch": "main",
-      "commit": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
       "result_file": "reports/references/all_negative.json",
       "pooled": {
         "f1": 0.0,
@@ -957,7 +985,7 @@
   },
   "note": "Main indexes branch results without merging experiment code. Local F1 and public F1 use different data.",
   "branch_commits": {
-    "main": "fcf2d01e2007869f60e85775bcb74f63dad19403",
+    "main": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
     "experiment/2026-11-14-anomaly-refinement": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
     "experiment/2026-11-14-catboost": "4a78b7a0019dda05af6c5e6828e26552192188f9",
     "experiment/2026-11-15-event-duration": "114bb14bb45721a7f75941d69cb0b0428fcc9dc1",
