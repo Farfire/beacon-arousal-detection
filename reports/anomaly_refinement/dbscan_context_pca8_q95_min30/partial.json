@@ -1,0 +1,113 @@
+[
+  {
+    "fold": 0,
+    "fit": [
+      1,
+      2,
+      4,
+      5,
+      7
+    ],
+    "calibration": [
+      8
+    ],
+    "validation": [
+      0,
+      3,
+      6,
+      9
+    ],
+    "fit_normal_rows": 6000,
+    "threshold": 0.6182277214038159,
+    "calibration_f1": 0.30905861456483125,
+    "fit_details": {
+      "eps": 2.9510203366406285,
+      "core_points": 5700,
+      "fit_noise_fraction": 0.015833333333333335,
+      "clusters": 1,
+      "pca_explained_variance": 0.6589908003807068
+    },
+    "elapsed_seconds": 2.54,
+    "f1": 0.22148079789877193,
+    "precision": 0.15358865806832725,
+    "recall": 0.3969465648854962,
+    "average_precision": 0.12888351540281395,
+    "seconds": 102510,
+    "positive_seconds": 3930,
+    "predicted_positive_seconds": 10157
+  },
+  {
+    "fold": 1,
+    "fit": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8
+    ],
+    "calibration": [
+      9
+    ],
+    "validation": [
+      1,
+      4,
+      7
+    ],
+    "fit_normal_rows": 6000,
+    "threshold": 0.6124325062895973,
+    "calibration_f1": 0.15507246376811595,
+    "fit_details": {
+      "eps": 3.003822455067691,
+      "core_points": 5700,
+      "fit_noise_fraction": 0.016666666666666666,
+      "clusters": 1,
+      "pca_explained_variance": 0.6518365144729614
+    },
+    "elapsed_seconds": 2.26,
+    "f1": 0.1746814632141389,
+    "precision": 0.11727373068432671,
+    "recall": 0.3421900161030596,
+    "average_precision": 0.10898235923045126,
+    "seconds": 84150,
+    "positive_seconds": 1242,
+    "predicted_positive_seconds": 3624
+  },
+  {
+    "fold": 2,
+    "fit": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      7
+    ],
+    "calibration": [
+      9
+    ],
+    "validation": [
+      2,
+      5,
+      8
+    ],
+    "fit_normal_rows": 6000,
+    "threshold": 0.6509666836928997,
+    "calibration_f1": 0.1536231884057971,
+    "fit_details": {
+      "eps": 2.9790164802874965,
+      "core_points": 5700,
+      "fit_noise_fraction": 0.015666666666666666,
+      "clusters": 1,
+      "pca_explained_variance": 0.6575473546981812
+    },
+    "elapsed_seconds": 2.37,
+    "f1": 0.21558441558441557,
+    "precision": 0.15292491939198527,
+    "recall": 0.36523652365236525,
+    "average_precision": 0.13909579727847451,
+    "seconds": 94860,
+    "positive_seconds": 2727,
+    "predicted_positive_seconds": 6513
+  }
+]

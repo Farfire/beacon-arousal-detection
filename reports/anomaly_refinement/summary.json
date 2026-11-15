@@ -1,0 +1,97 @@
+[
+  {
+    "name": "autoencoder_context16_iter300",
+    "status": "complete",
+    "pooled": {
+      "f1": 0.15366465123138182,
+      "precision": 0.10840052015604681,
+      "recall": 0.2638308646664135,
+      "average_precision": 0.078400392575505,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 19225
+    },
+    "elapsed_seconds": 13.09,
+    "convergence": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "autoencoder_context8_iter150",
+    "status": "complete",
+    "pooled": {
+      "f1": 0.1572299331717706,
+      "precision": 0.11073183346263253,
+      "recall": 0.2710469679706292,
+      "average_precision": 0.08483896406624272,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 19335
+    },
+    "elapsed_seconds": 11.78,
+    "convergence": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "dbscan_context_pca16_q95_min30",
+    "status": "complete",
+    "pooled": {
+      "f1": 0.1963736383048026,
+      "precision": 0.13749239813500913,
+      "recall": 0.3434611976199519,
+      "average_precision": 0.11428745426462056,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 19732
+    },
+    "elapsed_seconds": 6.26,
+    "convergence": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "dbscan_context_pca8_q70_min15",
+    "status": "complete",
+    "pooled": {
+      "f1": 0.23096611529205027,
+      "precision": 0.16539008644271802,
+      "recall": 0.3827066717305988,
+      "average_precision": 0.14339067304280556,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 18278
+    },
+    "elapsed_seconds": 6.47,
+    "convergence": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "dbscan_context_pca8_q95_min30",
+    "status": "complete",
+    "pooled": {
+      "f1": 0.21147093250097543,
+      "precision": 0.14689070661279197,
+      "recall": 0.37738954298012406,
+      "average_precision": 0.1274070503474825,
+      "seconds": 281520,
+      "positive_seconds": 7899,
+      "predicted_positive_seconds": 20294
+    },
+    "elapsed_seconds": 7.34,
+    "convergence": [
+      null,
+      null,
+      null
+    ]
+  }
+]
