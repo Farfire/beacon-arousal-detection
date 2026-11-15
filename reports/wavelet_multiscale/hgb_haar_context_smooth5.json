@@ -1,0 +1,303 @@
+{
+  "name": "hgb_haar_context_smooth5",
+  "params": {
+    "feature_version": "wavelet_multiscale_v1",
+    "variant": "haar_context",
+    "base": "multiscale.feature_fn(combined), 502 features",
+    "haar": "cached wavelet_context.prepare: five orthonormal Haar details plus final approximation, symmetric pad 250 to256, log1p mean squared coefficients; EEG8/EOG2 means, EMG and ECG separate; first24 current components only",
+    "haar_normalization": "whole-night label-free median/IQR max(.05), clip[-12,12]",
+    "haar_context_seconds": [
+      5,
+      30
+    ],
+    "haar_context_means": true,
+    "spectral_extra": null,
+    "latency": "offline; uses full-night label-free normalization, future signal context and centered5s probability averaging",
+    "smoothing_seconds": 5,
+    "model": {
+      "loss": "log_loss",
+      "learning_rate": 0.065,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 35,
+      "l2_regularization": 3.0,
+      "max_bins": 127,
+      "early_stopping": false,
+      "class_weight": "balanced"
+    },
+    "threads": 2,
+    "versions": {
+      "python": "3.10.11",
+      "numpy": "2.2.6",
+      "scipy": "1.13.1",
+      "sklearn": "1.7.2"
+    },
+    "script_sha256": "d22129f91013b149526c75f190f3f6756880743fb5b80397a5ffb51466bc8e2b",
+    "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+    "sources": [
+      "Existing experiments/wavelet_context.py Haar transform, no external model/data or dependencies"
+    ]
+  },
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "status": "complete",
+  "feature_count": 718,
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.5708597847993079,
+      "calibration_f1": 0.8377850162866449,
+      "elapsed_seconds": 27.09,
+      "f1": 0.7277705721285488,
+      "precision": 0.8391492190096378,
+      "recall": 0.6424936386768448,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 3009,
+      "average_precision": 0.8391070520174878
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.26189761711537385,
+      "calibration_f1": 0.8060109289617486,
+      "elapsed_seconds": 25.93,
+      "f1": 0.6392224128073185,
+      "precision": 0.49556737588652483,
+      "recall": 0.9001610305958132,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 2256,
+      "average_precision": 0.8359744317748413
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "fit_sample_seconds": 60000,
+      "threshold": 0.49312976315315676,
+      "calibration_f1": 0.8039867109634552,
+      "elapsed_seconds": 25.63,
+      "f1": 0.7873354949456418,
+      "precision": 0.8203497615262321,
+      "recall": 0.7568756875687569,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 2516,
+      "average_precision": 0.8661983114061748
+    }
+  ],
+  "pooled": {
+    "f1": 0.7279336734693878,
+    "precision": 0.733453283639635,
+    "recall": 0.7224965185466514,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 7781,
+    "average_precision": 0.8437080493971323
+  },
+  "per_night": {
+    "0": {
+      "f1": 0.7480916030534351,
+      "precision": 0.8481510621557828,
+      "recall": 0.6691495965238982,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 1271,
+      "average_precision": 0.8612258077310053
+    },
+    "1": {
+      "f1": 0.6261980830670927,
+      "precision": 0.46226415094339623,
+      "recall": 0.9702970297029703,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 636,
+      "average_precision": 0.9277904094499585
+    },
+    "2": {
+      "f1": 0.680921052631579,
+      "precision": 0.8138925294888598,
+      "recall": 0.5852968897266729,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 763,
+      "average_precision": 0.7820629354908889
+    },
+    "3": {
+      "f1": 0.657672849915683,
+      "precision": 0.874439461883408,
+      "recall": 0.527027027027027,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 446,
+      "average_precision": 0.7978145883095343
+    },
+    "4": {
+      "f1": 0.6107114308553158,
+      "precision": 0.4993464052287582,
+      "recall": 0.7860082304526749,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 765,
+      "average_precision": 0.6959078600372488
+    },
+    "5": {
+      "f1": 0.8689655172413793,
+      "precision": 0.8989298454221165,
+      "recall": 0.8409343715239155,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 841,
+      "average_precision": 0.9404712929135822
+    },
+    "6": {
+      "f1": 0.736750651607298,
+      "precision": 0.7962441314553991,
+      "recall": 0.6855295068714632,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 1065,
+      "average_precision": 0.8369366691586129
+    },
+    "7": {
+      "f1": 0.6758409785932722,
+      "precision": 0.5169590643274854,
+      "recall": 0.9757174392935982,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 855,
+      "average_precision": 0.9230891656639943
+    },
+    "8": {
+      "f1": 0.8183442525312686,
+      "precision": 0.7532894736842105,
+      "recall": 0.8956975228161669,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 912,
+      "average_precision": 0.9029082320992516
+    },
+    "9": {
+      "f1": 0.7346221441124781,
+      "precision": 0.920704845814978,
+      "recall": 0.6111111111111112,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 227,
+      "average_precision": 0.842639943983096
+    }
+  },
+  "elapsed_seconds": 82.65,
+  "source_sha256": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+  "warnings": []
+}

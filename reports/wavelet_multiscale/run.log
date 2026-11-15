@@ -1,0 +1,39 @@
+Prepared haar_compact 0 (24660, 574)
+Prepared haar_compact 1 (28830, 574)
+Prepared haar_compact 2 (33180, 574)
+Prepared haar_compact 3 (22710, 574)
+Prepared haar_compact 4 (27780, 574)
+Prepared haar_compact 5 (30960, 574)
+Prepared haar_compact 6 (29190, 574)
+Prepared haar_compact 7 (27540, 574)
+Prepared haar_compact 8 (30720, 574)
+Prepared haar_compact 9 (25950, 574)
+hgb_haar_compact_smooth5 {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.5897779619120596, 'calibration_f1': 0.8403908794788274, 'elapsed_seconds': 21.87, 'f1': 0.7255611875452571, 'precision': 0.8420168067226891, 'recall': 0.6374045801526718, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 2975, 'average_precision': 0.8409140421674276}
+hgb_haar_compact_smooth5 {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.2962389709323692, 'calibration_f1': 0.7896174863387978, 'elapsed_seconds': 20.47, 'f1': 0.6626016260162602, 'precision': 0.5181653042688465, 'recall': 0.9186795491143317, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 2202, 'average_precision': 0.854041497033809}
+hgb_haar_compact_smooth5 {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.5435267032914548, 'calibration_f1': 0.7940199335548173, 'elapsed_seconds': 20.53, 'f1': 0.771575613618369, 'precision': 0.8382795698924731, 'recall': 0.7147048038137147, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 2325, 'average_precision': 0.8625535402345222}
+Prepared haar_context 0 (24660, 718)
+Prepared haar_context 1 (28830, 718)
+Prepared haar_context 2 (33180, 718)
+Prepared haar_context 3 (22710, 718)
+Prepared haar_context 4 (27780, 718)
+Prepared haar_context 5 (30960, 718)
+Prepared haar_context 6 (29190, 718)
+Prepared haar_context 7 (27540, 718)
+Prepared haar_context 8 (30720, 718)
+Prepared haar_context 9 (25950, 718)
+hgb_haar_context_smooth5 {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.5708597847993079, 'calibration_f1': 0.8377850162866449, 'elapsed_seconds': 27.09, 'f1': 0.7277705721285488, 'precision': 0.8391492190096378, 'recall': 0.6424936386768448, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 3009, 'average_precision': 0.8391070520174878}
+hgb_haar_context_smooth5 {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.26189761711537385, 'calibration_f1': 0.8060109289617486, 'elapsed_seconds': 25.93, 'f1': 0.6392224128073185, 'precision': 0.49556737588652483, 'recall': 0.9001610305958132, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 2256, 'average_precision': 0.8359744317748413}
+hgb_haar_context_smooth5 {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.49312976315315676, 'calibration_f1': 0.8039867109634552, 'elapsed_seconds': 25.63, 'f1': 0.7873354949456418, 'precision': 0.8203497615262321, 'recall': 0.7568756875687569, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 2516, 'average_precision': 0.8661983114061748}
+Prepared haar_spectral 0 (24660, 637)
+Prepared haar_spectral 1 (28830, 637)
+Prepared haar_spectral 2 (33180, 637)
+Prepared haar_spectral 3 (22710, 637)
+Prepared haar_spectral 4 (27780, 637)
+Prepared haar_spectral 5 (30960, 637)
+Prepared haar_spectral 6 (29190, 637)
+Prepared haar_spectral 7 (27540, 637)
+Prepared haar_spectral 8 (30720, 637)
+Prepared haar_spectral 9 (25950, 637)
+hgb_haar_spectral_smooth5 {'fold': 0, 'fit': [1, 2, 4, 5, 7], 'calibration': [8], 'validation': [0, 3, 6, 9], 'fit_sample_seconds': 60000, 'threshold': 0.577947810923166, 'calibration_f1': 0.8403908794788274, 'elapsed_seconds': 23.91, 'f1': 0.7275325046435205, 'precision': 0.8295861844248941, 'recall': 0.6478371501272264, 'seconds': 102510, 'positive_seconds': 3930, 'predicted_positive_seconds': 3069, 'average_precision': 0.8375245323534859}
+hgb_haar_spectral_smooth5 {'fold': 1, 'fit': [0, 2, 3, 5, 6, 8], 'calibration': [9], 'validation': [1, 4, 7], 'fit_sample_seconds': 60000, 'threshold': 0.2680723332749317, 'calibration_f1': 0.8169398907103825, 'elapsed_seconds': 23.18, 'f1': 0.663981588032221, 'precision': 0.5165622202327663, 'recall': 0.92914653784219, 'seconds': 84150, 'positive_seconds': 1242, 'predicted_positive_seconds': 2234, 'average_precision': 0.8632239672609854}
+hgb_haar_spectral_smooth5 {'fold': 2, 'fit': [0, 1, 3, 4, 6, 7], 'calibration': [9], 'validation': [2, 5, 8], 'fit_sample_seconds': 60000, 'threshold': 0.2410760832445919, 'calibration_f1': 0.7841530054644809, 'elapsed_seconds': 23.48, 'f1': 0.7480868342964235, 'precision': 0.6515233949945594, 'recall': 0.8782544921158782, 'seconds': 94860, 'positive_seconds': 2727, 'predicted_positive_seconds': 3676, 'average_precision': 0.8566073898366562}

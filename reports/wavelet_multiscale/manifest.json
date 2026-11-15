@@ -1,0 +1,37 @@
+{
+  "estimator_class": "sklearn.ensemble.HistGradientBoostingClassifier",
+  "estimator_all_params": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 3.0,
+    "learning_rate": 0.065,
+    "loss": "log_loss",
+    "max_bins": 127,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 35,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "sources_sha256": {
+    "experiments/wavelet_multiscale.py": "d22129f91013b149526c75f190f3f6756880743fb5b80397a5ffb51466bc8e2b",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "experiments/wavelet_context.py": "d485bb70543de8f59df37c0a9460c7380d7f1582fbac9ce29aa268d22a285d99",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8"
+  },
+  "shared_paths_read_only": true,
+  "external_data_or_dependencies": false,
+  "startup_failure": "First shell redirection failed before Python because output directory absent; directory created and identical launch rerun."
+}
