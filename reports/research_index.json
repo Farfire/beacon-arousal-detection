@@ -2,9 +2,261 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-16T00:04:16.823416+01:00",
+  "updated_at": "2026-11-16T00:11:12.743241+01:00",
   "reference_branch": "main",
   "entries": [
+    {
+      "name": "v3_equalweight_ensemble_worst_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_equalweight_ensemble_worst_two.json",
+      "pooled": {
+        "f1": 0.768513194045109,
+        "precision": 0.7757997936016512,
+        "recall": 0.7613621977465502,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7752,
+        "average_precision": 0.8489859471404703
+      },
+      "fold_f1": [
+        0.7550326797385621,
+        0.7647282402128468,
+        0.7895716945996276
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_equalweight_ensemble_pooled_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_equalweight_ensemble_pooled_two.json",
+      "pooled": {
+        "f1": 0.7655905858662135,
+        "precision": 0.7611361361361362,
+        "recall": 0.7700974806937587,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7992,
+        "average_precision": 0.8489859471404703
+      },
+      "fold_f1": [
+        0.7550326797385621,
+        0.7488679902473006,
+        0.7895716945996276
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_catboost_depth6_pooled_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_catboost_depth6_pooled_two.json",
+      "pooled": {
+        "f1": 0.7639387639387639,
+        "precision": 0.7603461249059443,
+        "recall": 0.7675655146221041,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7974,
+        "average_precision": 0.8434631966172984
+      },
+      "fold_f1": [
+        0.7509043927648579,
+        0.7465632710609799,
+        0.7922960725075529
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_catboost_depth6_worst_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_catboost_depth6_worst_two.json",
+      "pooled": {
+        "f1": 0.7639387639387639,
+        "precision": 0.7603461249059443,
+        "recall": 0.7675655146221041,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7974,
+        "average_precision": 0.8434631966172984
+      },
+      "fold_f1": [
+        0.7509043927648579,
+        0.7465632710609799,
+        0.7922960725075529
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_multiscale_hgb_pooled_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_multiscale_hgb_pooled_two.json",
+      "pooled": {
+        "f1": 0.7630567630567631,
+        "precision": 0.7594682718836218,
+        "recall": 0.766679326497025,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7974,
+        "average_precision": 0.8458743560962803
+      },
+      "fold_f1": [
+        0.7518997467004399,
+        0.7504314808422506,
+        0.7850228310502283
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_multiscale_hgb_worst_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_multiscale_hgb_worst_two.json",
+      "pooled": {
+        "f1": 0.7630567630567631,
+        "precision": 0.7594682718836218,
+        "recall": 0.766679326497025,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7974,
+        "average_precision": 0.8458743560962803
+      },
+      "fold_f1": [
+        0.7518997467004399,
+        0.7504314808422506,
+        0.7850228310502283
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_equalweight_ensemble_single_common_grid",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_equalweight_ensemble_single_common_grid.json",
+      "pooled": {
+        "f1": 0.7602230483271375,
+        "precision": 0.744448489261012,
+        "recall": 0.7766805924800607,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8241,
+        "average_precision": 0.8489859471404703
+      },
+      "fold_f1": [
+        0.7550326797385621,
+        0.7224358974358974,
+        0.7895716945996276
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3_grid_check.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_catboost_depth6_single_common_grid",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_catboost_depth6_single_common_grid.json",
+      "pooled": {
+        "f1": 0.7585266030013642,
+        "precision": 0.7434058587577489,
+        "recall": 0.7742752247119888,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8227,
+        "average_precision": 0.8434631966172984
+      },
+      "fold_f1": [
+        0.7509043927648579,
+        0.7197411003236246,
+        0.7922960725075529
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3_grid_check.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_multiscale_hgb_single_common_grid",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_multiscale_hgb_single_common_grid.json",
+      "pooled": {
+        "f1": 0.755398799579234,
+        "precision": 0.738804163640765,
+        "recall": 0.7727560450689961,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8262,
+        "average_precision": 0.8458743560962803
+      },
+      "fold_f1": [
+        0.7518997467004399,
+        0.7127158555729984,
+        0.7850228310502283
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3_grid_check.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
     {
       "name": "normalized_catboost_hgb_equalweight",
       "branch": "experiment/2026-11-15-normalized-catboost",
@@ -165,6 +417,90 @@
       "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
       "protocol_version": "cv_v1",
       "status": "complete"
+    },
+    {
+      "name": "v3_equalweight_ensemble_single_control",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_equalweight_ensemble_single_control.json",
+      "pooled": {
+        "f1": 0.7411508333824136,
+        "precision": 0.6929515418502202,
+        "recall": 0.7965565261425497,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 9080,
+        "average_precision": 0.8489859471404703
+      },
+      "fold_f1": [
+        0.7462646020103233,
+        0.6632825719120136,
+        0.7804315598748147
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_catboost_depth6_single_control",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_catboost_depth6_single_control.json",
+      "pooled": {
+        "f1": 0.7382726874177992,
+        "precision": 0.7305404065443728,
+        "recall": 0.7461704013166224,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8068,
+        "average_precision": 0.8434631966172984
+      },
+      "fold_f1": [
+        0.744924028506118,
+        0.6632094497263037,
+        0.7799960466495355
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_multiscale_hgb_single_control",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_multiscale_hgb_single_control.json",
+      "pooled": {
+        "f1": 0.7342188785705889,
+        "precision": 0.6852441031267142,
+        "recall": 0.7907330041777441,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 9115,
+        "average_precision": 0.8458743560962803
+      },
+      "fold_f1": [
+        0.7448161459773293,
+        0.655592469545958,
+        0.767833981841764
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
     },
     {
       "name": "v2_all_fit_seconds",
@@ -351,6 +687,90 @@
       "status": "complete"
     },
     {
+      "name": "v3_contextual_hgb_single_control",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_contextual_hgb_single_control.json",
+      "pooled": {
+        "f1": 0.5845528455284553,
+        "precision": 0.6287713161346743,
+        "recall": 0.5461450816559058,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6861,
+        "average_precision": 0.6445327276492041
+      },
+      "fold_f1": [
+        0.5960819500523403,
+        0.6266441821247892,
+        0.5450274079874706
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_contextual_hgb_single_common_grid",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_contextual_hgb_single_common_grid.json",
+      "pooled": {
+        "f1": 0.5838584260624748,
+        "precision": 0.6204587548083773,
+        "recall": 0.5513356121027978,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7019,
+        "average_precision": 0.6445327276492041
+      },
+      "fold_f1": [
+        0.5953237410071942,
+        0.6337931034482759,
+        0.5424616535727647
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3_grid_check.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_contextual_hgb_worst_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_contextual_hgb_worst_two.json",
+      "pooled": {
+        "f1": 0.5838584260624748,
+        "precision": 0.6204587548083773,
+        "recall": 0.5513356121027978,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7019,
+        "average_precision": 0.6445327276492041
+      },
+      "fold_f1": [
+        0.5953237410071942,
+        0.6337931034482759,
+        0.5424616535727647
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
       "name": "catboost_context_d6",
       "branch": "experiment/2026-11-14-catboost",
       "commit": "4a78b7a0019dda05af6c5e6828e26552192188f9",
@@ -376,7 +796,7 @@
     {
       "name": "hgb_enriched_stage_context",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/supervised/hgb_enriched_stage_context.json",
       "pooled": {
         "f1": 0.5800728872997318,
@@ -395,6 +815,34 @@
       "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
       "protocol_version": "cv_v1",
       "status": "complete"
+    },
+    {
+      "name": "v3_contextual_hgb_pooled_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_contextual_hgb_pooled_two.json",
+      "pooled": {
+        "f1": 0.5746268656716418,
+        "precision": 0.5741185391128523,
+        "recall": 0.5751360931763514,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7913,
+        "average_precision": 0.6445327276492041
+      },
+      "fold_f1": [
+        0.5953237410071942,
+        0.6116071428571429,
+        0.5323117921385743
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
     },
     {
       "name": "catboost_offline_d7",
@@ -422,7 +870,7 @@
     {
       "name": "hgb_combined_smooth5_context",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/wavelet_context/hgb_combined_smooth5_context.json",
       "pooled": {
         "f1": 0.5426997245179064,
@@ -445,7 +893,7 @@
     {
       "name": "hgb_combined_context",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/wavelet_context/hgb_combined_context.json",
       "pooled": {
         "f1": 0.5252912759306622,
@@ -514,7 +962,7 @@
     {
       "name": "hgb_wavelet_context",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/wavelet_context/hgb_wavelet_context.json",
       "pooled": {
         "f1": 0.44571249902290316,
@@ -537,7 +985,7 @@
     {
       "name": "hgb_enriched_stage",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/supervised/hgb_enriched_stage.json",
       "pooled": {
         "f1": 0.3636885540007176,
@@ -560,7 +1008,7 @@
     {
       "name": "hgb_spectral_context",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/wavelet_context/hgb_spectral_context.json",
       "pooled": {
         "f1": 0.2817808112929497,
@@ -604,9 +1052,37 @@
       "status": "complete"
     },
     {
+      "name": "v3_rf72_single_control",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_rf72_single_control.json",
+      "pooled": {
+        "f1": 0.21472913807750113,
+        "precision": 0.22190707725553754,
+        "recall": 0.20800101278642866,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7404,
+        "average_precision": 0.13893913583046597
+      },
+      "fold_f1": [
+        0.252412196063296,
+        0.2340909090909091,
+        0.1443762781186094
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
       "name": "hgb72",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/supervised/hgb72.json",
       "pooled": {
         "f1": 0.212849564477045,
@@ -650,6 +1126,34 @@
       "status": "complete"
     },
     {
+      "name": "v3_rf72_single_common_grid",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_rf72_single_common_grid.json",
+      "pooled": {
+        "f1": 0.20195025438100622,
+        "precision": 0.22853030545338238,
+        "recall": 0.180908975819724,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6253,
+        "average_precision": 0.13893913583046597
+      },
+      "fold_f1": [
+        0.234773632207639,
+        0.22662889518413598,
+        0.14408163265306123
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3_grid_check.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
       "name": "dbscan_context_pca16_q95_min30",
       "branch": "experiment/2026-11-14-anomaly-refinement",
       "commit": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
@@ -673,9 +1177,65 @@
       "status": "complete"
     },
     {
+      "name": "v3_rf72_worst_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_rf72_worst_two.json",
+      "pooled": {
+        "f1": 0.1923498866378995,
+        "precision": 0.22774506408036024,
+        "recall": 0.16647676921129256,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 5774,
+        "average_precision": 0.13893913583046597
+      },
+      "fold_f1": [
+        0.21643922564265314,
+        0.22662889518413598,
+        0.14408163265306123
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v3_rf72_pooled_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_rf72_pooled_two.json",
+      "pooled": {
+        "f1": 0.18874773139745918,
+        "precision": 0.15406790518898142,
+        "recall": 0.24357513609317635,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 12488,
+        "average_precision": 0.13893913583046597
+      },
+      "fold_f1": [
+        0.21643922564265314,
+        0.2395973154362416,
+        0.15938766321476813
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
       "name": "rf72",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/supervised/rf72.json",
       "pooled": {
         "f1": 0.18404819968440683,
@@ -698,7 +1258,7 @@
     {
       "name": "autoencoder_context8",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/anomaly/autoencoder_context8/result.json",
       "pooled": {
         "f1": 0.15868766944644636,
@@ -767,7 +1327,7 @@
     {
       "name": "autoencoder_8",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/anomaly/autoencoder_8/result.json",
       "pooled": {
         "f1": 0.13839555568348638,
@@ -790,7 +1350,7 @@
     {
       "name": "dbscan_pca8",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/anomaly/dbscan_pca8/result.json",
       "pooled": {
         "f1": 0.11840517875533324,
@@ -813,7 +1373,7 @@
     {
       "name": "autoencoder_3",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/anomaly/autoencoder_3/result.json",
       "pooled": {
         "f1": 0.11625734393489588,
@@ -836,7 +1396,7 @@
     {
       "name": "all_positive",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/references/all_positive.json",
       "pooled": {
         "f1": 0.054585220735335276,
@@ -878,9 +1438,36 @@
       "status": "complete"
     },
     {
+      "name": "v3_all_positive",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_all_positive.json",
+      "pooled": {
+        "f1": 0.054585220735335276,
+        "precision": 0.028058397271952258,
+        "recall": 1.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 281520
+      },
+      "fold_f1": [
+        0.07384441939120631,
+        0.0290893760539629,
+        0.05588859171815918
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3_references.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
       "name": "random_prevalence",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/references/random_prevalence.json",
       "pooled": {
         "f1": 0.028352919231486664,
@@ -922,9 +1509,36 @@
       "status": "complete"
     },
     {
+      "name": "v3_random_prevalence",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_random_prevalence.json",
+      "pooled": {
+        "f1": 0.028220300409649523,
+        "precision": 0.029010695187165775,
+        "recall": 0.02747183187745284,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7480
+      },
+      "fold_f1": [
+        0.03528865500696487,
+        0.01621484671902711,
+        0.028565680949507143
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete",
+      "script": "experiments/calibration_v3_references.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
       "name": "all_negative",
       "branch": "main",
-      "commit": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+      "commit": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
       "result_file": "reports/references/all_negative.json",
       "pooled": {
         "f1": 0.0,
@@ -964,19 +1578,36 @@
       "protocol_sha256": "3ad82b32b10fba3f4fa84cb125c9954815c821171dcbaeb8b56dc6f642279de6",
       "protocol_version": "cv_fullfit_v2",
       "status": "complete"
-    }
-  ],
-  "active_ideas": [
+    },
     {
+      "name": "v3_all_negative",
       "branch": "experiment/2026-11-16-calibration-v3",
-      "commit": "6c33b94",
-      "status": "running",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_all_negative.json",
+      "pooled": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 0
+      },
+      "fold_f1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
       "protocol_version": "cv_calibration_v3",
-      "plan": "reports/calibration_v3/PLAN.md",
-      "worktree": "/Users/fabianarfire/Coding/Machine Learning Class/Beacon Arousal Detection/.worktrees/calibration-v3",
-      "started_at": "2026-11-16T00:04:16.823231+01:00"
+      "status": "complete",
+      "script": "experiments/calibration_v3_references.py",
+      "config": "configs/cv_calibration_v3.json",
+      "sources": "reports/calibration_v3/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
     }
   ],
+  "active_ideas": [],
   "public_champion": {
     "verified_at": "2026-11-15T10:46:27.939223+01:00",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
@@ -995,7 +1626,8 @@
   },
   "note": "Main indexes branch results without merging experiment code. Local F1 and public F1 use different data.",
   "branch_commits": {
-    "main": "5ab142dea290c80f497e7ba0ea68e65182e0b7d7",
+    "main": "ab2e84c597e00be998328a43bf3f278eff88ffa3",
+    "experiment/2026-11-16-calibration-v3": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
     "experiment/2026-11-14-anomaly-refinement": "91eaccd1943d183383bee9e5b6192d3cd62d2667",
     "experiment/2026-11-14-catboost": "4a78b7a0019dda05af6c5e6828e26552192188f9",
     "experiment/2026-11-15-event-duration": "114bb14bb45721a7f75941d69cb0b0428fcc9dc1",
@@ -1029,6 +1661,29 @@
     "status": "complete"
   },
   "champions_by_protocol": {
+    "cv_calibration_v3": {
+      "name": "v3_equalweight_ensemble_worst_two",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f3547f4793f1fae935cc9ea72331b1d3fdef",
+      "result_file": "reports/calibration_v3/v3_equalweight_ensemble_worst_two.json",
+      "pooled": {
+        "f1": 0.768513194045109,
+        "precision": 0.7757997936016512,
+        "recall": 0.7613621977465502,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7752,
+        "average_precision": 0.8489859471404703
+      },
+      "fold_f1": [
+        0.7550326797385621,
+        0.7647282402128468,
+        0.7895716945996276
+      ],
+      "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+      "protocol_version": "cv_calibration_v3",
+      "status": "complete"
+    },
     "cv_fullfit_v2": {
       "name": "v2_control60k",
       "branch": "experiment/2026-11-15-full-fit",
@@ -1105,6 +1760,23 @@
     "submission_count": 4,
     "new_submissions_this_run": 0,
     "quota_reset_notice": "not exposed by upload dialog; do not infer reset",
-    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard"
-  }
+    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard",
+    "submissions_this_run": 0
+  },
+  "daily_runs": [
+    {
+      "date": "2026-11-16",
+      "completed_at": "2026-11-16T00:11:12.743241+01:00",
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "8480f35",
+      "protocol_version": "cv_calibration_v3",
+      "result_count": 23,
+      "trained_fold_models": 12,
+      "audit": "reports/calibration_v3/audit.json",
+      "report": "reports/calibration_v3/RESULTS.md",
+      "submissions": 0,
+      "decision": "No promotion: most apparent gain from changing quantile grid, residual concentrated in one fold; references negative.",
+      "next_hypothesis": "Alternative whole-night calibration pairs with matched cutoff grids."
+    }
+  ]
 }

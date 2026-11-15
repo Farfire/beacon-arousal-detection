@@ -1,0 +1,269 @@
+{
+  "name": "v3_random_prevalence",
+  "status": "complete",
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8,
+          1
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9,
+          0
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9,
+          0
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Exploratory development: original outer validation nights; move lowest-index fit night to calibration; same uniform60k, seeds and models. Single-original-night control, pooled-two-night and worst-night cutoff use identical fitted models. Never compare numerical gains directly with V1 due to changed fit nights. Offline label-free whole-night feature normalization retained.",
+    "protocol_version": "cv_calibration_v3",
+    "parent_protocol": "configs/cv.json"
+  },
+  "protocol_sha256": "5fbd807a952bd2a211cb2e2725244ba51db0fc2754b0891f75dc664aa0ed0651",
+  "source_hashes": {
+    "experiments/calibration_v3.py": "d5b8ea9e2f7b51d691c107fc4032d507976782146d136ce32c58376db3ea854f",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "experiments/normalized_catboost.py": "9d2cadc4338ec3c25f5a7230e263dd20aa3b5a80bc0ca9e39c29ed32c930e634",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+    "experiments/calibration_v3_references.py": "c9011e245621a65a902a2edddda5758552fa84ac27695653af877c12849f481e"
+  },
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2",
+    "catboost": "1.2.10"
+  },
+  "threads": 2,
+  "normalization": "Existing offline label-free whole-night median/IQR and future context for multiscale; original unnormalized references unchanged",
+  "selection": "Preregistered; exploratory development only. No validation-selected settings.",
+  "sources_plan": "reports/calibration_v3/PLAN.md",
+  "params": {
+    "protocol_version": "cv_calibration_v3",
+    "seed": 42,
+    "threshold": "none",
+    "description": "random_prevalence"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8,
+        1
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "fit_prevalence": 0.024267537250962666,
+      "f1": 0.03528865500696487,
+      "precision": 0.0450414855788226,
+      "recall": 0.02900763358778626,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 2531
+    },
+    {
+      "fold": 1,
+      "fit": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9,
+        0
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "fit_prevalence": 0.03205233033524121,
+      "f1": 0.01621484671902711,
+      "precision": 0.011829944547134935,
+      "recall": 0.02576489533011272,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 2705
+    },
+    {
+      "fold": 2,
+      "fit": [
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9,
+        0
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "fit_prevalence": 0.023660418963616318,
+      "f1": 0.028565680949507143,
+      "precision": 0.03163992869875223,
+      "recall": 0.026035936927026035,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 2244
+    }
+  ],
+  "pooled": {
+    "f1": 0.028220300409649523,
+    "precision": 0.029010695187165775,
+    "recall": 0.02747183187745284,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 7480
+  },
+  "per_night": {
+    "0": {
+      "f1": 0.03882618510158013,
+      "precision": 0.07119205298013245,
+      "recall": 0.02669149596523898,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 604
+    },
+    "1": {
+      "f1": 0.011456628477905073,
+      "precision": 0.007616974972796518,
+      "recall": 0.0231023102310231,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 919
+    },
+    "2": {
+      "f1": 0.028446389496717725,
+      "precision": 0.03389830508474576,
+      "recall": 0.024505183788878417,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 767
+    },
+    "3": {
+      "f1": 0.04157043879907621,
+      "precision": 0.04830053667262969,
+      "recall": 0.03648648648648649,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 559
+    },
+    "4": {
+      "f1": 0.017155110793423873,
+      "precision": 0.013143483023001095,
+      "recall": 0.024691358024691357,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 913
+    },
+    "5": {
+      "f1": 0.0275,
+      "precision": 0.03138373751783167,
+      "recall": 0.024471635150166853,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 701
+    },
+    "6": {
+      "f1": 0.033950617283950615,
+      "precision": 0.04667609618104668,
+      "recall": 0.02667744543249798,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 707
+    },
+    "7": {
+      "f1": 0.0196078431372549,
+      "precision": 0.014891179839633447,
+      "recall": 0.02869757174392936,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 873
+    },
+    "8": {
+      "f1": 0.029812054439403757,
+      "precision": 0.029639175257731958,
+      "recall": 0.02998696219035202,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 776
+    },
+    "9": {
+      "f1": 0.02193419740777667,
+      "precision": 0.01664145234493192,
+      "recall": 0.03216374269005848,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 661
+    }
+  },
+  "elapsed_seconds": 1.1787610054016113,
+  "warnings": []
+}

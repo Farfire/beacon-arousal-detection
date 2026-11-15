@@ -15,9 +15,9 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 
 ## Follow-ups
 
-- [ ] Test multiple inner calibration nights before further parameter tuning.
+- [x] Test two inner calibration nights under versioned V3; grid confound isolated, no candidate promoted.
 - [ ] Seek new labelled nights for a genuinely untouched final evaluation.
-- [ ] Extend autoencoder training beyond 35 iterations and monitor convergence.
+- [x] Extend autoencoder training to150/300 iterations; negative results recorded on anomaly-refinement branch.
 - [x] Publish validated improvements: contextualHGB .60577 then multiscaleHGB .74500; ensemble .65459 did not improve the retained best.
 
 ## Daily research workflow
@@ -26,6 +26,7 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Daily00:00Europe/Paris automation configuredACTIVE.
 - [x] Verify all15nights/12channels/250Hz and bothlabelrepresentations.
 - [x] Extendedautoencoder/DBSCAN, temporalConv1D, normalizedCatBoost, multiscale/wavelet/duration and fullfitbudget experiments logged.
-- [ ] Compare multipleinnercalibration nights under a newversionedprotocol; rerun bothchampions and references.
+- [x] Compare multipleinnercalibration nights under V3; bothchampions and references rerun (23 results, branch8480f35).
+- [ ] Predeclare alternative calibration-night pairs with matched cutoff grids; verify gains beyond fold1 before any submission.
 - [ ] Evaluate longer spectralwindows/bandpassfiltering after fixingcalibration controls.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
