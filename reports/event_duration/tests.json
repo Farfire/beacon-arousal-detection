@@ -1,0 +1,14 @@
+{
+  "threshold_equivalence_checks": 912,
+  "interior_event_lengths_checked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "status": "passed",
+  "boundary_caveat": "nearest extension can preserve edge-touching runs shorter than 3 seconds; closing can also bridge edge-adjacent gaps."
+}

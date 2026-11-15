@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "source_sha256": {
+    "experiments/event_duration.py": "be66a5aeebbc2122f8a649be4cfeb7f7d641f2c5585bb39fad463f373bd48792",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8"
+  },
+  "variants": [
+    "hgb_smooth5_opening3",
+    "hgb_smooth5_closing_opening3"
+  ],
+  "outcome": "no_improvement",
+  "final_fit": "not_performed",
+  "kaggle_upload": false
+}
