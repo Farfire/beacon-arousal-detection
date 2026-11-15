@@ -1,0 +1,16 @@
+{
+  "protocol_version": "cv_fullfit_v2",
+  "protocol_sha256": "abe67839e39d68a1b8838217bf48b8e2d0dce6d1169995e17fa21d1ebcc94740",
+  "sources_sha256": {
+    "experiments/full_fit.py": "c9bb032cd6d60496242ed7ee430995df6b5f2890f87332df8df267d2733ab2d8",
+    "experiments/audit_full_fit.py": "5a716ff3e3306400c7c77f0d92c267f3eea3d5e6cd33cca36bc3210aa6a053d9",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+    "configs/cv.json": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+    "configs/cv_fullfit_v2.json": "abe67839e39d68a1b8838217bf48b8e2d0dce6d1169995e17fa21d1ebcc94740"
+  },
+  "shared_files_edited": false,
+  "offline_fullnight_unlabeled_normalization_and_future_context": true,
+  "comparison": "New V2 budget ablation, separate from V1 historical scoreboard; no Kaggle upload"
+}
