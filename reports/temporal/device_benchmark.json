@@ -1,0 +1,23 @@
+{
+  "synthetic_only": true,
+  "batch_shape": [
+    512,
+    46,
+    31
+  ],
+  "warmup_steps": 3,
+  "timed_steps": 10,
+  "threads": 2,
+  "torch": "2.14.1",
+  "results": [
+    {
+      "device": "cpu",
+      "seconds_per_training_batch": 0.11518296670401469
+    },
+    {
+      "device": "mps",
+      "seconds_per_training_batch": 0.006101758405566216
+    }
+  ],
+  "note": "Microbenchmark only; excludes real-data copies and fullfold inference, not accuracy or guaranteed end-to-end speed."
+}
