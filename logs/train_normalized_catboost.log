@@ -1,0 +1,132 @@
+Prepared combined 10 (26040, 502)
+Predicted 10 26040
+Prepared combined 11 (25830, 502)
+Predicted 11 25830
+Prepared combined 12 (29850, 502)
+Predicted 12 29850
+Prepared combined 13 (27150, 502)
+Predicted 13 27150
+Prepared combined 14 (36390, 502)
+Predicted 14 36390
+{
+  "variant": "equalweight",
+  "fit_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "calibration_records": [
+    9
+  ],
+  "fit_sample_seconds": 60000,
+  "seed": 42,
+  "refit_after_calibration": false,
+  "feature_count": 502,
+  "threshold": 0.5635449844956291,
+  "model_settings": {
+    "catboost": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "iterations": 600,
+      "sampling_frequency": "PerTree",
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "model_size_reg": 0.5,
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "posterior_sampling": false,
+      "border_count": 254,
+      "class_weights": [
+        1,
+        33.2270393371582
+      ],
+      "classes_count": 0,
+      "auto_class_weights": "Balanced",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05999999865889549,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64
+    },
+    "hgb": {
+      "categorical_features": "from_dtype",
+      "class_weight": "balanced",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 3.0,
+      "learning_rate": 0.065,
+      "loss": "log_loss",
+      "max_bins": 127,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 35,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "calibration_metrics": {
+    "f1": 0.8073089700996677,
+    "precision": 0.9346153846153846,
+    "recall": 0.7105263157894737,
+    "seconds": 25950,
+    "positive_seconds": 342,
+    "predicted_positive_seconds": 260,
+    "average_precision": 0.904483330835691
+  },
+  "fit_indices_sha256": "db2494559d08ed305aa67553209aa41ba6a6035d3962c1165d35e45ae8fcbcc0",
+  "submission_rows": 145260,
+  "predicted_positive_seconds": 3820,
+  "submission_sha256": "0c563eec34baf7c9fc3efe8c4d48b7b956c67ff10739bcbbf81c3e9060935c2f",
+  "model_sha256": "a76e1742f75e4306f9ba9ca4698326270cf064fa22e116ce97add3df207e4ef5",
+  "source_sha256": "f6d47693de036a69aa67b33773d493b7da7f4155688a9f3ae9d2007f2826d1e2",
+  "experiment_source_sha256": "9d2cadc4338ec3c25f5a7230e263dd20aa3b5a80bc0ca9e39c29ed32c930e634",
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "runtime_seconds": 63.99,
+  "notes": "Offline full-night label-free median/IQR and future context per recording; calibration score is not validation performance. No Kaggle upload."
+}

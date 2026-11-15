@@ -1,0 +1,13 @@
+{
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "sources": {
+    "experiments/normalized_catboost.py": "9d2cadc4338ec3c25f5a7230e263dd20aa3b5a80bc0ca9e39c29ed32c930e634",
+    "experiments/normalized_catboost_ensemble.py": "4369ca3f3be5682fbcada25f86416da2c635f18b63ca4ff4e05a019aec6fc3ea",
+    "experiments/train_normalized_catboost.py": "f6d47693de036a69aa67b33773d493b7da7f4155688a9f3ae9d2007f2826d1e2",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6"
+  },
+  "warnings": "No convergence warnings or failed fits in any completed validation run.",
+  "prediction_policy": "Full validation prediction CSVs stay local and untracked; no raw data, feature caches, symlinks or model files committed."
+}
