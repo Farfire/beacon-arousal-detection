@@ -40,6 +40,8 @@ def self_check():
     y=np.array([0,1,1,0],dtype=np.int8);s=np.array([.1,.5,.5,.9]);grid=np.array([.1,.5,.9,1.])
     assert np.allclose(f1_curve(y,s,grid),[metrics(y,(s>=t).astype(np.int8))['f1'] for t in grid])
     assert np.array_equal(f1_curve(np.zeros(4),s,grid),np.zeros(4))
+    thresholds,_=cutoffs_for({0:y,1:y},{0:s,1:s},[0,1])
+    assert all(np.array_equal(s>=t,s>=thresholds['single_control']) for t in thresholds.values())
     coverage=[]
     for f in CONFIG['folds']:
         a,b,c=map(set,(f['fit'],f['calibration'],f['validation']))
@@ -84,7 +86,7 @@ def main():
                 parts=[]
                 for r in val:
                     part=pd.DataFrame(dict(record=r,second=np.arange(len(y[r])),fold=fold['fold'],target=y[r],score=s[r],prediction=(s[r]>=t).astype(np.int8),threshold=t));parts.append(part);frames[method].append(part)
-                ff=pd.concat(parts);folds[method].append(dict(**fold,seed=seed,threshold=t,fit_sample_seconds=CONFIG['max_fit_seconds'],elapsed_seconds=time.time()-tick,calibration={str(r):metrics(y[r],(s[r]>=t).astype(np.int8),s[r]) for r in cal},calibration_reliability=reliability,**metrics(ff.target.to_numpy(),ff.prediction.to_numpy(),ff.score.to_numpy())))
+                ff=pd.concat(parts);folds[method].append(dict(**fold,seed=seed,threshold=t,fit_sample_seconds=CONFIG['max_fit_seconds'],elapsed_seconds=time.time()-tick,calibration_metrics={str(r):metrics(y[r],(s[r]>=t).astype(np.int8),s[r]) for r in cal},calibration_reliability=reliability,**metrics(ff.target.to_numpy(),ff.prediction.to_numpy(),ff.score.to_numpy())))
             print(name,'fold',fold['fold'],'cutoffs',thresholds,'f1',{m:folds[m][-1]['f1'] for m in folds},flush=True)
         for method,parts in frames.items():
             frame=pd.concat(parts,ignore_index=True).sort_values(['record','second']);assert len(frame)==sum(map(len,y.values())) and not frame.duplicated(['record','second']).any()
