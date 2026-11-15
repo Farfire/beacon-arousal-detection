@@ -31,8 +31,8 @@ Applies to all experiments and scheduled research. AGENTS.md remains the concise
 
 ## Kaggle submissions
 
-- User authorizes submissions to this competition as part of daily research. Read the live remaining quota and reset notice first. Maximum5 per Kaggle day, including manual submissions; local midnight may differ from reset.
-- Submit only distinct, documented candidates selected on local validation; do not tune thresholds against leaderboard feedback or fill quota with arbitrary variants.
+- User authorizes submissions to this competition as part of daily research. Read the live remaining quota and reset notice first. Strict maximum ONE per Kaggle day, including manual submissions; if any submission already occurred that Kaggle day, submit none. Local midnight may differ from reset.
+- Submit only the single strongest meaningful candidate when matched local validation provides clear improvement over the champion, including per-night results and cutoff reliability. Small or uncertain gains are insufficient: submit ZERO. Never tune thresholds against leaderboard feedback or fill quota.
 - Verify CSV columns identifier,target, all145260 expected unique IDs in sample order, finite0/1 targets, file hash and provenance. Do not upload raw data or labels.
 - Log local result and live public score separately in logs/submissions.jsonl, with timestamp/filename/hash/model commit/quota. Verify Success and leaderboard display before claiming publication. Do not overwrite historical submissions.
 - If login, CAPTCHA, quota, computer availability or competition closure prevents upload, retain the checked artifact and report the exact blocker. Do not bypass confirmations or silently switch accounts.

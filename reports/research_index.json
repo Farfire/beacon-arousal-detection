@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-15T11:03:33.369147+01:00",
+  "updated_at": "2026-11-16T00:04:16.823416+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -966,7 +966,17 @@
       "status": "complete"
     }
   ],
-  "active_ideas": [],
+  "active_ideas": [
+    {
+      "branch": "experiment/2026-11-16-calibration-v3",
+      "commit": "6c33b94",
+      "status": "running",
+      "protocol_version": "cv_calibration_v3",
+      "plan": "reports/calibration_v3/PLAN.md",
+      "worktree": "/Users/fabianarfire/Coding/Machine Learning Class/Beacon Arousal Detection/.worktrees/calibration-v3",
+      "started_at": "2026-11-16T00:04:16.823231+01:00"
+    }
+  ],
   "public_champion": {
     "verified_at": "2026-11-15T10:46:27.939223+01:00",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
@@ -1086,5 +1096,15 @@
   "validation_references": [
     "normalized_catboost_hgb_equalweight",
     "hgb_multiscale_combined_smooth5"
-  ]
+  ],
+  "live_verification": {
+    "checked_at": "2026-11-16T00:04:16.823416+01:00",
+    "best_public_f1": 0.745,
+    "latest_public_f1": 0.65459,
+    "rank": 7,
+    "submission_count": 4,
+    "new_submissions_this_run": 0,
+    "quota_reset_notice": "not exposed by upload dialog; do not infer reset",
+    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard"
+  }
 }
