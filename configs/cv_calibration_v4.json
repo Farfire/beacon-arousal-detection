@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "max_fit_seconds": 60000,
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "calibration": [
+        8,
+        7
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6
+      ],
+      "calibration": [
+        9,
+        8
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6
+      ],
+      "calibration": [
+        9,
+        7
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ]
+    }
+  ],
+  "notes": "Exploratory alternate pair: reserve highest-index original fit night. Identical pooled201 quantile grid for original-single, pooled-two and worst-two objectives. Same uniform60k seed42+fold. New fit sets, no direct V1/V3 score comparison. Existing label-free full-night normalization and future context retained.",
+  "protocol_version": "cv_calibration_v4",
+  "parent_protocol": "configs/cv.json"
+}
