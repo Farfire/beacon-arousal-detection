@@ -1,0 +1,230 @@
+{
+  "additional_identical_defaults_audit_refits": 3,
+  "status": "passed",
+  "result_count": 11,
+  "trained_fold_models": 21,
+  "checks": [
+    {
+      "name": "rf72_control",
+      "prediction_sha256": "4dee12cd8ac37ad93c1900142d81c564658e717d2b11d2ccc37caf5de70294bf",
+      "rows": 281520,
+      "pooled_f1": 0.18404819968440683
+    },
+    {
+      "name": "contextual_hgb_control",
+      "prediction_sha256": "3742ba606e9ab45c6d774656bfd6a6ae397816abd53874c4d2fe672b18d2a7ac",
+      "rows": 281520,
+      "pooled_f1": 0.5800728872997318
+    },
+    {
+      "name": "hgb_control",
+      "prediction_sha256": "9a61ca5b318e85f5eb6b545a70f6aa3525c144d0a08c77635fb973ccd9170c6d",
+      "rows": 281520,
+      "pooled_f1": 0.7432950191570882
+    },
+    {
+      "name": "catboost_control",
+      "prediction_sha256": "6df32ac244349b26d9bb13f48bdabf7eb61470c058ea0a2c6cf1015a0ccb6b8f",
+      "rows": 281520,
+      "pooled_f1": 0.7416580247666688
+    },
+    {
+      "name": "ensemble_control",
+      "prediction_sha256": "3e9d41a5f7373152417e5517eb12ccd0fb4b1dbf8ecbc39da20a7f6c445b67de",
+      "rows": 281520,
+      "pooled_f1": 0.7472876788058876
+    },
+    {
+      "name": "welch4",
+      "prediction_sha256": "61e4def38c16f5b66d27c8afa0e260e4246a5eab7018ddb24f18dfa1d299ed89",
+      "rows": 281520,
+      "pooled_f1": 0.7294244863630902
+    },
+    {
+      "name": "welch8",
+      "prediction_sha256": "fcd6cf46322ef6c5c7177d73c4927ee447b3f7c28ab3c04378dd0fca6f9930f8",
+      "rows": 281520,
+      "pooled_f1": 0.7329096632416702
+    },
+    {
+      "name": "bandpass_welch4",
+      "prediction_sha256": "f7eca39e61de813e748d54cfa1f83229a8781fb32518112f4056ad6e487f8423",
+      "rows": 281520,
+      "pooled_f1": 0.7375793909894937
+    },
+    {
+      "name": "welch4_blend",
+      "prediction_sha256": "8246973f63445aa97045086824b00074570cecc932681d492b4f9ed20455129e",
+      "rows": 281520,
+      "pooled_f1": 0.7542492012779553
+    },
+    {
+      "name": "welch8_blend",
+      "prediction_sha256": "88e94ad107637d0dcdf185d14dfee967ef7305de4f8209ffdac6abebd1d1002f",
+      "rows": 281520,
+      "pooled_f1": 0.7411735454997513
+    },
+    {
+      "name": "bandpass_welch4_blend",
+      "prediction_sha256": "7b9507c75f02d5064d1c5b37f270dd76227770b685abe5f5af1bb7ad5f8f9804",
+      "rows": 281520,
+      "pooled_f1": 0.7399218984680084
+    }
+  ],
+  "feature_checks": [
+    {
+      "variant": "welch4",
+      "night": 0,
+      "sha256": "7b979bd81633ac91f0d8024aab0b654dbc0d2d5f0662fa0d7d57d828c9b8293b"
+    },
+    {
+      "variant": "welch4",
+      "night": 1,
+      "sha256": "7d6b3f16c6a365d5dbe86a0d811b279e105c6fb3487f07d675b25d845ec8972d"
+    },
+    {
+      "variant": "welch4",
+      "night": 2,
+      "sha256": "3645fbc7fea3319d3f06a2986a6b0f7225ab36779ea341c35d79b2af50409941"
+    },
+    {
+      "variant": "welch4",
+      "night": 3,
+      "sha256": "f1541e6d8ef6814f8b18299915a8f2a7562b1c59b0c3d7efe5a24d2cb7ceac9d"
+    },
+    {
+      "variant": "welch4",
+      "night": 4,
+      "sha256": "54c6e3b2ffe7ae7e875d850e8d9f15c374b84a1d15488b948d82615fc78aab4c"
+    },
+    {
+      "variant": "welch4",
+      "night": 5,
+      "sha256": "89cdbcdc31da419ee354604c3ebcca342ece4598d10f5959045228278d367387"
+    },
+    {
+      "variant": "welch4",
+      "night": 6,
+      "sha256": "23abc313fafc27778780b0f882f12dc990368611eb12e59843fc3445562eaab1"
+    },
+    {
+      "variant": "welch4",
+      "night": 7,
+      "sha256": "ca2002b22e4453929b0d768692697731d1c4da6746ce59920eccb8df9aa87462"
+    },
+    {
+      "variant": "welch4",
+      "night": 8,
+      "sha256": "094799c46f6a6781450947ec683f6527b66d3d789b64326052a92f41eb3e5dea"
+    },
+    {
+      "variant": "welch4",
+      "night": 9,
+      "sha256": "6bf4dde62dc732bc6095a7d107a736083fca2c513a4a4632fda91bd5fce480d6"
+    },
+    {
+      "variant": "welch8",
+      "night": 0,
+      "sha256": "76b02f70023de041c2f76bd37566b03c2231f26376f8a9f685492ae40f8b71ce"
+    },
+    {
+      "variant": "welch8",
+      "night": 1,
+      "sha256": "4ac4facc0789556b78f3542183e86f690e5556c89275858d4ca4443a2f92ac5b"
+    },
+    {
+      "variant": "welch8",
+      "night": 2,
+      "sha256": "f51677aac9612051438bca8467fee1887f6ac1668273180b3d8ee37500151c46"
+    },
+    {
+      "variant": "welch8",
+      "night": 3,
+      "sha256": "932b698ffd0caae9fad02e7207f04870313498c3729e3b7f4adc96b51ff1c708"
+    },
+    {
+      "variant": "welch8",
+      "night": 4,
+      "sha256": "50f5088a309290277be474c48b814930e2140ce4375f5bfd97711772a504ef3f"
+    },
+    {
+      "variant": "welch8",
+      "night": 5,
+      "sha256": "7b782113567f5187197837ba642b3c45efbef703ef1b53b4fd3e84ab49ce92b3"
+    },
+    {
+      "variant": "welch8",
+      "night": 6,
+      "sha256": "e9805e48cb336c96658191932ad1e4bc1b872a3cb5828937bbb3342716a14e8a"
+    },
+    {
+      "variant": "welch8",
+      "night": 7,
+      "sha256": "08c782acb69cf6f2ca4046e52d4fd2b3486b8f24a929a3a9f140b025cd2fd736"
+    },
+    {
+      "variant": "welch8",
+      "night": 8,
+      "sha256": "ca114ab32aea4a40f0ec2bcc5cad8f70bd05ce94f59e558a4fecd395586567bf"
+    },
+    {
+      "variant": "welch8",
+      "night": 9,
+      "sha256": "3c536f19f0b028a819af2a5e18924374fa8fd8cb08142050dc6cc642c2f84939"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 0,
+      "sha256": "b828c93895c8449df2b49672c73de574f2c781aa303e11d2dc3fbf2b0549aeac"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 1,
+      "sha256": "a1eaf40a50769f6b8ae911b2f5a94ddb3b1d57987c43eb03be437849358a9293"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 2,
+      "sha256": "31fa9f7c6a2f8f459becce78ce58e5a5005e3bbc085d652699ba2af861807b05"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 3,
+      "sha256": "24678eeb7d8e2d64e8e384566d4e1867cc48361176bf6f065ccd5cb76721334b"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 4,
+      "sha256": "7b9b19db8d68921b5d3a06a6396c5fc55480684c25fb451f836159d5704d0dcb"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 5,
+      "sha256": "618898522e0089aaca45a1bdb997ba149164617ccc42e3d0fa5a8014d499a2d0"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 6,
+      "sha256": "6f373c494a718a4c6fb294ab2bdad8112d5111d4fa8a784a422ee7c74f63a9af"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 7,
+      "sha256": "e5ce998e1295dd5324cda55152504b533399e30cdbc6620729b0d64fb20ec294"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 8,
+      "sha256": "336832bbafb0420591ca65efc16049b031d33c2c41279c68c495025a2934f1b7"
+    },
+    {
+      "variant": "bandpass_welch4",
+      "night": 9,
+      "sha256": "8cc9010cf9fdddfbf3156f5b7ae052ffc2ee5f085ddf8116dc83933701ebd98f"
+    }
+  ],
+  "script_sha256": "a5034d7b62591f5875090368979cf9fa1e61207db49ad28d3be2b24822278702",
+  "preregistration_plan_sha256": "ed6bdc4bc0178090ff7f2b258f2af9d0c3b40c817efd2470e4114c42d988b305",
+  "matched_controls": "All five originalV1 pooledF1 values reproduced to1e-14; no protocol change.",
+  "calibration": "Calibration-only201grid and shared calibrate agree; thirds are descriptive, not independent-night reliability evidence."
+}
