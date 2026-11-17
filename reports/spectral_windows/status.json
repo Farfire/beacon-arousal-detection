@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+  "protocol_file_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "source_hashes": {
+    "experiments/spectral_windows.py": "2f42fba44cc2bd421df3939b843e305be9bbca9c0cc8cd06b1e62c365a102453",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "experiments/normalized_catboost.py": "9d2cadc4338ec3c25f5a7230e263dd20aa3b5a80bc0ca9e39c29ed32c930e634",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8"
+  },
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2",
+    "catboost": "1.2.10"
+  },
+  "threads": 2,
+  "sources_plan": "reports/spectral_windows/PLAN.md",
+  "normalization": "Original offline label-free whole-night median/IQR; same transform for appended72 relative bandpowers, minIQR.05 clip[-12,12]. Complete-record future information retained.",
+  "selection": "Preregistered fixed variants; reused validation nights are exploratory development data."
+}

@@ -28,5 +28,6 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Extendedautoencoder/DBSCAN, temporalConv1D, normalizedCatBoost, multiscale/wavelet/duration and fullfitbudget experiments logged.
 - [x] Compare multipleinnercalibration nights under V3; bothchampions and references rerun (23 results, branch8480f35).
 - [x] Alternate calibration-night pairs with matched grids tested under V4 (1904720): HGB declines, ensemble +.000065 only fold1; no promotion or submission.
-- [ ] Preregister longer spectral-window/bandpass ablation under unchanged configs/cv.json, with both champion families and reference controls. Pause further calibration-pair search on reused validation nights.
+- [x] Longer spectral-window/bandpass ablation under unchangedV1 completed (7539064): standalone candidates regress; fixed4s/CatBoost blend .754249 improves allfolds but remains unpromoted due small gain/night8 regression. ZERO uploads.
+- [ ] Seek independent labelled nights to assess unpromoted4s blend; preregister short-window versus preceding30s spectral contrasts with unchangedV1 controls. Pause arbitrary calibration-pair/cutoff searches.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
