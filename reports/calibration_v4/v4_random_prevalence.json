@@ -1,0 +1,269 @@
+{
+  "name": "v4_random_prevalence",
+  "status": "complete",
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "calibration": [
+          8,
+          7
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "calibration": [
+          9,
+          8
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ],
+        "calibration": [
+          9,
+          7
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Exploratory alternate pair: reserve highest-index original fit night. Identical pooled201 quantile grid for original-single, pooled-two and worst-two objectives. Same uniform60k seed42+fold. New fit sets, no direct V1/V3 score comparison. Existing label-free full-night normalization and future context retained.",
+    "protocol_version": "cv_calibration_v4",
+    "parent_protocol": "configs/cv.json"
+  },
+  "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+  "source_hashes": {
+    "experiments/calibration_v4.py": "927c2ee6c905be08e4ee52a52a8cdb4d7ff548ab71bb48833721b77c1a6ff5c6",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "experiments/normalized_catboost.py": "9d2cadc4338ec3c25f5a7230e263dd20aa3b5a80bc0ca9e39c29ed32c930e634",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8",
+    "experiments/calibration_v4_references.py": "31cb27800919ed642e92f91d10ad135ab62e7fc61afc7d7f7c1604773082838e"
+  },
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2",
+    "catboost": "1.2.10"
+  },
+  "threads": 2,
+  "normalization": "Existing offline label-free whole-night median/IQR and future context for multiscale; original unnormalized references unchanged",
+  "selection": "Preregistered; exploratory development only. No validation-selected settings.",
+  "sources_plan": "reports/calibration_v4/PLAN.md",
+  "params": {
+    "protocol_version": "cv_calibration_v4",
+    "seed": 42,
+    "threshold": "none",
+    "description": "random_prevalence"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "calibration": [
+        8,
+        7
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "fit_prevalence": 0.022766045548654246,
+      "f1": 0.03501512016552602,
+      "precision": 0.04674883127921802,
+      "recall": 0.027989821882951654,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 2353
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6
+      ],
+      "calibration": [
+        9,
+        8
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "fit_prevalence": 0.03943141435678749,
+      "f1": 0.019327915660004392,
+      "precision": 0.013289036544850499,
+      "recall": 0.03542673107890499,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 3311
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6
+      ],
+      "calibration": [
+        9,
+        7
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "fit_prevalence": 0.032867763009686864,
+      "f1": 0.036196004780604404,
+      "precision": 0.03386581469648562,
+      "recall": 0.03887055372203887,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 3130
+    }
+  ],
+  "pooled": {
+    "f1": 0.0311507817648116,
+    "precision": 0.029565612917898568,
+    "recall": 0.03291555893151032,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 8794
+  },
+  "per_night": {
+    "0": {
+      "f1": 0.037753222836095765,
+      "precision": 0.07308377896613191,
+      "recall": 0.025450031036623216,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 561
+    },
+    "1": {
+      "f1": 0.01675977653631285,
+      "precision": 0.010628875110717449,
+      "recall": 0.039603960396039604,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 1129
+    },
+    "2": {
+      "f1": 0.038734057628719884,
+      "precision": 0.038825757575757576,
+      "recall": 0.03864278982092366,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 1056
+    },
+    "3": {
+      "f1": 0.04120443740095087,
+      "precision": 0.04980842911877394,
+      "recall": 0.03513513513513514,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 522
+    },
+    "4": {
+      "f1": 0.0199501246882793,
+      "precision": 0.014311270125223614,
+      "recall": 0.03292181069958848,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 1118
+    },
+    "5": {
+      "f1": 0.033666491320357705,
+      "precision": 0.031936127744510975,
+      "recall": 0.035595105672969966,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 1002
+    },
+    "6": {
+      "f1": 0.034976152623211444,
+      "precision": 0.05076923076923077,
+      "recall": 0.02667744543249798,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 650
+    },
+    "7": {
+      "f1": 0.02109426499670402,
+      "precision": 0.015037593984962405,
+      "recall": 0.03532008830022075,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 1064
+    },
+    "8": {
+      "f1": 0.03588907014681892,
+      "precision": 0.030783582089552237,
+      "recall": 0.04302477183833116,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 1072
+    },
+    "9": {
+      "f1": 0.02079002079002079,
+      "precision": 0.016129032258064516,
+      "recall": 0.029239766081871343,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 620
+    }
+  },
+  "elapsed_seconds": 1.1230688095092773,
+  "warnings": []
+}

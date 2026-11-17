@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-16T00:11:12.743241+01:00",
+  "updated_at": "2026-11-17T02:12:42.127957+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -1605,6 +1605,507 @@
       "sources": "reports/calibration_v3/PLAN.md",
       "outcome": "diagnostic_complete_not_promoted",
       "next_step": "Check alternative prespecified calibration pairs with matched cutoff grids; do not infer general gain from one fold."
+    },
+    {
+      "name": "v4_all_negative",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_all_negative.json",
+      "pooled": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 0
+      },
+      "fold_f1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4_references.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_all_positive",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_all_positive.json",
+      "pooled": {
+        "f1": 0.054585220735335276,
+        "precision": 0.028058397271952258,
+        "recall": 1.0,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 281520
+      },
+      "fold_f1": [
+        0.07384441939120631,
+        0.0290893760539629,
+        0.05588859171815918
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4_references.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_catboost_depth6_pooled_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_catboost_depth6_pooled_two.json",
+      "pooled": {
+        "f1": 0.7403612479474548,
+        "precision": 0.7693147693147693,
+        "recall": 0.7135080389922775,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7326,
+        "average_precision": 0.8260381930035918
+      },
+      "fold_f1": [
+        0.7260309278350515,
+        0.7368421052631579,
+        0.7640538400633412
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_catboost_depth6_single_common_grid",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_catboost_depth6_single_common_grid.json",
+      "pooled": {
+        "f1": 0.73800832532821,
+        "precision": 0.7467599792638673,
+        "recall": 0.7294594252437018,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7716,
+        "average_precision": 0.8260381930035918
+      },
+      "fold_f1": [
+        0.7260309278350515,
+        0.7242240456653586,
+        0.7640538400633412
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_catboost_depth6_worst_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_catboost_depth6_worst_two.json",
+      "pooled": {
+        "f1": 0.723922942206655,
+        "precision": 0.8103826850690088,
+        "recall": 0.6541334346119762,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6376,
+        "average_precision": 0.8260381930035918
+      },
+      "fold_f1": [
+        0.6895741556534508,
+        0.7368421052631579,
+        0.7640538400633412
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_contextual_hgb_pooled_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_contextual_hgb_pooled_two.json",
+      "pooled": {
+        "f1": 0.5708339114749549,
+        "precision": 0.6314658480429778,
+        "recall": 0.5208254209393595,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6515,
+        "average_precision": 0.6541986823152459
+      },
+      "fold_f1": [
+        0.5492546986390149,
+        0.6413263243024666,
+        0.5637025481019241
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_contextual_hgb_single_common_grid",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_contextual_hgb_single_common_grid.json",
+      "pooled": {
+        "f1": 0.5406034169392948,
+        "precision": 0.6349043715846995,
+        "recall": 0.47069249272059754,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 5856,
+        "average_precision": 0.6541986823152459
+      },
+      "fold_f1": [
+        0.47124977326319606,
+        0.6413263243024666,
+        0.5637025481019241
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_contextual_hgb_worst_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_contextual_hgb_worst_two.json",
+      "pooled": {
+        "f1": 0.5406034169392948,
+        "precision": 0.6349043715846995,
+        "recall": 0.47069249272059754,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 5856,
+        "average_precision": 0.6541986823152459
+      },
+      "fold_f1": [
+        0.47124977326319606,
+        0.6413263243024666,
+        0.5637025481019241
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_equalweight_ensemble_pooled_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_equalweight_ensemble_pooled_two.json",
+      "pooled": {
+        "f1": 0.7439989448694276,
+        "precision": 0.7764624913971094,
+        "recall": 0.7141410305101912,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7265,
+        "average_precision": 0.8291040665021314
+      },
+      "fold_f1": [
+        0.7261029411764706,
+        0.7423363711681856,
+        0.7713283989092325
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_equalweight_ensemble_single_common_grid",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_equalweight_ensemble_single_common_grid.json",
+      "pooled": {
+        "f1": 0.7439339184305628,
+        "precision": 0.7587205475845729,
+        "recall": 0.7297126218508672,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7597,
+        "average_precision": 0.8291040665021314
+      },
+      "fold_f1": [
+        0.7261029411764706,
+        0.7421704297159505,
+        0.7713283989092325
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_equalweight_ensemble_worst_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_equalweight_ensemble_worst_two.json",
+      "pooled": {
+        "f1": 0.7439989448694276,
+        "precision": 0.7764624913971094,
+        "recall": 0.7141410305101912,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7265,
+        "average_precision": 0.8291040665021314
+      },
+      "fold_f1": [
+        0.7261029411764706,
+        0.7423363711681856,
+        0.7713283989092325
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_multiscale_hgb_pooled_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_multiscale_hgb_pooled_two.json",
+      "pooled": {
+        "f1": 0.7407997874319118,
+        "precision": 0.7793151642208246,
+        "recall": 0.7059121407773136,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7155,
+        "average_precision": 0.8238079202320492
+      },
+      "fold_f1": [
+        0.7195527751896712,
+        0.74422511549769,
+        0.7701550387596899
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_multiscale_hgb_single_common_grid",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_multiscale_hgb_single_common_grid.json",
+      "pooled": {
+        "f1": 0.7420664206642067,
+        "precision": 0.7215644061715106,
+        "recall": 0.7637675655146221,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8361,
+        "average_precision": 0.8238079202320492
+      },
+      "fold_f1": [
+        0.7195527751896712,
+        0.7432286023835319,
+        0.7698226831716293
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_multiscale_hgb_worst_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_multiscale_hgb_worst_two.json",
+      "pooled": {
+        "f1": 0.7407997874319118,
+        "precision": 0.7793151642208246,
+        "recall": 0.7059121407773136,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7155,
+        "average_precision": 0.8238079202320492
+      },
+      "fold_f1": [
+        0.7195527751896712,
+        0.74422511549769,
+        0.7701550387596899
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_random_prevalence",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_random_prevalence.json",
+      "pooled": {
+        "f1": 0.0311507817648116,
+        "precision": 0.029565612917898568,
+        "recall": 0.03291555893151032,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8794
+      },
+      "fold_f1": [
+        0.03501512016552602,
+        0.019327915660004392,
+        0.036196004780604404
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4_references.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_rf72_pooled_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_rf72_pooled_two.json",
+      "pooled": {
+        "f1": 0.1973414534168765,
+        "precision": 0.1835911963390717,
+        "recall": 0.2133181415369034,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 9178,
+        "average_precision": 0.11585916410570266
+      },
+      "fold_f1": [
+        0.23768661102621372,
+        0.17501833292593497,
+        0.14110292475999106
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_rf72_single_common_grid",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_rf72_single_common_grid.json",
+      "pooled": {
+        "f1": 0.1779962192816635,
+        "precision": 0.2209913631242959,
+        "recall": 0.14900620331687556,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 5326,
+        "average_precision": 0.11585916410570266
+      },
+      "fold_f1": [
+        0.2139083250035699,
+        0.1523809523809524,
+        0.12944983818770225
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
+    },
+    {
+      "name": "v4_rf72_worst_two",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "result_file": "reports/calibration_v4/v4_rf72_worst_two.json",
+      "pooled": {
+        "f1": 0.2102213180445102,
+        "precision": 0.20487863494352318,
+        "recall": 0.21585010760855805,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8322,
+        "average_precision": 0.11585916410570266
+      },
+      "fold_f1": [
+        0.2554255425542554,
+        0.1523809523809524,
+        0.12944983818770225
+      ],
+      "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+      "protocol_version": "cv_calibration_v4",
+      "status": "complete",
+      "script": "experiments/calibration_v4.py",
+      "config": "configs/cv_calibration_v4.json",
+      "sources": "reports/calibration_v4/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Pause calibration-pair search; preregister longer spectral windows under original V1 protocol with matched champion/reference controls."
     }
   ],
   "active_ideas": [],
@@ -1635,7 +2136,8 @@
     "experiment/2026-11-14-multiscale": "8b6f547c573cbd63e37ca08f596fdbf9f9f7156a",
     "experiment/2026-11-15-normalized-catboost": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d",
     "experiment/2026-11-14-temporal": "2ba8ac1eeba63a2cb5d9734a1b807ea7b117dc1b",
-    "experiment/2026-11-15-wavelet-multiscale": "35104ab0bb97245eff2092f193574d2ffd7d9f56"
+    "experiment/2026-11-15-wavelet-multiscale": "35104ab0bb97245eff2092f193574d2ffd7d9f56",
+    "experiment/2026-11-17-calibration-v4": "190472044240b2fe401bd19855ee6be795da35d9"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -1753,15 +2255,16 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-11-16T00:04:16.823416+01:00",
+    "checked_at": "2026-11-17T02:08:23.986488+01:00",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
     "rank": 7,
     "submission_count": 4,
     "new_submissions_this_run": 0,
-    "quota_reset_notice": "not exposed by upload dialog; do not infer reset",
-    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard",
-    "submissions_this_run": 0
+    "submissions_this_run": 0,
+    "remaining_kaggle_quota": 5,
+    "quota_reset_notice": "You have 5 submissions remaining today. This resets in a day.",
+    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard"
   },
   "daily_runs": [
     {
@@ -1777,6 +2280,21 @@
       "submissions": 0,
       "decision": "No promotion: most apparent gain from changing quantile grid, residual concentrated in one fold; references negative.",
       "next_hypothesis": "Alternative whole-night calibration pairs with matched cutoff grids."
+    },
+    {
+      "date": "2026-11-17",
+      "completed_at": "2026-11-17T02:12:42.127957+01:00",
+      "branch": "experiment/2026-11-17-calibration-v4",
+      "commit": "190472044240b2fe401bd19855ee6be795da35d9",
+      "preregistration_commit": "eebc359",
+      "protocol_version": "cv_calibration_v4",
+      "result_count": 18,
+      "trained_fold_models": 12,
+      "audit": "reports/calibration_v4/audit.json",
+      "report": "reports/calibration_v4/RESULTS.md",
+      "submissions": 0,
+      "decision": "No promotion: multiscale HGB pooled F1 decreases; ensemble gain .000065 only fold1; per-night regressions.",
+      "next_hypothesis": "Longer spectral windows/bandpass under unchanged V1 protocol; seek new labelled nights."
     }
   ]
 }

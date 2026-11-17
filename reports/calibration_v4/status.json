@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "calibration": [
+          8,
+          7
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "calibration": [
+          9,
+          8
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ],
+        "calibration": [
+          9,
+          7
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Exploratory alternate pair: reserve highest-index original fit night. Identical pooled201 quantile grid for original-single, pooled-two and worst-two objectives. Same uniform60k seed42+fold. New fit sets, no direct V1/V3 score comparison. Existing label-free full-night normalization and future context retained.",
+    "protocol_version": "cv_calibration_v4",
+    "parent_protocol": "configs/cv.json"
+  },
+  "protocol_sha256": "90bd9e2eb88dc0ec89066e1b54017dc9e9d7ea26a41d997d622007d30fba2100",
+  "source_hashes": {
+    "experiments/calibration_v4.py": "927c2ee6c905be08e4ee52a52a8cdb4d7ff548ab71bb48833721b77c1a6ff5c6",
+    "experiments/multiscale.py": "da5cb101e44f3e291b45342289d3d3f20f1cabe2953f293fccb56bf8f2d7bd20",
+    "experiments/supervised.py": "5fd3f582dd3eeb987207c5db53c4536ce914a9bcb20222d6685c02c039c883a6",
+    "experiments/normalized_catboost.py": "9d2cadc4338ec3c25f5a7230e263dd20aa3b5a80bc0ca9e39c29ed32c930e634",
+    "src/beacon/evaluation.py": "f7f4215330f3441e2822ad92a4421f4a4203526a3ba07638a9024de1b96bd5f8"
+  },
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2",
+    "catboost": "1.2.10"
+  },
+  "threads": 2,
+  "normalization": "Existing offline label-free whole-night median/IQR and future context for multiscale; original unnormalized references unchanged",
+  "selection": "Preregistered; exploratory development only. No validation-selected settings.",
+  "sources_plan": "reports/calibration_v4/PLAN.md"
+}

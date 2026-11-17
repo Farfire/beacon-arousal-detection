@@ -27,6 +27,6 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Verify all15nights/12channels/250Hz and bothlabelrepresentations.
 - [x] Extendedautoencoder/DBSCAN, temporalConv1D, normalizedCatBoost, multiscale/wavelet/duration and fullfitbudget experiments logged.
 - [x] Compare multipleinnercalibration nights under V3; bothchampions and references rerun (23 results, branch8480f35).
-- [ ] Predeclare alternative calibration-night pairs with matched cutoff grids; verify gains beyond fold1 before any submission.
-- [ ] Evaluate longer spectralwindows/bandpassfiltering after fixingcalibration controls.
+- [x] Alternate calibration-night pairs with matched grids tested under V4 (1904720): HGB declines, ensemble +.000065 only fold1; no promotion or submission.
+- [ ] Preregister longer spectral-window/bandpass ablation under unchanged configs/cv.json, with both champion families and reference controls. Pause further calibration-pair search on reused validation nights.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
