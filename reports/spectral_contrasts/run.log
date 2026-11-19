@@ -1,0 +1,24 @@
+contrast fold 0 f1 0.7505070993914807 cutoff 0.5327556462969179
+contrast fold 1 f1 0.7167519181585678 cutoff 0.3392515128365239
+contrast fold 2 f1 0.7596834652228238 cutoff 0.6223852319740591
+COMPLETE contrast {'f1': 0.7463592233009708, 'precision': 0.7983556901774124, 'recall': 0.7007216103304216, 'seconds': 281520, 'positive_seconds': 7899, 'predicted_positive_seconds': 6933, 'average_precision': 0.8609573533832866}
+raw_contrast fold 0 f1 0.7494046785264042 cutoff 0.5216222899190978
+raw_contrast fold 1 f1 0.6918819188191881 cutoff 0.3064685807046521
+raw_contrast fold 2 f1 0.7765464436832561 cutoff 0.5734022999345536
+COMPLETE raw_contrast {'f1': 0.7459945291129347, 'precision': 0.7682092555331992, 'recall': 0.7250284846183062, 'seconds': 281520, 'positive_seconds': 7899, 'predicted_positive_seconds': 7455, 'average_precision': 0.8555043485018212}
+normalized_contrast fold 0 f1 0.7183501430076773 cutoff 0.5583379557498491
+normalized_contrast fold 1 f1 0.7181789034947098 cutoff 0.34122653583659074
+normalized_contrast fold 2 f1 0.7902356902356902 cutoff 0.3500399545339747
+COMPLETE normalized_contrast {'f1': 0.7455101260985861, 'precision': 0.7500961168781238, 'recall': 0.7409798708697304, 'seconds': 281520, 'positive_seconds': 7899, 'predicted_positive_seconds': 7803, 'average_precision': 0.8515525260598422}
+contrast_blend fold 0 f1 0.7728140511645666 cutoff 0.46140123300129554
+contrast_blend fold 1 f1 0.6930091185410334 cutoff 0.3246593255212659
+contrast_blend fold 2 f1 0.7708333333333334 cutoff 0.5941660445253002
+COMPLETE contrast_blend {'f1': 0.7558436701365081, 'precision': 0.7444744597249509, 'recall': 0.7675655146221041, 'seconds': 281520, 'positive_seconds': 7899, 'predicted_positive_seconds': 8144, 'average_precision': 0.8612857394199698}
+raw_contrast_blend fold 0 f1 0.763695219123506 cutoff 0.4551330746567106
+raw_contrast_blend fold 1 f1 0.6824162679425837 cutoff 0.3114423314752925
+raw_contrast_blend fold 2 f1 0.7767068273092369 cutoff 0.5655930832400313
+COMPLETE raw_contrast_blend {'f1': 0.7510393739300563, 'precision': 0.7262622679437153, 'recall': 0.7775667806051398, 'seconds': 281520, 'positive_seconds': 7899, 'predicted_positive_seconds': 8457, 'average_precision': 0.8580917937402821}
+normalized_contrast_blend fold 0 f1 0.7286844418400235 cutoff 0.5929078127635956
+normalized_contrast_blend fold 1 f1 0.6906211936662606 cutoff 0.3239007933223283
+normalized_contrast_blend fold 2 f1 0.7710261569416499 cutoff 0.5782121278802452
+COMPLETE normalized_contrast_blend {'f1': 0.7343501326259947, 'precision': 0.7710625261105696, 'recall': 0.7009748069375871, 'seconds': 281520, 'positive_seconds': 7899, 'predicted_positive_seconds': 7181, 'average_precision': 0.8564701043274894}
