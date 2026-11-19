@@ -1,0 +1,1 @@
+{"time": "2026-11-20T00:04:33.798043+01:00", "phase": "frozen preflight", "error": "Missing frozen prediction CSV links in isolated worktree; no model fit attempted", "resolution": "Linked original ignored prediction files; rerun full frozen audit"}

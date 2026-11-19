@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-18T00:22:42.583157+01:00",
+  "updated_at": "2026-11-20T00:11:47.035928+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2414,6 +2414,180 @@
       "sources": "reports/spectral_windows/PLAN.md",
       "outcome": "negative_ablation_not_promoted",
       "next_step": "Keep4s blend unpromoted; seek new labelled nights; preregister short-window versus preceding30s spectral contrasts under unchangedV1. No arbitrary cutoff/night-pair tuning."
+    },
+    {
+      "name": "contrast_blend",
+      "branch": "experiment/2026-11-20-spectral-contrasts",
+      "commit": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+      "preregistration_commit": "3816d5a",
+      "result_file": "reports/spectral_contrasts/contrast_blend.json",
+      "pooled": {
+        "f1": 0.7558436701365081,
+        "precision": 0.7444744597249509,
+        "recall": 0.7675655146221041,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8144,
+        "average_precision": 0.8612857394199698
+      },
+      "fold_f1": [
+        0.7728140511645666,
+        0.6930091185410334,
+        0.7708333333333334
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/spectral_contrasts.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spectral_contrasts/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
+    },
+    {
+      "name": "raw_contrast_blend",
+      "branch": "experiment/2026-11-20-spectral-contrasts",
+      "commit": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+      "preregistration_commit": "3816d5a",
+      "result_file": "reports/spectral_contrasts/raw_contrast_blend.json",
+      "pooled": {
+        "f1": 0.7510393739300563,
+        "precision": 0.7262622679437153,
+        "recall": 0.7775667806051398,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8457,
+        "average_precision": 0.8580917937402821
+      },
+      "fold_f1": [
+        0.763695219123506,
+        0.6824162679425837,
+        0.7767068273092369
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/spectral_contrasts.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spectral_contrasts/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
+    },
+    {
+      "name": "contrast",
+      "branch": "experiment/2026-11-20-spectral-contrasts",
+      "commit": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+      "preregistration_commit": "3816d5a",
+      "result_file": "reports/spectral_contrasts/contrast.json",
+      "pooled": {
+        "f1": 0.7463592233009708,
+        "precision": 0.7983556901774124,
+        "recall": 0.7007216103304216,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6933,
+        "average_precision": 0.8609573533832866
+      },
+      "fold_f1": [
+        0.7505070993914807,
+        0.7167519181585678,
+        0.7596834652228238
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/spectral_contrasts.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spectral_contrasts/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
+    },
+    {
+      "name": "raw_contrast",
+      "branch": "experiment/2026-11-20-spectral-contrasts",
+      "commit": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+      "preregistration_commit": "3816d5a",
+      "result_file": "reports/spectral_contrasts/raw_contrast.json",
+      "pooled": {
+        "f1": 0.7459945291129347,
+        "precision": 0.7682092555331992,
+        "recall": 0.7250284846183062,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7455,
+        "average_precision": 0.8555043485018212
+      },
+      "fold_f1": [
+        0.7494046785264042,
+        0.6918819188191881,
+        0.7765464436832561
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/spectral_contrasts.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spectral_contrasts/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
+    },
+    {
+      "name": "normalized_contrast",
+      "branch": "experiment/2026-11-20-spectral-contrasts",
+      "commit": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+      "preregistration_commit": "3816d5a",
+      "result_file": "reports/spectral_contrasts/normalized_contrast.json",
+      "pooled": {
+        "f1": 0.7455101260985861,
+        "precision": 0.7500961168781238,
+        "recall": 0.7409798708697304,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7803,
+        "average_precision": 0.8515525260598422
+      },
+      "fold_f1": [
+        0.7183501430076773,
+        0.7181789034947098,
+        0.7902356902356902
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/spectral_contrasts.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spectral_contrasts/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
+    },
+    {
+      "name": "normalized_contrast_blend",
+      "branch": "experiment/2026-11-20-spectral-contrasts",
+      "commit": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+      "preregistration_commit": "3816d5a",
+      "result_file": "reports/spectral_contrasts/normalized_contrast_blend.json",
+      "pooled": {
+        "f1": 0.7343501326259947,
+        "precision": 0.7710625261105696,
+        "recall": 0.7009748069375871,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7181,
+        "average_precision": 0.8564701043274894
+      },
+      "fold_f1": [
+        0.7286844418400235,
+        0.6906211936662606,
+        0.7710261569416499
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/spectral_contrasts.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spectral_contrasts/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
     }
   ],
   "active_ideas": [],
@@ -2446,7 +2620,8 @@
     "experiment/2026-11-14-temporal": "2ba8ac1eeba63a2cb5d9734a1b807ea7b117dc1b",
     "experiment/2026-11-15-wavelet-multiscale": "35104ab0bb97245eff2092f193574d2ffd7d9f56",
     "experiment/2026-11-17-calibration-v4": "190472044240b2fe401bd19855ee6be795da35d9",
-    "experiment/2026-11-18-spectral-windows": "75390648dbd59171251c384aaa2e3677e938ecbf"
+    "experiment/2026-11-18-spectral-windows": "75390648dbd59171251c384aaa2e3677e938ecbf",
+    "experiment/2026-11-20-spectral-contrasts": "ef20d18356f519d0a325a8253b26d5c53b418fcc"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -2564,11 +2739,11 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-11-18",
-    "verification_scope": "Run-start live Chrome submissions history, quota dialog and public leaderboard",
+    "checked_at": "2026-11-20",
+    "verification_scope": "Run-start live Chrome submissions history, upload quota dialog and public leaderboard",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
-    "rank": 9,
+    "rank": 11,
     "submission_count": 4,
     "new_submissions_this_run": 0,
     "submissions_this_run": 0,
@@ -2625,6 +2800,28 @@
       },
       "decision": "No promotion/upload:4s blend improves allfolds but pooledgain .006962 is small, night8 loses .066465 and night0 .013422; single-calibration-night reliability remains limited.",
       "next_hypothesis": "Keep4s blend unpromoted; seek new labelled nights; preregister short-window versus preceding30s spectral contrasts under unchangedV1. No arbitrary cutoff/night-pair tuning."
+    },
+    {
+      "date": "2026-11-20",
+      "completed_at": "2026-11-20T00:11:47.035928+01:00",
+      "branch": "experiment/2026-11-20-spectral-contrasts",
+      "commit": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+      "preregistration_commit": "3816d5a",
+      "implementation_commit": "278084b",
+      "protocol_version": "cv_v1",
+      "result_count": 6,
+      "trained_fold_models": 9,
+      "frozen_references_reaudited": 6,
+      "audit": "reports/spectral_contrasts/audit.json",
+      "report": "reports/spectral_contrasts/RESULTS.md",
+      "external_eligibility": "reports/spectral_contrasts/EXTERNAL_ELIGIBILITY.md",
+      "submissions": 0,
+      "best_unpromoted_candidate": {
+        "name": "contrast_blend",
+        "pooled_f1": 0.7558436701365081
+      },
+      "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best contrast_blend +.008555991 versus local champion and +.001594469 versus prior unpromoted4s blend; fold changes +.048184715/-.065693413/-.002185081, with night1 -.153771051 and night7 -.092030686. Six of ten nights improve, but two folds regress. No robust improvement; champions unchanged. All standalone contrasts trail localchampion. No settings changed after seeing validation.",
+      "next_hypothesis": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
     }
   ]
 }

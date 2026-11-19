@@ -29,5 +29,8 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Compare multipleinnercalibration nights under V3; bothchampions and references rerun (23 results, branch8480f35).
 - [x] Alternate calibration-night pairs with matched grids tested under V4 (1904720): HGB declines, ensemble +.000065 only fold1; no promotion or submission.
 - [x] Longer spectral-window/bandpass ablation under unchangedV1 completed (7539064): standalone candidates regress; fixed4s/CatBoost blend .754249 improves allfolds but remains unpromoted due small gain/night8 regression. ZERO uploads.
-- [ ] Seek independent labelled nights to assess unpromoted4s blend; preregister short-window versus preceding30s spectral contrasts with unchangedV1 controls. Pause arbitrary calibration-pair/cutoff searches.
+- [x] Short-window versus preceding30s spectral contrasts tested under unchangedV1: nine fits/six configs, best .755844 but twofolds regress; not promoted, zero uploads.
+- [ ] Resolve independent labelled-night provenance and arousal labels; DOD-O/RobustSleepNet overlap remains uncertain and PhysioNet2018 labels differ. No external downloads before compatibility gate.
+- [ ] Preregister spatial EEG agreement features (channel median/spread) under unchangedV1 to test isolated-channel artifact resistance. Pause arbitrary cutoff/calibration-pair searches.
+- [ ] Fix refresh_registry.py promotion handling on an isolated branch: highest developmentF1 must not automatically replace explicitly unpromoted champions; preserve approved champions.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.

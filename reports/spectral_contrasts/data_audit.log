@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "labelled_seconds": 281520,
+  "test_seconds": 145260,
+  "stage_label_overlap": {
+    "-1": {
+      "seconds": 0,
+      "arousal_seconds": 0
+    },
+    "0": {
+      "seconds": 58620,
+      "arousal_seconds": 0
+    },
+    "1": {
+      "seconds": 12360,
+      "arousal_seconds": 824
+    },
+    "2": {
+      "seconds": 148200,
+      "arousal_seconds": 6028
+    },
+    "3": {
+      "seconds": 24090,
+      "arousal_seconds": 124
+    },
+    "4": {
+      "seconds": 38250,
+      "arousal_seconds": 923
+    }
+  }
+}
