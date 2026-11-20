@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-20T00:11:47.035928+01:00",
+  "updated_at": "2026-11-21T00:07:02.589692+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2588,6 +2588,174 @@
       "sources": "reports/spectral_contrasts/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
       "next_step": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
+    },
+    {
+      "name": "spatial",
+      "branch": "experiment/2026-11-21-spatial-agreement",
+      "commit": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+      "script": "experiments/spatial_agreement.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spatial_agreement/PLAN.md",
+      "result_file": "reports/spatial_agreement/spatial.json",
+      "pooled": {
+        "f1": 0.747386638975424,
+        "precision": 0.824625725633975,
+        "recall": 0.6833776427395873,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6546,
+        "average_precision": 0.8425390270695392
+      },
+      "fold_f1": [
+        0.7243934330960337,
+        0.764612954186414,
+        0.7701789264413519
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    },
+    {
+      "name": "spatial_raw",
+      "branch": "experiment/2026-11-21-spatial-agreement",
+      "commit": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+      "script": "experiments/spatial_agreement.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spatial_agreement/PLAN.md",
+      "result_file": "reports/spatial_agreement/spatial_raw.json",
+      "pooled": {
+        "f1": 0.7453592911195912,
+        "precision": 0.7619677334038614,
+        "recall": 0.7294594252437018,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7562,
+        "average_precision": 0.8409550605839473
+      },
+      "fold_f1": [
+        0.7183590340413151,
+        0.7597633136094675,
+        0.7699933906146729
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    },
+    {
+      "name": "spatial_context",
+      "branch": "experiment/2026-11-21-spatial-agreement",
+      "commit": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+      "script": "experiments/spatial_agreement.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spatial_agreement/PLAN.md",
+      "result_file": "reports/spatial_agreement/spatial_context.json",
+      "pooled": {
+        "f1": 0.7498458376156217,
+        "precision": 0.8172043010752689,
+        "recall": 0.6927459172047095,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6696,
+        "average_precision": 0.8422493327024042
+      },
+      "fold_f1": [
+        0.734053275737941,
+        0.7582717010509926,
+        0.767171816571541
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    },
+    {
+      "name": "spatial_blend",
+      "branch": "experiment/2026-11-21-spatial-agreement",
+      "commit": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+      "script": "experiments/spatial_agreement.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spatial_agreement/PLAN.md",
+      "result_file": "reports/spatial_agreement/spatial_blend.json",
+      "pooled": {
+        "f1": 0.7306325515280739,
+        "precision": 0.7461071522829242,
+        "recall": 0.7157868084567667,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7578,
+        "average_precision": 0.846954846901929
+      },
+      "fold_f1": [
+        0.72810663609001,
+        0.6682148040638607,
+        0.7766567754698318
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    },
+    {
+      "name": "spatial_raw_blend",
+      "branch": "experiment/2026-11-21-spatial-agreement",
+      "commit": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+      "script": "experiments/spatial_agreement.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spatial_agreement/PLAN.md",
+      "result_file": "reports/spatial_agreement/spatial_raw_blend.json",
+      "pooled": {
+        "f1": 0.7301260300533204,
+        "precision": 0.7001743172574085,
+        "recall": 0.7627547790859602,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8605,
+        "average_precision": 0.8459793387830282
+      },
+      "fold_f1": [
+        0.7234408602150537,
+        0.6672453703703703,
+        0.773588012514408
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    },
+    {
+      "name": "spatial_context_blend",
+      "branch": "experiment/2026-11-21-spatial-agreement",
+      "commit": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+      "script": "experiments/spatial_agreement.py",
+      "config": "configs/cv.json",
+      "sources": "reports/spatial_agreement/PLAN.md",
+      "result_file": "reports/spatial_agreement/spatial_context_blend.json",
+      "pooled": {
+        "f1": 0.7324964410508606,
+        "precision": 0.7491727332892124,
+        "recall": 0.716546398278263,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7555,
+        "average_precision": 0.8475391732717577
+      },
+      "fold_f1": [
+        0.7318467695826186,
+        0.6748826291079812,
+        0.7722772277227723
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
     }
   ],
   "active_ideas": [],
@@ -2621,7 +2789,9 @@
     "experiment/2026-11-15-wavelet-multiscale": "35104ab0bb97245eff2092f193574d2ffd7d9f56",
     "experiment/2026-11-17-calibration-v4": "190472044240b2fe401bd19855ee6be795da35d9",
     "experiment/2026-11-18-spectral-windows": "75390648dbd59171251c384aaa2e3677e938ecbf",
-    "experiment/2026-11-20-spectral-contrasts": "ef20d18356f519d0a325a8253b26d5c53b418fcc"
+    "experiment/2026-11-20-spectral-contrasts": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
+    "experiment/2026-11-21-spatial-agreement": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+    "experiment/2026-11-21-registry-preservation": "57033d76a88682b1d0f3dbe1fddc044364f599cb"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -2740,7 +2910,7 @@
   ],
   "live_verification": {
     "checked_at": "2026-11-20",
-    "verification_scope": "Run-start live Chrome submissions history, upload quota dialog and public leaderboard",
+    "verification_scope": "Evening run-start live Chrome leaderboard, submissions history, quota/reset upload dialog; check occurred before Paris midnight during 2026-11-21 scheduled run",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
     "rank": 11,
@@ -2822,6 +2992,30 @@
       },
       "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best contrast_blend +.008555991 versus local champion and +.001594469 versus prior unpromoted4s blend; fold changes +.048184715/-.065693413/-.002185081, with night1 -.153771051 and night7 -.092030686. Six of ten nights improve, but two folds regress. No robust improvement; champions unchanged. All standalone contrasts trail localchampion. No settings changed after seeing validation.",
       "next_hypothesis": "Preregister spatial EEG agreement features (channelmedian/spread) to test isolated-channel artifact resistance under unchangedV1. Resolve independent cohort provenance/subject exclusion and arousal-label availability before external download. This is proposed, not tested. No more arbitrary cutoff/night-pair searches."
+    },
+    {
+      "date": "2026-11-21",
+      "completed_at": "2026-11-21T00:07:02.589692+01:00",
+      "branch": "experiment/2026-11-21-spatial-agreement",
+      "commit": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
+      "protocol_version": "cv_v1",
+      "result_count": 6,
+      "trained_fold_models": 9,
+      "audit": "reports/spatial_agreement/audit.json",
+      "report": "reports/spatial_agreement/RESULTS.md",
+      "submissions": 0,
+      "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best spatial_context pooled F1 .749845838 is only +.002558159 versus local champion and below prior unpromoted4s blend .754249201 and contrast blend .755843670. Fold changes +.009423939/-.000430831/-.005846598; night1 -.018110 and night8 -.020120. Seven nights improve but two folds regress. All three fixed CatBoost blends lose pooled F1, with fold1 losses .084-.091. No robust improvement; original champions unchanged. No parameters/cutoffs adjusted after validation.",
+      "next_hypothesis": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    }
+  ],
+  "maintenance_runs": [
+    {
+      "date": "2026-11-21",
+      "branch": "experiment/2026-11-21-registry-preservation",
+      "commit": "57033d76a88682b1d0f3dbe1fddc044364f599cb",
+      "status": "tested_pushed_not_merged",
+      "report": "reports/registry_preservation/RESULTS.md",
+      "outcome": "Preserves champion snapshots and decision metadata; regression and actual100-entry dry-run passed. Main executable intentionally unmerged; do not run main refresh_registry.py until integrated."
     }
   ]
 }

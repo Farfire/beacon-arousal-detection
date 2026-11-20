@@ -31,6 +31,8 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Longer spectral-window/bandpass ablation under unchangedV1 completed (7539064): standalone candidates regress; fixed4s/CatBoost blend .754249 improves allfolds but remains unpromoted due small gain/night8 regression. ZERO uploads.
 - [x] Short-window versus preceding30s spectral contrasts tested under unchangedV1: nine fits/six configs, best .755844 but twofolds regress; not promoted, zero uploads.
 - [ ] Resolve independent labelled-night provenance and arousal labels; DOD-O/RobustSleepNet overlap remains uncertain and PhysioNet2018 labels differ. No external downloads before compatibility gate.
-- [ ] Preregister spatial EEG agreement features (channel median/spread) under unchangedV1 to test isolated-channel artifact resistance. Pause arbitrary cutoff/calibration-pair searches.
-- [ ] Fix refresh_registry.py promotion handling on an isolated branch: highest developmentF1 must not automatically replace explicitly unpromoted champions; preserve approved champions.
+- [x] Spatial EEG median/spread under unchangedV1: nine fits/six configs, best .749846 with two folds regressing; no promotion, ZERO uploads.
+- [x] Implement/test registry preservation on isolated branch experiment/2026-11-21-registry-preservation (57033d7), preserving approvals and decisions.
+- [ ] Review/integrate registry preservation branch; main executable still unsafe for promotion handling, do not invoke before integration.
+- [ ] Preregister montage-aware pooling of five mastoid-referenced EEG derivations [0,1,3,6,7] under unchangedV1; all-eight median/spread gains were inconsistent. No arbitrary cutoff/calibration-pair search.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
