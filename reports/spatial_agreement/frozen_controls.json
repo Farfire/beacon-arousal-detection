@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "origin_branch": "experiment/2026-11-18-spectral-windows",
+  "origin_commit": "75390648dbd59171251c384aaa2e3677e938ecbf",
+  "reuse": "Frozen audited controls, no new control fitting; unchangedV1 and exact executable source hashes.",
+  "checks": [
+    {
+      "name": "rf72_control",
+      "result_sha256": "a9aac89dcd2e403e2225735a0a114b20f32403e1c52c2636f750403a859a34ae",
+      "prediction_sha256": "4dee12cd8ac37ad93c1900142d81c564658e717d2b11d2ccc37caf5de70294bf",
+      "pooled": {
+        "f1": 0.18404819968440683,
+        "precision": 0.21231176567929835,
+        "recall": 0.16242562349664513,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6043,
+        "average_precision": 0.13881679809573838
+      },
+      "fold_f1": [
+        0.19625334522747548,
+        0.2089149031967582,
+        0.16383257030739046
+      ]
+    },
+    {
+      "name": "contextual_hgb_control",
+      "result_sha256": "98222654c44ec7becde7dfb30e4d29b22eb4c2b8622a02aecdcf0a2540111908",
+      "prediction_sha256": "3742ba606e9ab45c6d774656bfd6a6ae397816abd53874c4d2fe672b18d2a7ac",
+      "pooled": {
+        "f1": 0.5800728872997318,
+        "precision": 0.6348585189644792,
+        "recall": 0.5339916445119636,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6644,
+        "average_precision": 0.643241515115121
+      },
+      "fold_f1": [
+        0.5764945865369527,
+        0.63416395810762,
+        0.5565635993334568
+      ]
+    },
+    {
+      "name": "hgb_control",
+      "result_sha256": "669fc3b380b2fe8bbc15cd4cde222bd655f87f2bc01fa43a7678e0755c9f43e5",
+      "prediction_sha256": "9a61ca5b318e85f5eb6b545a70f6aa3525c144d0a08c77635fb973ccd9170c6d",
+      "pooled": {
+        "f1": 0.7432950191570882,
+        "precision": 0.826363073110285,
+        "recall": 0.6754019496138751,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6456,
+        "average_precision": 0.8410439335272459
+      },
+      "fold_f1": [
+        0.7230948225712623,
+        0.7553784860557768,
+        0.7651438921312135
+      ]
+    },
+    {
+      "name": "catboost_control",
+      "result_sha256": "c1f8b577e6b06e5723a9dd513739837884cdb0b0715f5e745a045c1a6cb3c48f",
+      "prediction_sha256": "6df32ac244349b26d9bb13f48bdabf7eb61470c058ea0a2c6cf1015a0ccb6b8f",
+      "pooled": {
+        "f1": 0.7416580247666688,
+        "precision": 0.7156816576406876,
+        "recall": 0.7695910874794277,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8494,
+        "average_precision": 0.842439799347916
+      },
+      "fold_f1": [
+        0.7535474234503361,
+        0.6759314015375517,
+        0.7671287924452481
+      ]
+    },
+    {
+      "name": "ensemble_control",
+      "result_sha256": "75761f57375670634ad05e7d12ee8f7f8a49850f08212599d009bb0cf6b34ff8",
+      "prediction_sha256": "3e9d41a5f7373152417e5517eb12ccd0fb4b1dbf8ecbc39da20a7f6c445b67de",
+      "pooled": {
+        "f1": 0.7472876788058876,
+        "precision": 0.8227328058429701,
+        "recall": 0.6845170274718319,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6572,
+        "average_precision": 0.8463101446255206
+      },
+      "fold_f1": [
+        0.7246293364042032,
+        0.7587025316455697,
+        0.7730184147317855
+      ]
+    },
+    {
+      "name": "welch4_blend",
+      "result_sha256": "ceb542511b1cb0731f5d8aa3d3cdc07e421b8b7942d0ef2a9a0de8efbd1011ac",
+      "prediction_sha256": "8246973f63445aa97045086824b00074570cecc932681d492b4f9ed20455129e",
+      "pooled": {
+        "f1": 0.7542492012779553,
+        "precision": 0.7614501354663914,
+        "recall": 0.7471831877452842,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7751,
+        "average_precision": 0.8444297384953933
+      },
+      "fold_f1": [
+        0.7296233839235525,
+        0.7667057444314185,
+        0.7782426778242678
+      ]
+    }
+  ],
+  "feature_hashes": [
+    {
+      "variant": "welch4",
+      "night": 0,
+      "sha256": "7b979bd81633ac91f0d8024aab0b654dbc0d2d5f0662fa0d7d57d828c9b8293b"
+    },
+    {
+      "variant": "welch4",
+      "night": 1,
+      "sha256": "7d6b3f16c6a365d5dbe86a0d811b279e105c6fb3487f07d675b25d845ec8972d"
+    },
+    {
+      "variant": "welch4",
+      "night": 2,
+      "sha256": "3645fbc7fea3319d3f06a2986a6b0f7225ab36779ea341c35d79b2af50409941"
+    },
+    {
+      "variant": "welch4",
+      "night": 3,
+      "sha256": "f1541e6d8ef6814f8b18299915a8f2a7562b1c59b0c3d7efe5a24d2cb7ceac9d"
+    },
+    {
+      "variant": "welch4",
+      "night": 4,
+      "sha256": "54c6e3b2ffe7ae7e875d850e8d9f15c374b84a1d15488b948d82615fc78aab4c"
+    },
+    {
+      "variant": "welch4",
+      "night": 5,
+      "sha256": "89cdbcdc31da419ee354604c3ebcca342ece4598d10f5959045228278d367387"
+    },
+    {
+      "variant": "welch4",
+      "night": 6,
+      "sha256": "23abc313fafc27778780b0f882f12dc990368611eb12e59843fc3445562eaab1"
+    },
+    {
+      "variant": "welch4",
+      "night": 7,
+      "sha256": "ca2002b22e4453929b0d768692697731d1c4da6746ce59920eccb8df9aa87462"
+    },
+    {
+      "variant": "welch4",
+      "night": 8,
+      "sha256": "094799c46f6a6781450947ec683f6527b66d3d789b64326052a92f41eb3e5dea"
+    },
+    {
+      "variant": "welch4",
+      "night": 9,
+      "sha256": "6bf4dde62dc732bc6095a7d107a736083fca2c513a4a4632fda91bd5fce480d6"
+    }
+  ]
+}
