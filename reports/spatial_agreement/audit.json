@@ -1,0 +1,278 @@
+{
+  "catboost_resolved_defaults_sha256": "037455b5bb1d01dc69e644e5a55aea7d0918ce4517ebabff92fb2df8dc33599f",
+  "status": "passed",
+  "trained_fold_models": 9,
+  "new_result_count": 6,
+  "frozen_control_count": 6,
+  "checks": [
+    {
+      "name": "spatial",
+      "result_sha256": "94d54107a4f2c9dbb70a220edac32d9251896d73777a07d6d55b6d7bbb6a5288",
+      "prediction_sha256": "28d9da77c58020814255cf9765c0f5412c4178d5a6ed7d6751f89d07aa2fc009",
+      "pooled": {
+        "f1": 0.747386638975424,
+        "precision": 0.824625725633975,
+        "recall": 0.6833776427395873,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6546,
+        "average_precision": 0.8425390270695392
+      },
+      "fold_f1": [
+        0.7243934330960337,
+        0.764612954186414,
+        0.7701789264413519
+      ]
+    },
+    {
+      "name": "spatial_raw",
+      "result_sha256": "a7724dcf1ab8fb3f65767e659aeae47f9bd567a53cf80f434089530e278ea369",
+      "prediction_sha256": "3aa1f3c2d8540cbd7f9cc11a179414e2f304731aab1d7cdcef93a9605551b4df",
+      "pooled": {
+        "f1": 0.7453592911195912,
+        "precision": 0.7619677334038614,
+        "recall": 0.7294594252437018,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7562,
+        "average_precision": 0.8409550605839473
+      },
+      "fold_f1": [
+        0.7183590340413151,
+        0.7597633136094675,
+        0.7699933906146729
+      ]
+    },
+    {
+      "name": "spatial_context",
+      "result_sha256": "c049300c928adc908c5e627c0cffc77c9d2fc5dbada9459941a04b33b80cd4b1",
+      "prediction_sha256": "ac0b587e80f1cd9c84d34da5209e63d79be7af22226577e01c7cc403abdc4570",
+      "pooled": {
+        "f1": 0.7498458376156217,
+        "precision": 0.8172043010752689,
+        "recall": 0.6927459172047095,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6696,
+        "average_precision": 0.8422493327024042
+      },
+      "fold_f1": [
+        0.734053275737941,
+        0.7582717010509926,
+        0.767171816571541
+      ]
+    },
+    {
+      "name": "spatial_blend",
+      "result_sha256": "92d90ace6f1a9cdf5fa2728538b6037c06647d49ab3a004619cf802e29c56252",
+      "prediction_sha256": "30751c82b1e914adcea7ad50d838c78906e34277bd011599a9ad3a52bef17280",
+      "pooled": {
+        "f1": 0.7306325515280739,
+        "precision": 0.7461071522829242,
+        "recall": 0.7157868084567667,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7578,
+        "average_precision": 0.846954846901929
+      },
+      "fold_f1": [
+        0.72810663609001,
+        0.6682148040638607,
+        0.7766567754698318
+      ]
+    },
+    {
+      "name": "spatial_raw_blend",
+      "result_sha256": "940d97a87626811b23961bc37c9dd6474584cd68430193b8d537cb309dc14227",
+      "prediction_sha256": "c21649473903ed169c9b4285a09333418c3b7c2efc811aa513c23a8075ebcf2a",
+      "pooled": {
+        "f1": 0.7301260300533204,
+        "precision": 0.7001743172574085,
+        "recall": 0.7627547790859602,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8605,
+        "average_precision": 0.8459793387830282
+      },
+      "fold_f1": [
+        0.7234408602150537,
+        0.6672453703703703,
+        0.773588012514408
+      ]
+    },
+    {
+      "name": "spatial_context_blend",
+      "result_sha256": "5ba0d39470bdb3193c11916cbff2ee5373ebca641e0031a1c8a0d03367745e37",
+      "prediction_sha256": "ae7c99a760f26d475d9208f746c0a9e8bfc95a5be27636e0512c56b7961f0542",
+      "pooled": {
+        "f1": 0.7324964410508606,
+        "precision": 0.7491727332892124,
+        "recall": 0.716546398278263,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7555,
+        "average_precision": 0.8475391732717577
+      },
+      "fold_f1": [
+        0.7318467695826186,
+        0.6748826291079812,
+        0.7722772277227723
+      ]
+    }
+  ],
+  "feature_checks": [
+    {
+      "night": 0,
+      "variant": "spatial",
+      "sha256": "c1ee14632bdc393476e23b4dd533cbd9009a5d940c73f250acae97eca9e7e4e9"
+    },
+    {
+      "night": 0,
+      "variant": "spatial_raw",
+      "sha256": "a1ce25a4cd4996c989fa6ece3bc64f684022e1c029cbe6f65aceb29cf0559fb4"
+    },
+    {
+      "night": 0,
+      "variant": "spatial_context",
+      "sha256": "f343f71e0c6ddf0f13a393f72aab0da25e26804b4330d83b1fc808c5b0f2fb52"
+    },
+    {
+      "night": 1,
+      "variant": "spatial",
+      "sha256": "892c2a007d72552e83c62d6a96715c576bf36e522722127a55293694c79cdf3d"
+    },
+    {
+      "night": 1,
+      "variant": "spatial_raw",
+      "sha256": "bda46227324226ab14c8f773facc0466e26948e00936b5a8fc4bb1ac39c6d219"
+    },
+    {
+      "night": 1,
+      "variant": "spatial_context",
+      "sha256": "b0a0174624a377092d027c15fa69e0f3e28281af0ab992a01c0afe84b82ebaf0"
+    },
+    {
+      "night": 2,
+      "variant": "spatial",
+      "sha256": "060a48f5b0847498941ce5b4591cb6176bc93bd226cbe42ecc2d8bfa5a123ab9"
+    },
+    {
+      "night": 2,
+      "variant": "spatial_raw",
+      "sha256": "d44ba981396e9eb866496aa847b7acc0746e9b4851092bdac59ad33f4f45d043"
+    },
+    {
+      "night": 2,
+      "variant": "spatial_context",
+      "sha256": "518ccc586d4037d0702b337b453f68698c343a68a7f46c1585b1226b0e0fb1dc"
+    },
+    {
+      "night": 3,
+      "variant": "spatial",
+      "sha256": "92909154d5fb8d1a35bfc0c95c9e533fa5d8e094603ad5952e3332af7dc8cff0"
+    },
+    {
+      "night": 3,
+      "variant": "spatial_raw",
+      "sha256": "7973fa62fab6031413d4fad0cb8cbf93bb285eb57407ae066f35b339f7646718"
+    },
+    {
+      "night": 3,
+      "variant": "spatial_context",
+      "sha256": "b701b918f2d67b3bdd3f913a13959663421021ab6075475fe05d14290b2ba95c"
+    },
+    {
+      "night": 4,
+      "variant": "spatial",
+      "sha256": "a42ed6089c704309200205d79bd2da35b0d4fe533dc041bf34a71dac07748cf7"
+    },
+    {
+      "night": 4,
+      "variant": "spatial_raw",
+      "sha256": "6708e1912ff3498d988e8eecb1c9869d8ca37305db341a12ff2248807e00cc06"
+    },
+    {
+      "night": 4,
+      "variant": "spatial_context",
+      "sha256": "4237d13a82a3b3c1d37b10745cec12b8fc7062f9da2108d174a8bc1df364b4d7"
+    },
+    {
+      "night": 5,
+      "variant": "spatial",
+      "sha256": "b53ad43378a2ecfed734dd0e41a4eebb08fe3d7a402119e50ed0bede9117428e"
+    },
+    {
+      "night": 5,
+      "variant": "spatial_raw",
+      "sha256": "c88eb733fed4de2f935258735981b0bbb67900b30e0abdc38fe6e48d094e9e7c"
+    },
+    {
+      "night": 5,
+      "variant": "spatial_context",
+      "sha256": "0fd09df688eb132a821acd039968a6ef4a68bde7ad93106743fbc608b25dbcbc"
+    },
+    {
+      "night": 6,
+      "variant": "spatial",
+      "sha256": "1f0bf00d517d2d08c3b7ef8bd07ef192768c588fdaeda83c70a3dae160f8912b"
+    },
+    {
+      "night": 6,
+      "variant": "spatial_raw",
+      "sha256": "7652699252c528b5540a54a9dbbd89258e5465d6f0684333ac553e9dd60d8300"
+    },
+    {
+      "night": 6,
+      "variant": "spatial_context",
+      "sha256": "f9626a6b91fdf9c438a9501f01c797f1bccd8cb34dd74cbfba0842b12ff97c30"
+    },
+    {
+      "night": 7,
+      "variant": "spatial",
+      "sha256": "2229927fa66df4132d6746c8508eaa810fae7a6fc9e556398fdc93ef213ad3b1"
+    },
+    {
+      "night": 7,
+      "variant": "spatial_raw",
+      "sha256": "38f85c8f3bd06cf68c4e121a4897f367d59c347e656d38f3aec6d3fdd5771aa5"
+    },
+    {
+      "night": 7,
+      "variant": "spatial_context",
+      "sha256": "b52fd3e14b3143b1808ce4b406a5d7d2213e9b5af44aa7ac8e02d0c33302c39a"
+    },
+    {
+      "night": 8,
+      "variant": "spatial",
+      "sha256": "500b7c4e79bf1d4e65fef765f995daa0695473dec03b880f302277fd4ba8c8ec"
+    },
+    {
+      "night": 8,
+      "variant": "spatial_raw",
+      "sha256": "ddde37edcbd2bbcd600f001d54befcb7efcfdee8aa96500ca11a5ffa0c292433"
+    },
+    {
+      "night": 8,
+      "variant": "spatial_context",
+      "sha256": "c290add8a46ada02bf1276633cc02bef33e18d84a9d4c8bd1e3cce70ddc03c5c"
+    },
+    {
+      "night": 9,
+      "variant": "spatial",
+      "sha256": "503139dab71a332a23edaab64146e7c1d370eb87622b392342b7215f9b476d28"
+    },
+    {
+      "night": 9,
+      "variant": "spatial_raw",
+      "sha256": "eb66bb6ddbcf6511088b4bb7cab31bd79a009d6906340fb65ac8a11f19fc7e30"
+    },
+    {
+      "night": 9,
+      "variant": "spatial_context",
+      "sha256": "1a4103729d415e10f4d85f34840c1fe6a5cd7acbea0fb1eaa2853c883a797731"
+    }
+  ],
+  "script_sha256": "abddd89cd2d2ce79f6acf6d7ae5da902adf040dd6c55519bc2a7c13cac7caff9",
+  "frozen_manifest_sha256": "2eb4e06d82887d4dc062ee5c24143d717e74875c37566226393573bf709f1fdd",
+  "plan_sha256": "7688bff146e98c8a703d28e7e14f46bc4b699d88aec1e5512d86efb9a9c49a01"
+}

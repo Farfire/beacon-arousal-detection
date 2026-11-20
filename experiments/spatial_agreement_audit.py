@@ -73,6 +73,15 @@ def main():
         for variant in VARIANTS:
             x=np.load(CACHE/f'{variant}_features_night{r}.npy');assert np.array_equal(x[:,:502],old[:,:502])
             assert np.array_equal(x[:,502:],additions(old[:,:502],variant))
+            eeg=old[:,:120].reshape(len(old),12,10)[:,:8]
+            q=np.percentile(eeg,[25,75],axis=1,method='linear')
+            assert np.array_equal(x[:,502:512],np.median(eeg,axis=1))
+            assert np.allclose(x[:,512:522],q[1]-q[0],rtol=0,atol=1e-6)
+            if variant=='spatial_raw':
+                eeg=old[:,126:246].reshape(len(old),12,10)[:,:8]
+                q=np.percentile(eeg,[25,75],axis=1,method='linear')
+                assert np.array_equal(x[:,522:532],np.median(eeg,axis=1))
+                assert np.allclose(x[:,532:542],q[1]-q[0],rtol=0,atol=1e-6)
             feature_checks.append(dict(night=r,variant=variant,sha256=digest(CACHE/f'{variant}_features_night{r}.npy')))
     defaults=json.loads((FROZEN/'catboost_resolved_defaults.json').read_text())
     assert defaults['status']=='passed' and all(f['exact_score_match'] for f in defaults['folds'])

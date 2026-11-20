@@ -1,0 +1,6 @@
+{
+  "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best spatial_context pooled F1 .749845838 is only +.002558159 versus local champion and below prior unpromoted4s blend .754249201 and contrast blend .755843670. Fold changes +.009423939/-.000430831/-.005846598; night1 -.018110 and night8 -.020120. Seven nights improve but two folds regress. All three fixed CatBoost blends lose pooled F1, with fold1 losses .084-.091. No robust improvement; original champions unchanged. No parameters/cutoffs adjusted after validation.",
+  "next_hypothesis": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches.",
+  "submissions": 0,
+  "promotion": false
+}
