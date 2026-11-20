@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "regression_tests": 1,
+  "real_registry_entries": 100,
+  "worktrees_scanned": 15,
+  "champions_preserved": true,
+  "decision_metadata_preserved": true,
+  "main_registry_modified": false
+}
