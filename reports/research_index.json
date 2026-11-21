@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-21T00:07:02.589692+01:00",
+  "updated_at": "2026-11-22T00:11:19.639479+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2756,6 +2756,174 @@
       "status": "complete",
       "outcome": "inconsistent_ablation_not_promoted",
       "next_step": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    },
+    {
+      "name": "mastoid",
+      "branch": "experiment/2026-11-22-mastoid-pooling",
+      "commit": "847799a64f39967aa411b31aa9ef487b5b05f721",
+      "result_file": "reports/mastoid_pooling/mastoid.json",
+      "pooled": {
+        "f1": 0.7484679473937892,
+        "precision": 0.8205012077294686,
+        "recall": 0.6880617799721483,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6624,
+        "average_precision": 0.8439500450447913
+      },
+      "fold_f1": [
+        0.7266918385129247,
+        0.7628626692456479,
+        0.7707838479809976
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/mastoid_pooling.py",
+      "config": "configs/cv.json",
+      "sources": "reports/mastoid_pooling/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "name": "mastoid_raw",
+      "branch": "experiment/2026-11-22-mastoid-pooling",
+      "commit": "847799a64f39967aa411b31aa9ef487b5b05f721",
+      "result_file": "reports/mastoid_pooling/mastoid_raw.json",
+      "pooled": {
+        "f1": 0.7254011891822774,
+        "precision": 0.7327563936967192,
+        "recall": 0.7181921762248386,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7742,
+        "average_precision": 0.846048084791575
+      },
+      "fold_f1": [
+        0.726745870762098,
+        0.6472707121086173,
+        0.7785575048732943
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/mastoid_pooling.py",
+      "config": "configs/cv.json",
+      "sources": "reports/mastoid_pooling/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "name": "mastoid_context",
+      "branch": "experiment/2026-11-22-mastoid-pooling",
+      "commit": "847799a64f39967aa411b31aa9ef487b5b05f721",
+      "result_file": "reports/mastoid_pooling/mastoid_context.json",
+      "pooled": {
+        "f1": 0.7492629413781282,
+        "precision": 0.8172300329045767,
+        "recall": 0.6917331307760476,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6686,
+        "average_precision": 0.8453010058089147
+      },
+      "fold_f1": [
+        0.7296557683998272,
+        0.7602020987174505,
+        0.7705661866245808
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/mastoid_pooling.py",
+      "config": "configs/cv.json",
+      "sources": "reports/mastoid_pooling/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "name": "mastoid_blend",
+      "branch": "experiment/2026-11-22-mastoid-pooling",
+      "commit": "847799a64f39967aa411b31aa9ef487b5b05f721",
+      "result_file": "reports/mastoid_pooling/mastoid_blend.json",
+      "pooled": {
+        "f1": 0.7501891984864121,
+        "precision": 0.8215792646172393,
+        "recall": 0.6902139511330548,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6636,
+        "average_precision": 0.8479060612467462
+      },
+      "fold_f1": [
+        0.7289182588708519,
+        0.7614173228346457,
+        0.7739372268573699
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/mastoid_pooling.py",
+      "config": "configs/cv.json",
+      "sources": "reports/mastoid_pooling/PLAN.md",
+      "outcome": "small_gain_not_promoted",
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "name": "mastoid_raw_blend",
+      "branch": "experiment/2026-11-22-mastoid-pooling",
+      "commit": "847799a64f39967aa411b31aa9ef487b5b05f721",
+      "result_file": "reports/mastoid_pooling/mastoid_raw_blend.json",
+      "pooled": {
+        "f1": 0.7301156554887899,
+        "precision": 0.7455793085246767,
+        "recall": 0.7152804152424358,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7578,
+        "average_precision": 0.8489651948314312
+      },
+      "fold_f1": [
+        0.7274551971326165,
+        0.6672428694900605,
+        0.7771814748558935
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/mastoid_pooling.py",
+      "config": "configs/cv.json",
+      "sources": "reports/mastoid_pooling/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "name": "mastoid_context_blend",
+      "branch": "experiment/2026-11-22-mastoid-pooling",
+      "commit": "847799a64f39967aa411b31aa9ef487b5b05f721",
+      "result_file": "reports/mastoid_pooling/mastoid_context_blend.json",
+      "pooled": {
+        "f1": 0.7386312033733377,
+        "precision": 0.7574507716870675,
+        "recall": 0.7207241422964932,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7516,
+        "average_precision": 0.8492113721497002
+      },
+      "fold_f1": [
+        0.7346590909090909,
+        0.6865761689291101,
+        0.7782608695652173
+      ],
+      "protocol_sha256": "9d6d77c53355b619d2094e5b1e12e4932cfedb76b4aaa1fd1019de317968458a",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/mastoid_pooling.py",
+      "config": "configs/cv.json",
+      "sources": "reports/mastoid_pooling/PLAN.md",
+      "outcome": "inconsistent_ablation_not_promoted",
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     }
   ],
   "active_ideas": [],
@@ -2791,7 +2959,8 @@
     "experiment/2026-11-18-spectral-windows": "75390648dbd59171251c384aaa2e3677e938ecbf",
     "experiment/2026-11-20-spectral-contrasts": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
     "experiment/2026-11-21-spatial-agreement": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
-    "experiment/2026-11-21-registry-preservation": "57033d76a88682b1d0f3dbe1fddc044364f599cb"
+    "experiment/2026-11-21-registry-preservation": "57033d76a88682b1d0f3dbe1fddc044364f599cb",
+    "experiment/2026-11-22-mastoid-pooling": "847799a64f39967aa411b31aa9ef487b5b05f721"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -2909,8 +3078,8 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-11-20",
-    "verification_scope": "Evening run-start live Chrome leaderboard, submissions history, quota/reset upload dialog; check occurred before Paris midnight during 2026-11-21 scheduled run",
+    "checked_at": "2026-11-22T00:11:19.639479+01:00",
+    "verification_scope": "Live Chrome run-start submissions/leaderboard/quota dialog on2026-11-22; no upload",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
     "rank": 11,
@@ -3006,6 +3175,22 @@
       "submissions": 0,
       "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best spatial_context pooled F1 .749845838 is only +.002558159 versus local champion and below prior unpromoted4s blend .754249201 and contrast blend .755843670. Fold changes +.009423939/-.000430831/-.005846598; night1 -.018110 and night8 -.020120. Seven nights improve but two folds regress. All three fixed CatBoost blends lose pooled F1, with fold1 losses .084-.091. No robust improvement; original champions unchanged. No parameters/cutoffs adjusted after validation.",
       "next_hypothesis": "Preregister montage-aware spatial pooling: compare only the five supplied mastoid-referenced EEG derivations [0,1,3,6,7] rather than mixing these with F3_F4/F3_O1/F4_O2. Different references may make all-eight summaries inconsistent; this is an untested hypothesis, not grounds for promotion. Keep unchangedV1 and frozen controls. Prioritize independent labelled arousal-night provenance before external download; no arbitrary cutoff/calibration-pair searches."
+    },
+    {
+      "date": "2026-11-22",
+      "completed_at": "2026-11-22T00:11:19.639479+01:00",
+      "branch": "experiment/2026-11-22-mastoid-pooling",
+      "commit": "847799a64f39967aa411b31aa9ef487b5b05f721",
+      "preregistration_commit": "772adac",
+      "implementation_commit": "f05158b",
+      "protocol_version": "cv_v1",
+      "result_count": 6,
+      "trained_fold_models": 9,
+      "audit": "reports/mastoid_pooling/audit.json",
+      "report": "reports/mastoid_pooling/RESULTS.md",
+      "submissions": 0,
+      "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best fixed mastoid/CatBoost blend pooled F1 .750189198, +.002901520 over local champion: all three fold gains +.004288922/+.002714791/+.000918812 and8of10 nights improve, but night1 -.004881912/night8 -.002434740. Gain remains small and below prior unpromoted4s blend .754249201 and contrast blend .755843670. Normalized standalone .748467947/context .749262941 each regress on fold2; raw .725401189, rawblend .730115655 and contextblend .738631203 have large fold1 losses. Montage restriction improves the previously weak normalized blend .730632552 to .750189198 but does not establish robust champion improvement. Calibration thirds show substantial cutoff variability and are descriptive, not independent nights. Champions unchanged; no settings/cutoffs tuned after validation.",
+      "next_hypothesis": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     }
   ],
   "maintenance_runs": [

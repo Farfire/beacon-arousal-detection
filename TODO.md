@@ -34,5 +34,7 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Spatial EEG median/spread under unchangedV1: nine fits/six configs, best .749846 with two folds regressing; no promotion, ZERO uploads.
 - [x] Implement/test registry preservation on isolated branch experiment/2026-11-21-registry-preservation (57033d7), preserving approvals and decisions.
 - [ ] Review/integrate registry preservation branch; main executable still unsafe for promotion handling, do not invoke before integration.
-- [ ] Preregister montage-aware pooling of five mastoid-referenced EEG derivations [0,1,3,6,7] under unchangedV1; all-eight median/spread gains were inconsistent. No arbitrary cutoff/calibration-pair search.
+- [x] Montage-aware five-mastoid-derivation pooling under unchangedV1: nine fits/six results, best fixedblend .750189198; gain too small/below prior leads, no promotion, ZERO uploads.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
+
+- [ ] Audit explicit30–45Hz spectral-slope features for bandwidth/reference/EMG contamination and finish primary-method/license review before preregistered V1 modeling; proposed only. Stop further channel-pooling variants without a new mechanism.
