@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-22T00:11:19.639479+01:00",
+  "updated_at": "2026-11-23T09:12:33.557356+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2960,7 +2960,8 @@
     "experiment/2026-11-20-spectral-contrasts": "ef20d18356f519d0a325a8253b26d5c53b418fcc",
     "experiment/2026-11-21-spatial-agreement": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
     "experiment/2026-11-21-registry-preservation": "57033d76a88682b1d0f3dbe1fddc044364f599cb",
-    "experiment/2026-11-22-mastoid-pooling": "847799a64f39967aa411b31aa9ef487b5b05f721"
+    "experiment/2026-11-22-mastoid-pooling": "847799a64f39967aa411b31aa9ef487b5b05f721",
+    "experiment/2026-11-23-spectral-slope": "4be0417d3becaa820bba4d7d15226cf0d4231aad"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -3078,8 +3079,8 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-11-22T00:11:19.639479+01:00",
-    "verification_scope": "Live Chrome run-start submissions/leaderboard/quota dialog on2026-11-22; no upload",
+    "checked_at": "2026-11-23T09:12:33.557356+01:00",
+    "verification_scope": "Live Chrome2026-11-23 submissions, quota dialog, public leaderboard; no upload",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
     "rank": 11,
@@ -3087,7 +3088,7 @@
     "new_submissions_this_run": 0,
     "submissions_this_run": 0,
     "remaining_kaggle_quota": 5,
-    "quota_reset_notice": "You have 5 submissions remaining today. This resets in an hour.",
+    "quota_reset_notice": "You have 5 submissions remaining today. This resets in 16 hours.",
     "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard"
   },
   "daily_runs": [
@@ -3191,6 +3192,27 @@
       "submissions": 0,
       "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best fixed mastoid/CatBoost blend pooled F1 .750189198, +.002901520 over local champion: all three fold gains +.004288922/+.002714791/+.000918812 and8of10 nights improve, but night1 -.004881912/night8 -.002434740. Gain remains small and below prior unpromoted4s blend .754249201 and contrast blend .755843670. Normalized standalone .748467947/context .749262941 each regress on fold2; raw .725401189, rawblend .730115655 and contextblend .738631203 have large fold1 losses. Montage restriction improves the previously weak normalized blend .730632552 to .750189198 but does not establish robust champion improvement. Calibration thirds show substantial cutoff variability and are descriptive, not independent nights. Champions unchanged; no settings/cutoffs tuned after validation.",
       "next_hypothesis": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "date": "2026-11-23",
+      "completed_at": "2026-11-23T09:12:33.557356+01:00",
+      "branch": "experiment/2026-11-23-spectral-slope",
+      "commit": "4be0417d3becaa820bba4d7d15226cf0d4231aad",
+      "preregistration_commit": "50ec767",
+      "implementation_commit": "b9bf715",
+      "protocol_version": "label_free_bandwidth_audit_not_predictive_cv",
+      "result_count": 0,
+      "trained_fold_models": 0,
+      "diagnostic_recordings": 10,
+      "sampled_seconds": 9600,
+      "eeg_block_channel_pairs": 2560,
+      "audit": "reports/spectral_slope/audit.json",
+      "verification": "reports/spectral_slope/verification.json",
+      "report": "reports/spectral_slope/RESULTS.md",
+      "script": "experiments/spectral_slope_audit.py",
+      "submissions": 0,
+      "decision": "Compatibility gate failed in all2560 sampled EEG block/channel pairs: median35\u201345/25\u201330Hz power ratio0.000402702447. Stop30\u201345Hz classifier ablation before fitting; acquisition response unknown. Zero models, no predictive score, no promotion, ZERO submissions.",
+      "next_hypothesis": "Establish original DOD acquisition/resampling/filter response before high-frequency slope modeling. Any lower-band aperiodic method needs primary-method review and a separate preregistration; do not tune interval on these diagnostics. Independent labelled arousal-night provenance unresolved."
     }
   ],
   "maintenance_runs": [

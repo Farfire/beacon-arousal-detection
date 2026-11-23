@@ -37,4 +37,5 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Montage-aware five-mastoid-derivation pooling under unchangedV1: nine fits/six results, best fixedblend .750189198; gain too small/below prior leads, no promotion, ZERO uploads.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
 
-- [ ] Audit explicit30–45Hz spectral-slope features for bandwidth/reference/EMG contamination and finish primary-method/license review before preregistered V1 modeling; proposed only. Stop further channel-pooling variants without a new mechanism.
+- [x] Audit30–45Hz slope compatibility: all2560 sampled EEG pairs show >100-fold high-band attenuation; median ratio1/2483. Stop before classifier fitting, no promotion/ZERO submissions (2026-11-23). Primary-method/license review recorded; exact acquisition filter response remains unknown.
+- [ ] Establish DOD acquisition/resampling/filter-response provenance before revisiting high-frequency slopes. Any lower-band aperiodic method requires source review and a separate plan; do not simply narrow the interval on this audit. Stop further channel-pooling variants without a new mechanism.
