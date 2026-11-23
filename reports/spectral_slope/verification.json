@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "audit_sha256": "0b2f6a8e4e8accd5fdb44f25b61d62fdb9850db7e8115ef760b8ba059f4ac89e",
+  "explicit_periodogram_blocks": 10,
+  "independent_lstsq_slopes": 3840,
+  "cached_nights": 10,
+  "labels_read": false,
+  "trained_models": 0
+}

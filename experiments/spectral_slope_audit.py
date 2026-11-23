@@ -13,7 +13,7 @@ import warnings
 import numpy as np
 import pandas as pd
 import scipy
-from scipy.signal import welch
+from scipy.signal import welch, get_window
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +57,41 @@ def self_check():
     settings = {**SETTINGS, 'window': tuple(SETTINGS['window'])}
     hz, psd = welch(np.zeros((2, 7500)), **settings)
     assert psd.shape == (2, 501) and np.isnan(slope(hz, psd)).all()
+
+
+def verify():
+    result = json.loads((OUT/'audit.json').read_text())
+    for path, sha in result['source_hashes'].items():
+        assert digest(ROOT/path) == sha
+    values = []; spectra = []
+    window = get_window(('tukey', .5), 1000, fftbins=True)
+    for record in range(10):
+        path = OUT/'cache'/f'night{record}.npz'
+        assert digest(path) == result['cache_hashes'][path.name]
+        with np.load(path) as z:
+            f, p, starts = z['frequency'], z['power'], z['starts']
+        assert starts.tolist() == result['sample_starts_seconds'][str(record)]
+        signal = np.load(DATA/f'signal_{record}.npy', mmap_mode='r')
+        # Independently average explicit tapered periodograms for one real block/night.
+        raw = signal[0, starts[0]*250:(starts[0]+30)*250].astype(np.float64)
+        segments = np.lib.stride_tricks.sliding_window_view(raw, 1000)[::500]
+        transformed = np.fft.rfft((segments-segments.mean(axis=1, keepdims=True))*window)
+        manual = (abs(transformed)**2/(250*(window@window))).mean(axis=0)
+        manual[1:-1] *= 2
+        assert np.allclose(manual, p[0,0], rtol=1e-11, atol=1e-15)
+        keep = (f >= 30) & (f <= 45)
+        independent = np.linalg.lstsq(np.column_stack([np.log10(f[keep]), np.ones(61)]), np.log10(p[...,keep]).reshape(-1,61).T, rcond=None)[0][0]
+        assert np.allclose(independent.reshape(32,12), slope(f,p), rtol=1e-12, atol=1e-12)
+        low = np.median(p[..., (f>=25)&(f<30)], axis=-1)
+        values.append(np.median(p[..., (f>=35)&(f<45)],axis=-1)/low)
+        spectra.append(p[:,:8]/low[:,:8,None])
+    values = np.stack(values)[:,:,:8]
+    assert float((values<.01).mean()) == result['gate']['observed_fraction']
+    assert float(np.median(values)) == result['measured']['median_eeg_high_low_ratio']
+    assert np.allclose(np.median(np.stack(spectra),axis=(0,1,2)),result['aggregate_spectrum']['median_eeg_relative_psd'],rtol=0,atol=0)
+    output = dict(status='passed', audit_sha256=digest(OUT/'audit.json'), explicit_periodogram_blocks=10, independent_lstsq_slopes=3840, cached_nights=10, labels_read=False, trained_models=0)
+    (OUT/'verification.json').write_text(json.dumps(output,indent=2)+'\n')
+    print('INDEPENDENT VERIFICATION PASSED')
 
 
 def main():
@@ -131,6 +166,8 @@ def main():
 if __name__ == '__main__':
     if '--self-check' in sys.argv:
         self_check(); print('SELF CHECK PASSED')
+    elif '--verify' in sys.argv:
+        verify()
     else:
         try:
             main()
