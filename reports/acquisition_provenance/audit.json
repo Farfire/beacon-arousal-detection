@@ -1,0 +1,382 @@
+{
+  "checked_at": "2026-11-24T08:03:01.136153+00:00",
+  "status": "passed",
+  "scope": "Header and source-metadata audit; historical signal filtering unresolved",
+  "source_revision": "39286e2940bb75acf010b0992b69c61c6ccf5d66",
+  "sources": {
+    "README.md": {
+      "url": "https://github.com/Dreem-Organization/dreem-learning-open/blob/39286e2940bb75acf010b0992b69c61c6ccf5d66/README.md",
+      "sha256": "566840a9918eb7b90d9753dc3f16603bda62902f3def911456aed959e330d3ae",
+      "bytes": 19415,
+      "license": "MIT software"
+    },
+    "LICENCE": {
+      "url": "https://github.com/Dreem-Organization/dreem-learning-open/blob/39286e2940bb75acf010b0992b69c61c6ccf5d66/LICENCE",
+      "sha256": "1154d7f526a247f2fc6554246672707e51098482e1ed32456c5fe59fd9d302a5",
+      "bytes": 1123,
+      "license": "MIT software"
+    },
+    "scripts/base_experiments/simple_sleep_net/memmaps.json": {
+      "url": "https://github.com/Dreem-Organization/dreem-learning-open/blob/39286e2940bb75acf010b0992b69c61c6ccf5d66/scripts/base_experiments/simple_sleep_net/memmaps.json",
+      "sha256": "d2ecac4fd9f2fee6bbd6021ec162f638ada702e345c96b6144afd76bf753fb96",
+      "bytes": 3120,
+      "license": "MIT software"
+    },
+    "dreem_learning_open/preprocessings/signal_processing.py": {
+      "url": "https://github.com/Dreem-Organization/dreem-learning-open/blob/39286e2940bb75acf010b0992b69c61c6ccf5d66/dreem_learning_open/preprocessings/signal_processing.py",
+      "sha256": "fa5e06003f09907fa1f1828d0a3c45c3d8d9c1a30045050dcb0dd875226bfc14",
+      "bytes": 5658,
+      "license": "MIT software"
+    }
+  },
+  "source_channel_order": [
+    "C3_M2",
+    "C4_M1",
+    "F3_F4",
+    "F3_M2",
+    "F4_O2",
+    "F3_O1",
+    "O1_M2",
+    "O2_M1",
+    "EMG",
+    "ECG",
+    "EOG1",
+    "EOG2"
+  ],
+  "competition_channel_order": [
+    "C3_M2",
+    "C4_M1",
+    "F3_F4",
+    "F3_M2",
+    "F3_O1",
+    "F4_O2",
+    "O1_M2",
+    "O2_M1",
+    "EOG1",
+    "EOG2",
+    "EMG",
+    "ECG"
+  ],
+  "competition_indices_in_author_order": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4,
+    6,
+    7,
+    10,
+    11,
+    8,
+    9
+  ],
+  "channels_requiring_repositioning": 6,
+  "author_benchmark_processing": [
+    {
+      "type": "filter",
+      "args": {}
+    },
+    {
+      "type": "resample",
+      "args": {
+        "target_frequency": 100
+      }
+    },
+    {
+      "type": "padding",
+      "args": {
+        "padding_duration": 900,
+        "value": 0
+      }
+    }
+  ],
+  "competition_metadata_sample_rate_hz": 250,
+  "recordings": [
+    {
+      "record": 0,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        6165000
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 295920128,
+      "header_sha256": "6baad8eeed618494f84d881efd9e949367708b7a7509408e4100c41b616636ad"
+    },
+    {
+      "record": 1,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        7207500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 345960128,
+      "header_sha256": "a9a44b3744a53ed45bf93e84ab295397c1a63396aee78d708b0f7e743026a554"
+    },
+    {
+      "record": 2,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        8295000
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 398160128,
+      "header_sha256": "c18cb889618fdd1132d0f49b47bcc4b81f18b370c2038d895363b745f0559e21"
+    },
+    {
+      "record": 3,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        5677500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 272520128,
+      "header_sha256": "bc0795b4794c289dc3113dfd819ac55ef1a296f1c716a608cbe6600c1aab95d6"
+    },
+    {
+      "record": 4,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        6945000
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 333360128,
+      "header_sha256": "80ad8c5a187b15eaa44757415e247bd372ec68ebcbde38b1910d28711eec885c"
+    },
+    {
+      "record": 5,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        7740000
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 371520128,
+      "header_sha256": "55c13d5653ea6a0bfb30acdce74c19e3d21dd4b7a1ebf39f819cd427dac0de19"
+    },
+    {
+      "record": 6,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        7297500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 350280128,
+      "header_sha256": "047e6e22c12c60319d7d30e71b1986608036c8557249134e3f871cb714b79fb4"
+    },
+    {
+      "record": 7,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        6885000
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 330480128,
+      "header_sha256": "1450ab6f6d4856ac8b60eab806a83828210253d7b5eba60d1af1ecf2f983f784"
+    },
+    {
+      "record": 8,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        7680000
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 368640128,
+      "header_sha256": "726650448ab2217a9d4e6176f6878d015bbd7d32f98bd643042417760dfba76a"
+    },
+    {
+      "record": 9,
+      "split": "train",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        6487500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 311400128,
+      "header_sha256": "28ec477476e2d008667212350a4503c800302d297ff4870b751a2b702d2eb1cd"
+    },
+    {
+      "record": 10,
+      "split": "test",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        6510000
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 312480128,
+      "header_sha256": "d9af3f1db410869fb9f3c8b2b8040418d4c00634db14f3bae9e5e599e3fb48e8"
+    },
+    {
+      "record": 11,
+      "split": "test",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        6457500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 309960128,
+      "header_sha256": "4040ad240f4fdc2cbaf63c7dec13631461a1d96bded4da0d52c4c9c25b3db86b"
+    },
+    {
+      "record": 12,
+      "split": "test",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        7462500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 358200128,
+      "header_sha256": "f17d14007e58498aa39ba670b497a3522c9bb7214d31018700b7bbb763a393eb"
+    },
+    {
+      "record": 13,
+      "split": "test",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        6787500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 325800128,
+      "header_sha256": "c59cb4f2fe2710ef374ecde457197ea831034f296985c93edab09e6b2494c5ce"
+    },
+    {
+      "record": 14,
+      "split": "test",
+      "version": [
+        1,
+        0
+      ],
+      "shape": [
+        12,
+        9097500
+      ],
+      "dtype": "float32",
+      "fortran_order": false,
+      "header_bytes": 128,
+      "file_bytes": 436680128,
+      "header_sha256": "507809b172861a43b22861e8ac65db11494e19288e1e8fcaeaaa85cc1f28f05f"
+    }
+  ],
+  "waveform_samples_read": 0,
+  "labels_read": false,
+  "stages_read": false,
+  "trained_models": 0,
+  "fitted_parameters": 0,
+  "seed": null,
+  "predictions_created": 0,
+  "protocol_role": "Unchanged reference only; no classifier evaluation",
+  "hashes": {
+    "channels_csv": "e3d34e9081044daa27e2dc72e4e7a039eccd020fbedab05c068548fb69aaaf8d",
+    "recordings_csv": "670ead4a890bb2c92cfc09ce6daa20b239cbb5bcca4fe7aea5cabe799aba1c24",
+    "walkthrough": "885194b8c81009e3b0e687ae9535c72e5e60e4648bfc42be8336754fe9ae67bb",
+    "cv_json": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+    "script": "1110428d1e6d553d96a586179ad471368b485586aec9f7a44b055e8b593a9454",
+    "plan": "bc08f46f3b65b28b0a871136e06794f981c563fa67cbe504a9ff9e5da2dd56c3"
+  },
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6"
+  },
+  "self_checks": "Synthetic named permutation; duplicate/missing channels; NPY size mismatch",
+  "warnings": [],
+  "unfinished_fits": 0,
+  "runtime_seconds": 1.925615584012121,
+  "unknowns": [
+    "Competition export/filter/resampling history and acquisition transfer function",
+    "Subject mapping and independence from external pretrained training data",
+    "External dataset and weight reuse rights",
+    "Actual input order of any particular pretrained artifact"
+  ]
+}
