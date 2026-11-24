@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "checked_at": "2026-11-24T08:04:32.817516+00:00",
+  "audit_sha256": "4fb6fa730a3698303adcea59e1fe8b7845cc2ec5a0c21f8e5bb4834ab2f8da1f",
+  "independent_named_mapping": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4,
+    6,
+    7,
+    10,
+    11,
+    8,
+    9
+  ],
+  "headers_independently_checked": 15,
+  "source_text_hashes_independently_checked": 4,
+  "local_input_hashes_checked": 6,
+  "waveform_samples_read": 0,
+  "labels_read": false,
+  "trained_models": 0,
+  "champion_preservation_check": "Performed separately during main registry update; not part of this header audit"
+}

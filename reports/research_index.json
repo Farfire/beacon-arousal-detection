@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-23T09:12:33.557356+01:00",
+  "updated_at": "2026-11-24T09:05:54.510274+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2961,7 +2961,8 @@
     "experiment/2026-11-21-spatial-agreement": "15a3ebafd8d80bfb78a048ad1cd545cb2f8a3ef4",
     "experiment/2026-11-21-registry-preservation": "57033d76a88682b1d0f3dbe1fddc044364f599cb",
     "experiment/2026-11-22-mastoid-pooling": "847799a64f39967aa411b31aa9ef487b5b05f721",
-    "experiment/2026-11-23-spectral-slope": "4be0417d3becaa820bba4d7d15226cf0d4231aad"
+    "experiment/2026-11-23-spectral-slope": "4be0417d3becaa820bba4d7d15226cf0d4231aad",
+    "experiment/2026-11-24-acquisition-provenance": "2d1f928f6bf09be741297abc0ec8607916a0dc73"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -3213,6 +3214,35 @@
       "submissions": 0,
       "decision": "Compatibility gate failed in all2560 sampled EEG block/channel pairs: median35\u201345/25\u201330Hz power ratio0.000402702447. Stop30\u201345Hz classifier ablation before fitting; acquisition response unknown. Zero models, no predictive score, no promotion, ZERO submissions.",
       "next_hypothesis": "Establish original DOD acquisition/resampling/filter response before high-frequency slope modeling. Any lower-band aperiodic method needs primary-method review and a separate preregistration; do not tune interval on these diagnostics. Independent labelled arousal-night provenance unresolved."
+    },
+    {
+      "date": "2026-11-24",
+      "completed_at": "2026-11-24T09:05:54.510274+01:00",
+      "branch": "experiment/2026-11-24-acquisition-provenance",
+      "commit": "2d1f928f6bf09be741297abc0ec8607916a0dc73",
+      "preregistration_commit": "fad2b89",
+      "protocol_version": "header_and_source_metadata_audit_not_predictive_cv",
+      "result_count": 0,
+      "trained_fold_models": 0,
+      "diagnostic_recordings": 15,
+      "waveform_samples_read": 0,
+      "labels_read": false,
+      "author_source_revision": "39286e2940bb75acf010b0992b69c61c6ccf5d66",
+      "audit": "reports/acquisition_provenance/audit.json",
+      "verification": "reports/acquisition_provenance/verification.json",
+      "report": "reports/acquisition_provenance/RESULTS.md",
+      "script": "experiments/acquisition_provenance.py",
+      "submissions": 0,
+      "decision": "Metadata names match author DOD-O config, six positions differ; correct permutation [0,1,2,3,5,4,6,7,10,11,8,9] recorded for future verification, not applied to models. DOD-O acquisition SomnoHD250Hz distinct from DOD-H Siesta; author0.4\u201318Hz/100Hz benchmark processing does not establish competition NPY transfer function. High-frequency gate stays closed; no fitted models, scores, promotion or upload.",
+      "live_verification_attempt": {
+        "checked_at": "2026-11-24T09:05:54.510274+01:00",
+        "status": "blocked",
+        "reason": "Mac locked; automatic unlock paused after physical input. No installed Kaggle CLI found. Cannot refresh submissions, leaderboard, remaining quota or reset notice.",
+        "last_successful_verification": "2026-11-23T09:12:33.557356+01:00",
+        "last_verified_public_f1": 0.745,
+        "values_are_historical": true
+      },
+      "next_hypothesis": "Review a primary peak/background spectral separation method and usable-band compatibility before separately preregistering lower-frequency features under V1. Do not simply narrow the failed slope interval. Acquisition export history, subject mapping, external data/weight rights and independent labelled arousal nights remain unresolved. Registry preservation57033d7 remains unmerged; avoid main refresh_registry.py."
     }
   ],
   "maintenance_runs": [

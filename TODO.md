@@ -38,4 +38,7 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
 
 - [x] Audit30–45Hz slope compatibility: all2560 sampled EEG pairs show >100-fold high-band attenuation; median ratio1/2483. Stop before classifier fitting, no promotion/ZERO submissions (2026-11-23). Primary-method/license review recorded; exact acquisition filter response remains unknown.
-- [ ] Establish DOD acquisition/resampling/filter-response provenance before revisiting high-frequency slopes. Any lower-band aperiodic method requires source review and a separate plan; do not simply narrow the interval on this audit. Stop further channel-pooling variants without a new mechanism.
+- [x] Review DOD acquisition versus benchmark processing and named-channel order (2026-11-24): DOD-O SomnoHD250Hz; benchmark0.4–18Hz/100Hz is not export provenance. Six positions differ; mapping audited, no model changed.
+- [ ] Resolve competition export/acquisition transfer function before revisiting high-frequency slopes; remains unknown after source review. External dataset/weight rights and subject mapping unresolved.
+- [ ] Review primary peak/background spectral separation methods and usable-band compatibility before a separately preregistered lower-frequency V1 ablation. Do not simply narrow the failed slope interval or repeat pooling without a new mechanism.
+- [ ] Refresh Kaggle submissions, leaderboard, quota and reset after Mac unlock; 2026-11-24 verification blocked, ZERO submissions. Last successful live check2026-11-23 best.74500/rank11 is historical.
