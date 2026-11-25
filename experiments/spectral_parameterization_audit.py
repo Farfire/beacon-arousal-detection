@@ -181,7 +181,7 @@ def main():
                        'FOOOF suppresses some SciPy warnings internally; recorded warnings are emitted warnings only.',
                        'Private/default solver settings and all package Python sources fingerprinted; no default changes.'])
     write(OUT/'audit.json',audit)
-    print(json.dumps(dict(gates=audit['gates'],aggregate=sums,elapsed_seconds=audit['elapsed_seconds']),indent=2))
+    print(json.dumps(clean(dict(gates=audit['gates'],aggregate=sums,elapsed_seconds=audit['elapsed_seconds'])),indent=2))
 
 if __name__=='__main__':
     try: main()

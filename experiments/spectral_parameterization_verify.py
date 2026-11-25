@@ -75,6 +75,8 @@ assert a['classifier_models']==a['submissions']==0 and not a['labels_read'] and 
 result=dict(status='passed',audit_sha256=sha(OUT/'audit.json'),verifier_sha256=sha(Path(__file__)),
             cached_nights=10,attempted_spectral_fits=7680,independent_metric_recomputations=total,
             independent_background_equations=bg_total,paired_sensitivity_checks=2560,
-            source_package_input_output_hashes_checked=True,classifier_models=0,labels_read=False)
+            source_package_input_output_hashes_checked=True,classifier_models=0,labels_read=False,
+            per_night_sensitivity=[dict(night=n,stable_pairs=int(np.count_nonzero(paired[n*256:(n+1)*256]<=.25)),
+                                       pairs=256,stable_fraction=float(np.mean(paired[n*256:(n+1)*256]<=.25))) for n in range(10)])
 (OUT/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))
