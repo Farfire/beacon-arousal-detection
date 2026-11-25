@@ -1,0 +1,10 @@
+{
+  "package": "fooof",
+  "version": "1.1.1",
+  "license": "Apache License, 2.0",
+  "metadata_url": "https://pypi.org/pypi/fooof/1.1.1/json",
+  "wheel_url": "https://files.pythonhosted.org/packages/59/f1/5cbd3c0f30126f3fd4c6bcbaf8cc5e437d81f8905a03f961a6a2e8ff5031/fooof-1.1.1-py3-none-any.whl",
+  "wheel_sha256": "32dd2f82fbe958c322a788d316bc9bafb84181bda089680b96d2ae378d31e052",
+  "dependencies_installed": false,
+  "external_models_or_data_downloaded": false
+}

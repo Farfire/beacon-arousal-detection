@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "audit_sha256": "7308a8ddeee24f5fb76901e094648fa8103625dc83b77e86cda8665ecd2fd3c6",
+  "verifier_sha256": "ab4ad213d53acd87b9ba8e30f77837dce6fb9737f4780291ac398c43b56ce0e1",
+  "cached_nights": 10,
+  "attempted_spectral_fits": 7680,
+  "independent_metric_recomputations": 7676,
+  "independent_background_equations": 7676,
+  "paired_sensitivity_checks": 2560,
+  "source_package_input_output_hashes_checked": true,
+  "classifier_models": 0,
+  "labels_read": false,
+  "per_night_sensitivity": [
+    {
+      "night": 0,
+      "stable_pairs": 105,
+      "pairs": 256,
+      "stable_fraction": 0.41015625
+    },
+    {
+      "night": 1,
+      "stable_pairs": 35,
+      "pairs": 256,
+      "stable_fraction": 0.13671875
+    },
+    {
+      "night": 2,
+      "stable_pairs": 78,
+      "pairs": 256,
+      "stable_fraction": 0.3046875
+    },
+    {
+      "night": 3,
+      "stable_pairs": 77,
+      "pairs": 256,
+      "stable_fraction": 0.30078125
+    },
+    {
+      "night": 4,
+      "stable_pairs": 39,
+      "pairs": 256,
+      "stable_fraction": 0.15234375
+    },
+    {
+      "night": 5,
+      "stable_pairs": 125,
+      "pairs": 256,
+      "stable_fraction": 0.48828125
+    },
+    {
+      "night": 6,
+      "stable_pairs": 148,
+      "pairs": 256,
+      "stable_fraction": 0.578125
+    },
+    {
+      "night": 7,
+      "stable_pairs": 131,
+      "pairs": 256,
+      "stable_fraction": 0.51171875
+    },
+    {
+      "night": 8,
+      "stable_pairs": 54,
+      "pairs": 256,
+      "stable_fraction": 0.2109375
+    },
+    {
+      "night": 9,
+      "stable_pairs": 97,
+      "pairs": 256,
+      "stable_fraction": 0.37890625
+    }
+  ]
+}

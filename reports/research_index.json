@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-24T09:05:54.510274+01:00",
+  "updated_at": "2026-11-25T23:06:15.076335+00:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2962,7 +2962,8 @@
     "experiment/2026-11-21-registry-preservation": "57033d76a88682b1d0f3dbe1fddc044364f599cb",
     "experiment/2026-11-22-mastoid-pooling": "847799a64f39967aa411b31aa9ef487b5b05f721",
     "experiment/2026-11-23-spectral-slope": "4be0417d3becaa820bba4d7d15226cf0d4231aad",
-    "experiment/2026-11-24-acquisition-provenance": "2d1f928f6bf09be741297abc0ec8607916a0dc73"
+    "experiment/2026-11-24-acquisition-provenance": "2d1f928f6bf09be741297abc0ec8607916a0dc73",
+    "experiment/2026-11-25-spectral-parameterization": "d7945593d02d58c7c8f8d9d6ed216ce14265a6de"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -3080,17 +3081,19 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-11-23T09:12:33.557356+01:00",
-    "verification_scope": "Live Chrome2026-11-23 submissions, quota dialog, public leaderboard; no upload",
+    "checked_at": "2026-11-25",
+    "recorded_at": "2026-11-25T23:06:15.076335+00:00",
+    "verification_scope": "Live Chrome during this run before Paris midnight: all submissions, upload quota dialog, public leaderboard; no upload",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
-    "rank": 11,
+    "rank": 15,
     "submission_count": 4,
     "new_submissions_this_run": 0,
     "submissions_this_run": 0,
     "remaining_kaggle_quota": 5,
-    "quota_reset_notice": "You have 5 submissions remaining today. This resets in 16 hours.",
-    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard"
+    "quota_reset_notice": "You have 5 submissions remaining today. This resets in an hour.",
+    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard",
+    "quota_notice_is_at_check_not_current_permission": true
   },
   "daily_runs": [
     {
@@ -3243,6 +3246,49 @@
         "values_are_historical": true
       },
       "next_hypothesis": "Review a primary peak/background spectral separation method and usable-band compatibility before separately preregistering lower-frequency features under V1. Do not simply narrow the failed slope interval. Acquisition export history, subject mapping, external data/weight rights and independent labelled arousal nights remain unresolved. Registry preservation57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "date": "2026-11-25",
+      "completed_at": "2026-11-25T23:06:15.076335+00:00",
+      "branch": "experiment/2026-11-25-spectral-parameterization",
+      "commit": "d7945593d02d58c7c8f8d9d6ed216ce14265a6de",
+      "preregistration_commit": "4b4c049",
+      "implementation_commit": "ff5257f",
+      "protocol_version": "label_free_spectral_parameterization_feasibility_not_predictive_cv",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "result_count": 0,
+      "trained_fold_models": 0,
+      "distinct_spectra": 2560,
+      "attempted_spectral_fits": 7680,
+      "finite_spectral_fits": 7676,
+      "diagnostic_recordings": 10,
+      "labels_read": false,
+      "test_recordings_read": false,
+      "submissions": 0,
+      "script": "experiments/spectral_parameterization_audit.py",
+      "verifier": "experiments/spectral_parameterization_verify.py",
+      "audit": "reports/spectral_parameterization/audit.json",
+      "verification": "reports/spectral_parameterization/verification.json",
+      "report": "reports/spectral_parameterization/RESULTS.md",
+      "quality_gate_fraction": 0.31171875,
+      "sensitivity_gate_fraction": 0.347265625,
+      "decision": "Both frozen heuristic feasibility gates fail: primary quality798/2560 vs95% required; stable exponent889/2560 vs90% required. Four knee spectral fitting failures. No classifier, F1, promotion or submission; do not choose trimmed band or knee post hoc.",
+      "live_verification": {
+        "checked_at": "2026-11-25",
+        "recorded_at": "2026-11-25T23:06:15.076335+00:00",
+        "verification_scope": "Live Chrome during this run before Paris midnight: all submissions, upload quota dialog, public leaderboard; no upload",
+        "best_public_f1": 0.745,
+        "latest_public_f1": 0.65459,
+        "rank": 15,
+        "submission_count": 4,
+        "new_submissions_this_run": 0,
+        "submissions_this_run": 0,
+        "remaining_kaggle_quota": 5,
+        "quota_reset_notice": "You have 5 submissions remaining today. This resets in an hour.",
+        "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard",
+        "quota_notice_is_at_check_not_current_permission": true
+      },
+      "next_hypothesis": "Pause current aperiodic settings; review bounded temporal modeling of existing502 multiscale features after inspecting prior temporal failures, preserving V1 sampled targets or versioning/rerunning all controls. Transfer-function/independent-labelled-night provenance and registry integration remain unresolved."
     }
   ],
   "maintenance_runs": [

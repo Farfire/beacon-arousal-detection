@@ -4,7 +4,7 @@ Detect brief sleep arousals once per second in 12-channel overnight recordings.
 
 ## Current result
 
-Last verified public Kaggle F1: **0.74500**, rank **11**, checked on **2026-11-23**, under team **FARFIRE**. The **2026-11-24** refresh was blocked by the locked Mac; these values are historical. The original score was0.16500; intermediate contextual model0.60577. F1 balances false alarms and missed arousal seconds.
+Last verified public Kaggle F1: **0.74500**, rank **15**, checked live on **2026-11-25**, under team **FARFIRE** (four successful historical submissions). Latest public score remains0.65459. The original score was0.16500; intermediate contextual model0.60577. F1 balances false alarms and missed arousal seconds.
 
 The published model uses whole-night label-free robust normalization, amplitude/band-power inputs, sleep stages,5/15/30/60-second past/future context and fixed5-second probability smoothing. Its original-protocol exploratory pooled cross-validation F1 is0.743295. Source is kept on `experiment/2026-11-14-multiscale` rather than automatically merged.
 
