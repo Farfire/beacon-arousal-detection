@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-26T14:29:13.286998+00:00",
+  "updated_at": "2026-11-26T14:53:33.415551+00:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2961,6 +2961,62 @@
         "metric": "F1 of arousal class pooled over evaluation seconds"
       },
       "next_step": "Measure recall for arousals up to 5 s and false alerts/hr; compare adding causal spectral residuals to the retained champion, then test no-hypnogram deployment and candidate-level spectral rescoring."
+    },
+    {
+      "name": "offline_rich_three_seeds_blend25",
+      "branch": "experiment/2026-11-26-temporal-queue",
+      "commit": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf",
+      "result_file": "reports/temporal_queue/summary.json",
+      "pooled": {
+        "f1": 0.776324940881903,
+        "precision": 0.8613983639450532,
+        "recall": 0.7065451322952272,
+        "accuracy": 0.9885763000852515,
+        "false_alerts_per_hour": 2.071611253196931,
+        "short_misses": 97
+      },
+      "fold_f1": [
+        0.770713986307112,
+        0.7867298578199052,
+        0.7795918367346939
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "exploratory_no_promotion",
+      "script": "experiments/queue_repeatability.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_queue/PLAN.md",
+      "report": "reports/temporal_queue/RESULTS.md",
+      "next_step": "Highest matching development pooled F1. Two of three folds improve. Short-event misses rise from 74 to 97; examine threshold transfer on unaffected nights."
+    },
+    {
+      "name": "offline_rich_short_guard",
+      "branch": "experiment/2026-11-26-temporal-queue",
+      "commit": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf",
+      "result_file": "reports/temporal_queue/summary.json",
+      "pooled": {
+        "f1": 0.772802442437349,
+        "precision": 0.7765563083216157,
+        "recall": 0.7690846942650968,
+        "accuracy": 0.9873117362887184,
+        "false_alerts_per_hour": 3.938618925831202,
+        "short_misses": 60
+      },
+      "fold_f1": [
+        0.7788030582652254,
+        0.7484894259818731,
+        0.7762390670553936
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "outcome": "exploratory_no_promotion",
+      "script": "experiments/queue_short_events.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_queue/PLAN.md",
+      "report": "reports/temporal_queue/RESULTS.md",
+      "next_step": "All folds improve and short-event misses fall from 74 to 60 at 3.94 alarms/hr. Confirm on independent nights before any promotion."
     }
   ],
   "active_ideas": [],
@@ -3001,7 +3057,8 @@
     "experiment/2026-11-23-spectral-slope": "4be0417d3becaa820bba4d7d15226cf0d4231aad",
     "experiment/2026-11-24-acquisition-provenance": "2d1f928f6bf09be741297abc0ec8607916a0dc73",
     "experiment/2026-11-25-spectral-parameterization": "d7945593d02d58c7c8f8d9d6ed216ce14265a6de",
-    "experiment/2026-11-26-arousal-morphology": "0cd33d80de363509df154f344954e6285399e378"
+    "experiment/2026-11-26-arousal-morphology": "0cd33d80de363509df154f344954e6285399e378",
+    "experiment/2026-11-26-temporal-queue": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
