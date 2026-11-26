@@ -115,7 +115,7 @@ def inner_checks(root, cv, ys):
                 inherited_inner_score_pairs_unavailable=len(rows)*3-replayed, manifest=rows)
 
 
-def label_budget(cv, ys):
+def label_budget(cv, ys, proxy_root=None):
     budgets = []
     for fold in cv['folds']:
         nights = fold['fit']
@@ -129,6 +129,9 @@ def label_budget(cv, ys):
             fit = [r for r in nights if r != omitted]
             edges = np.r_[0, np.cumsum([len(ys[r]) for r in fit])]
             idx = np.random.default_rng(5100+100*fold['fold']+omitted).choice(edges[-1], min(60000, edges[-1]), replace=False)
+            if proxy_root is not None:
+                with np.load(proxy_root/f"proxy_{fold['fold']}_{omitted}.npz") as saved:
+                    assert str(saved['sample_sha']) == hashlib.sha256(idx.tobytes()).hexdigest()
             for r, a, b in zip(fit, edges[:-1], edges[1:]):
                 used[r][idx[(idx >= a) & (idx < b)]-a] = True
         union = sum(int(v.sum()) for v in used.values())
@@ -180,9 +183,10 @@ def main():
                   protocol_sha256=sha(project/'configs/cv.json'),
                   source_sha256=sha(Path(__file__)), versions=dict(python=platform.python_version(), numpy=np.__version__, pandas=pd.__version__),
                   inherited=inherited, fresh=fresh, inner=inner, child_environment=child,
-                  inherited_weighting_label_budget=label_budget(cv, ys),
+                  inherited_weighting_label_budget=label_budget(cv, ys, old/'search_proxies'),
                   feature_sha256=inputs, inherited_failed_rotation_jobs=sum(v=='exit_1' for v in status['results'].values()),
                   limitations=['Inherited inner per-second scores unavailable; hashes validate reported sampling, not historical fitting execution.',
+                               'Inherited plan was uncommitted; its original pre-fit registration timing is unverified. Recovery plan was committed before new fits.',
                                'Current feature hashes establish recovery inputs, not pre-run cache immutability.',
                                'Historical fits lack complete package snapshots; current environment is recorded, historical equality not proved.',
                                'Inherited metrics checked, but all architectures and external annotation semantics not certified.',

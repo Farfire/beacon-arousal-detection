@@ -1,0 +1,5 @@
+{
+  "proxy_sample_hashes_verified": 17,
+  "source": "experiments/extended_reweight.py",
+  "scope": "sample RNG provenance, not a refit"
+}
