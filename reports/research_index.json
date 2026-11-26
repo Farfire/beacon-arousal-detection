@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-25T23:06:15.076335+00:00",
+  "updated_at": "2026-11-26T14:29:13.286998+00:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2924,6 +2924,43 @@
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
       "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+    },
+    {
+      "name": "past30_context_centered",
+      "branch": "experiment/2026-11-26-arousal-morphology",
+      "commit": "0cd33d80de363509df154f344954e6285399e378",
+      "result_file": "reports/arousal_morphology/summary.json",
+      "pooled": {
+        "f1": 0.7062668929536741,
+        "precision": 0.7013732833957553,
+        "recall": 0.7112292695277883,
+        "accuracy": 0.9834008240977551,
+        "false_alerts_per_hour": 8.695652173913043
+      },
+      "fold_f1": [
+        0.6588879285508499,
+        0.7149853085210578,
+        0.7574525745257452
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/arousal_morphology_context.py",
+      "config": "configs/cv.json",
+      "sources": "reports/arousal_morphology/SOURCES.md",
+      "report": "reports/arousal_morphology/RESULTS.md",
+      "outcome": "exploratory_no_promotion",
+      "validation_notes": "45 new continuous configurations, six separate window pilots. Candidate context selected after initial diagnostic assessment. Recorded signals are separate by night; patient identity unavailable.",
+      "live_kaggle_read_only": {
+        "date": "2026-11-26",
+        "best_public_f1": 0.745,
+        "rank": 16,
+        "submissions": 4,
+        "latest_public_f1": 0.65459,
+        "new_submissions": 0,
+        "metric": "F1 of arousal class pooled over evaluation seconds"
+      },
+      "next_step": "Measure recall for arousals up to 5 s and false alerts/hr; compare adding causal spectral residuals to the retained champion, then test no-hypnogram deployment and candidate-level spectral rescoring."
     }
   ],
   "active_ideas": [],
@@ -2963,7 +3000,8 @@
     "experiment/2026-11-22-mastoid-pooling": "847799a64f39967aa411b31aa9ef487b5b05f721",
     "experiment/2026-11-23-spectral-slope": "4be0417d3becaa820bba4d7d15226cf0d4231aad",
     "experiment/2026-11-24-acquisition-provenance": "2d1f928f6bf09be741297abc0ec8607916a0dc73",
-    "experiment/2026-11-25-spectral-parameterization": "d7945593d02d58c7c8f8d9d6ed216ce14265a6de"
+    "experiment/2026-11-25-spectral-parameterization": "d7945593d02d58c7c8f8d9d6ed216ce14265a6de",
+    "experiment/2026-11-26-arousal-morphology": "0cd33d80de363509df154f344954e6285399e378"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
