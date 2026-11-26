@@ -3103,7 +3103,16 @@
       "next_step": "Stand-alone historical tree improves all folds, but ordinary CatBoost fusion loses. Additional strong time-queue fusion reaches 0.77908."
     }
   ],
-  "active_ideas": [],
+  "active_ideas": [
+    {
+      "branch": "experiment/2026-11-27-research-recovery",
+      "commit": "89f1151",
+      "status": "running",
+      "started_at": "2026-11-26T23:13:55.724177+00:00",
+      "scope": "Recover unfinished nested four-family search; separate outputs in .worktrees/research-recovery/artifacts/research_recovery; two CPU threads each, no uploads",
+      "plan": "https://github.com/Farfire/beacon-arousal-detection/blob/89f1151/reports/research_recovery/PLAN.md"
+    }
+  ],
   "public_champion": {
     "verified_at": "2026-11-15T10:46:27.939223+01:00",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
