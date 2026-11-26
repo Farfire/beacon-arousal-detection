@@ -171,8 +171,12 @@ def main():
         for path in [old/'cache'/f'spectral_stage_{r}.npy',
                      project/'.worktrees/spectral-contrasts/reports/spectral_contrasts/cache'/f'contrast_features_night{r}.npy']:
             inputs[str(path.relative_to(project))] = sha(path)
+    initial = args.out.with_name('initial_inputs.json')
+    if initial.exists():
+        assert inputs == json.loads(initial.read_text())['feature_sha256'], 'Recovery inputs changed during training'
     status = json.loads((old/'supervisor_status.json').read_text())
     report = dict(completed_at=datetime.now(timezone.utc).isoformat(),
+                  recovery_status='complete' if inner['cells'] == 96 and len(fresh) >= 14 else 'partial',
                   protocol_sha256=sha(project/'configs/cv.json'),
                   source_sha256=sha(Path(__file__)), versions=dict(python=platform.python_version(), numpy=np.__version__, pandas=pd.__version__),
                   inherited=inherited, fresh=fresh, inner=inner, child_environment=child,

@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-11-26T23:05:25.905389+00:00",
+  "feature_sha256": {
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_0.npy": "427b2217ca05380467c661757efe9c3d8307a1b6d68b860afa0b6ec859576399",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night0.npy": "a7458d55cd68d6dd2490f5485d8c5caf6f5771b011410624e5d795a98792ba60",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_1.npy": "4bc975b11cdea7e06c7812e7a4ec83cb7402b2d90d0debb27a8ee91f928127b8",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night1.npy": "325f0504e2d13920f6f63fe1ad19c2f9bf6adb480e8268c7eaa9ce498c704131",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_2.npy": "cd88a84132dbb2696afd14995d675a40dbd78ef0c68d346a981413c43171b933",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night2.npy": "c03b07414eabdfc5262952c6f8dcaa26c770e3911abac763ae11a94900299d69",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_3.npy": "253f36a63eaaef957daf67a781125f98a82e5d352e52fa540a9bb7f57052566d",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night3.npy": "41a19fd98c235caf5901bf20155baaa97f9f69377bdb574171dc790e324163a2",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_4.npy": "993e2fde5f47567ade059f9b8b8105b320b4fc4582c606dfc9ef5094fa4e51e2",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night4.npy": "3bdf77cd7b626d764077676b5ef164576ac463402ea946642e47017182fad178",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_5.npy": "f33356ee84f9492aed7e3341647848902d8f39b6f94d605e5d5d8951054c4711",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night5.npy": "21effc0826772979ffa0b14a058df72ae126701752f374b4c70a130f00a9f7fe",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_6.npy": "f3bf2026cc92e8236f3ba99d11c0d11f5b150c7314493e197f14b06d4e0af15d",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night6.npy": "d771f27c5684574d356519ffe2fb21836d321d8e0ef50991d5fc20a5e29f95b0",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_7.npy": "1893f987d2e51a6e51d4dbb8602360c5de60e1ab13e26696f1d19d3fc86eabbe",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night7.npy": "c89846921ea3bb25c2b2524b4997c9daeaa1543f4a9acd41ea98fd203c5da67a",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_8.npy": "342afc8d50e2148e2108654b17e21699c11a8da9e3b42de87757e5e67e6f8c80",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night8.npy": "1677fc61e361e6ce3994b398f457d81478363e47d46e6e5542b4c7ba9bbfcc0a",
+    ".worktrees/extended-research/artifacts/extended_research/cache/spectral_stage_9.npy": "d62ff79312484e8213cfab557dc0431e7fe55b32a4da550086265af8863d085f",
+    ".worktrees/spectral-contrasts/reports/spectral_contrasts/cache/contrast_features_night9.npy": "0e9f99fe64ab21318e9d555ce86802613227a0d6363efc7e96e394b47f4578c0"
+  },
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15"
+}

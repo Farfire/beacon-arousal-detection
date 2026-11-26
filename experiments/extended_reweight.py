@@ -1,4 +1,7 @@
-"""Cross-fitted difficulty weights without changing the labelled fit sample."""
+"""Difficulty-weight diagnostic: proxies consume labels beyond the final 60k.
+
+Not a matched V1 label-budget ablation; see reports/research_recovery/PLAN.md.
+"""
 import argparse
 import hashlib
 from pathlib import Path
