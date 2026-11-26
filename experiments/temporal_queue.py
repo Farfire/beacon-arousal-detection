@@ -82,13 +82,13 @@ def stats(frame):
     return out
 
 
-def validate_scores(name, fold_scores, ys, out, parameters):
+def validate_scores(name, fold_scores, ys, out, parameters, *, fixed_cutoff=None):
     folds, frames = [], []
     for fold in CONFIG["folds"]:
         scores = fold_scores[fold["fold"]]
         cs = np.concatenate([np.asarray(scores[r],dtype=np.float64) for r in fold["calibration"]])
         cy = np.concatenate([ys[r] for r in fold["calibration"]])
-        cutoff = calibrate(cy,cs)
+        cutoff = calibrate(cy,cs) if fixed_cutoff is None else fixed_cutoff
         parts = []
         for r in fold["validation"]:
             s = np.asarray(scores[r],dtype=np.float64)
