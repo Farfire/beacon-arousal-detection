@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from PIL import Image
 from scipy.signal import stft
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,15 +119,31 @@ def plate(data, channels, examples, predictions, output, title):
             bx.set_ylabel("Hz", fontsize=7)
             if channel == 0:
                 example = examples[i]
-                ax.set_title(f"Nuit {example['record']} · {duration} s · Courbe")
-                bx.set_title("Spectrogramme")
+                ax.set_title(f"Night {example['record']} · {duration} s · Waveform")
+                bx.set_title("Spectrogram")
             if channel == len(channels) - 1:
-                ax.set_xlabel("Secondes depuis le début annoté")
-                bx.set_xlabel("Secondes depuis le début annoté")
-    fig.suptitle(title + " · Bleu : début/fin annotés · Vert : prédiction\n"
-                 "Échelles d’amplitude et de couleur communes par canal dans la planche")
+                ax.set_xlabel("Seconds from annotated onset")
+                bx.set_xlabel("Seconds from annotated onset")
+    fig.suptitle(title + " · Blue: annotated start and end · Green: predicted spans\n"
+                 "Amplitude and color scales are shared per channel within this panel")
     fig.savefig(output, dpi=145)
     plt.close(fig)
+
+
+def combine_plates(paths, output):
+    sizes = []
+    for path in paths:
+        with Image.open(path) as plate_image:
+            sizes.append(plate_image.size)
+    width = max(w for w, _ in sizes)
+    height = sum(h for _, h in sizes)
+    with Image.new("RGB", (width, height), "white") as combined:
+        top = 0
+        for path, (w, h) in zip(paths, sizes):
+            with Image.open(path) as plate_image:
+                combined.paste(plate_image, ((width - w) // 2, top))
+            top += h
+        combined.save(output)
 
 
 def main():
@@ -188,15 +205,16 @@ def main():
         ax.bar(np.arange(len(counts)), counts, color="#28598a", width=.9)
         summary = stats(durations)
         ax.axvspan(summary["p05"], summary["p95"], color="#54a59d", alpha=.2,
-                   label="Intervalle central à 90 %")
+                   label="Central 90% interval")
         ax.legend()
-    ax.set(title="Durée des séquences annotées", xlabel="Durée (s)", ylabel="Nombre de séquences")
+    ax.set(title="Annotated arousal durations", xlabel="Duration (s)", ylabel="Event count")
     fig.savefig(args.output / "durees.png", dpi=150)
     plt.close(fig)
-    labels = ({"unknown": "Exemples annotés"} if frame is None else
-              {"easy": "Faciles ≥ 80 % couverts", "partial": "Partiels > 0 % et < 80 %",
-               "missed": "Ratés 0 % couvert"})
+    labels = ({"unknown": "Annotated examples"} if frame is None else
+              {"easy": "Easy: ≥80% covered", "partial": "Partial: >0% and <80% covered",
+               "missed": "Missed: 0% covered"})
     category_results = {}
+    plates = []
     for category, title in labels.items():
         group = [e for e in events if e["category"] == category]
         examples = choose_examples(group, 4)
@@ -204,7 +222,11 @@ def main():
                                           split_events=sum(e.get("overlapping_predictions", 0) > 1 for e in group),
                                           examples=examples)
         if examples:
-            plate(args.data, channels, examples, predictions, args.output / f"{category}.png", title)
+            path = args.output / f"{category}.png"
+            plate(args.data, channels, examples, predictions, path, title)
+            plates.append(path)
+    if plates and frame is not None:
+        combine_plates(plates, args.output / "arousal-montage.png")
     report = dict(source="contiguous positive per-second targets", duration_seconds=stats(durations),
                   category_results=category_results, night_errors=night_errors,
                   onset_error_seconds=stats([e["onset_error"] for e in events if "onset_error" in e]),

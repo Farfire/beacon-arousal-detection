@@ -15,3 +15,5 @@ python experiments/spectral_change_baselines.py
 ```
 
 Use the frozen V1 validation CSV from the multiscale experiment branch with columns `record,second,fold,target,prediction`. If the file is unavailable, rerun `experiments/multiscale.py combined_smooth5` from its original branch with its data and caches as documented there. The diagnostic can run without predictions and then renders an uncategorized plate. Outputs and waveform extracts stay local under ignored `artifacts/`. Diagnostic ranks describe amplitude and band-power response for events with clean immediately adjacent windows; the separate ECG comparison tests its predictive value. There is no fresh Beacon fit in the Cloud workspace because the labelled signals are on the original Mac.
+
+With predictions, `arousal-montage.png` combines every available difficulty category into one image. The separate `easy.png`, `partial.png` and `missed.png` plates let you zoom into a category.
