@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-26T14:53:33.415551+00:00",
+  "updated_at": "2026-11-26T15:17:51.495105+00:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3017,6 +3017,90 @@
       "sources": "reports/temporal_queue/PLAN.md",
       "report": "reports/temporal_queue/RESULTS.md",
       "next_step": "All folds improve and short-event misses fall from 74 to 60 at 3.94 alarms/hr. Confirm on independent nights before any promotion."
+    },
+    {
+      "name": "queue_plus_unet_all",
+      "branch": "experiment/2026-11-26-channel-montage",
+      "commit": "dbf3fd16915d0b504a638d7a07e33c3716c39767",
+      "result_file": "reports/channel_montage/summary.json",
+      "pooled": {
+        "f1": 0.7841485089855835,
+        "precision": 0.8167855183763028,
+        "recall": 0.7540194961387517,
+        "accuracy": 0.9883525149190111,
+        "short_misses": 85,
+        "false_alerts_per_hour": 2.5959079283887467
+      },
+      "fold_f1": [
+        0.7874564459930313,
+        0.7874290702749891,
+        0.7771381578947368
+      ],
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "status": "complete",
+      "outcome": "exploratory_no_promotion",
+      "script": "experiments/channel_fusion.py",
+      "config": "configs/cv.json",
+      "sources": "reports/channel_montage/PLAN.md",
+      "report": "reports/channel_montage/RESULTS.md",
+      "next_step": "Nominal maximum, about 0.00009 above cutoff-only; lower false alarm rate but more short misses."
+    },
+    {
+      "name": "queue_fusion_arithmetic_robust_cut",
+      "branch": "experiment/2026-11-26-channel-montage",
+      "commit": "dbf3fd16915d0b504a638d7a07e33c3716c39767",
+      "result_file": "reports/channel_montage/summary.json",
+      "pooled": {
+        "f1": 0.7840553235908142,
+        "precision": 0.8088571813164626,
+        "recall": 0.7607292062286365,
+        "accuracy": 0.9882423984086388,
+        "short_misses": 80,
+        "false_alerts_per_hour": 2.8516624040920715
+      },
+      "fold_f1": [
+        0.7859874182804983,
+        0.7867298578199052,
+        0.7795918367346939
+      ],
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "status": "complete",
+      "outcome": "exploratory_no_promotion",
+      "script": "experiments/channel_fusion.py",
+      "config": "configs/cv.json",
+      "sources": "reports/channel_montage/PLAN.md",
+      "report": "reports/channel_montage/RESULTS.md",
+      "next_step": "Simpler follow-up candidate. Only first fold cutoff changes. Four nights gain, six are tied, relative to 0.77632."
+    },
+    {
+      "name": "historical_drop_EOG2",
+      "branch": "experiment/2026-11-26-channel-montage",
+      "commit": "dbf3fd16915d0b504a638d7a07e33c3716c39767",
+      "result_file": "reports/channel_montage/summary.json",
+      "pooled": {
+        "f1": 0.7666294019005031,
+        "precision": 0.8554498674567286,
+        "recall": 0.6945182934548677,
+        "accuracy": 0.9881358340437625,
+        "short_misses": 101,
+        "false_alerts_per_hour": 1.7902813299232736
+      },
+      "fold_f1": [
+        0.7525609580147165,
+        0.7789646672144618,
+        0.780270871235092
+      ],
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "status": "complete",
+      "outcome": "exploratory_no_promotion",
+      "script": "experiments/channel_montage.py",
+      "config": "configs/cv.json",
+      "sources": "reports/channel_montage/PLAN.md",
+      "report": "reports/channel_montage/RESULTS.md",
+      "next_step": "Stand-alone historical tree improves all folds, but ordinary CatBoost fusion loses. Additional strong time-queue fusion reaches 0.77908."
     }
   ],
   "active_ideas": [],
@@ -3058,7 +3142,8 @@
     "experiment/2026-11-24-acquisition-provenance": "2d1f928f6bf09be741297abc0ec8607916a0dc73",
     "experiment/2026-11-25-spectral-parameterization": "d7945593d02d58c7c8f8d9d6ed216ce14265a6de",
     "experiment/2026-11-26-arousal-morphology": "0cd33d80de363509df154f344954e6285399e378",
-    "experiment/2026-11-26-temporal-queue": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf"
+    "experiment/2026-11-26-temporal-queue": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf",
+    "experiment/2026-11-26-channel-montage": "dbf3fd16915d0b504a638d7a07e33c3716c39767"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
