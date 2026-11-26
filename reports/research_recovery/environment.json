@@ -48,5 +48,6 @@
       "filepath": "/Users/fabianarfire/Coding/Machine Learning Class/Beacon Arousal Detection/.venv/lib/python3.10/site-packages/torch/lib/libomp.dylib",
       "version": null
     }
-  ]
+  ],
+  "scope": "Import-only dependency snapshot. Fits cap each estimator at two threads in its settings; no torch fitting in this snapshot."
 }

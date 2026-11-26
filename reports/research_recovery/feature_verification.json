@@ -1,0 +1,89 @@
+{
+  "nights": [
+    {
+      "record": 0,
+      "seconds": 24660,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 0.00710296630859375,
+      "independent_cells_abs_error_gt_0_001": 4
+    },
+    {
+      "record": 1,
+      "seconds": 28830,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 1.9073486328125e-06,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 2,
+      "seconds": 33180,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 1.9073486328125e-06,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 3,
+      "seconds": 22710,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 9.5367431640625e-07,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 4,
+      "seconds": 27780,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 3.814697265625e-06,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 5,
+      "seconds": 30960,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 0.00014495849609375,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 6,
+      "seconds": 29190,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 1.9073486328125e-06,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 7,
+      "seconds": 27540,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 3.814697265625e-06,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 8,
+      "seconds": 30720,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 1.52587890625e-05,
+      "independent_cells_abs_error_gt_0_001": 0
+    },
+    {
+      "record": 9,
+      "seconds": 25950,
+      "columns": 1176,
+      "exact_inherited_code_match": true,
+      "independent_max_abs_error": 2.384185791015625e-06,
+      "independent_cells_abs_error_gt_0_001": 0
+    }
+  ],
+  "full_column_source_reconstruction": true,
+  "independent_smoothing": "Diagnostic only: direct sliding sums versus scipy running filter can differ in log-power near zero; no feature change or accuracy claim.",
+  "method": "Exact inherited source replay plus independent NumPy direct-window means and explicit stage runs",
+  "label_role": "No arousal labels read; full-night expert stages and signals only; offline exception",
+  "runtime_s": 17.709366916998988
+}
