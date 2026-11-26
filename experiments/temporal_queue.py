@@ -158,12 +158,13 @@ def inputs(args, ys, mode, stages):
 
 
 class TemporalBlock(nn.Module):
-    def __init__(self, width, dilation):
+    def __init__(self, width, dilation, dropout=0):
         super().__init__()
         self.dilation = dilation
         self.norm = nn.LayerNorm(width)
         self.tap = nn.Parameter(torch.full((3,width),1/3))
         self.mix = nn.Linear(width,width)
+        self.dropout = nn.Dropout(dropout)
 
     def combine(self, z, prev, older):
         value = z*self.tap[0]+prev*self.tap[1]+older*self.tap[2]
@@ -173,7 +174,7 @@ class TemporalBlock(nn.Module):
         z = self.norm(x)
         d = self.dilation
         padded = F.pad(z,(0,0,2*d,0))
-        return x+self.combine(z,padded[:,d:d+z.shape[1]],padded[:,:z.shape[1]])
+        return x+self.dropout(self.combine(z,padded[:,d:d+z.shape[1]],padded[:,:z.shape[1]]))
 
     def step(self,x,memory):
         z = self.norm(x)
@@ -185,10 +186,10 @@ class TemporalBlock(nn.Module):
 
 
 class QueueNet(nn.Module):
-    def __init__(self, inputs, dilations, boundaries):
+    def __init__(self, inputs, dilations, boundaries, dropout=0):
         super().__init__()
-        self.project = nn.Sequential(nn.Linear(inputs,WIDTH),nn.LayerNorm(WIDTH),nn.SiLU())
-        self.blocks = nn.ModuleList(TemporalBlock(WIDTH,d) for d in dilations)
+        self.project = nn.Sequential(nn.Linear(inputs,WIDTH),nn.LayerNorm(WIDTH),nn.SiLU(),nn.Dropout(dropout))
+        self.blocks = nn.ModuleList(TemporalBlock(WIDTH,d,dropout) for d in dilations)
         self.depth = 2*sum(dilations)
         self.head = nn.Sequential(nn.LayerNorm(WIDTH),nn.Linear(WIDTH,3 if boundaries else 1))
 
@@ -349,12 +350,17 @@ def arguments():
 def main():
     cli = arguments()
     cli.add_argument("variant",choices=VARIANTS)
+    cli.add_argument("--dropout",type=float,default=0)
+    cli.add_argument("--run-name")
     args = cli.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
     args.output.mkdir(parents=True,exist_ok=True)
     model_kind, use_stages, dilations, auxiliary = VARIANTS[args.variant]
+    name = args.run_name or args.variant
+    if not 0 <= args.dropout < 1:
+        cli.error("--dropout must be in [0,1)")
     ys = labels(args.data)
     xs = inputs(args,ys,model_kind,use_stages)
     scores, fit_info = {}, []
@@ -362,21 +368,21 @@ def main():
     for fold in CONFIG["folds"]:
         tick = time.perf_counter()
         k = fold["fold"]
-        print(args.variant,"fold",k,flush=True)
+        print(name,"fold",k,flush=True)
         masks,seed,sample_hash = samples(ys,fold)
         torch.manual_seed(seed)
         rows = np.concatenate([xs[r][mask] for r,mask in masks.items()])
         mean,std = rows.mean(0,dtype=np.float64),np.maximum(rows.std(0,dtype=np.float64),.05)
         bank = {r:np.clip((x-mean)/std,-12,12).astype(np.float32) for r,x in xs.items()}
-        net = QueueNet(len(mean),dilations,auxiliary)
+        net = QueueNet(len(mean),dilations,auxiliary,args.dropout)
         fitted = fit(net,bank,ys,masks,seed,args.epochs,auxiliary)
         net.eval()
         tested = stream_check(net,bank[fold["calibration"][0]][:240])
         scores[k] = {r:score_night(net,bank[r]) for r in fold["calibration"]+fold["validation"]}
-        torch.save(dict(weights=net.state_dict(),mean=mean,std=std),args.output/f"{args.variant}_fold{k}.pt")
+        torch.save(dict(weights=net.state_dict(),mean=mean,std=std),args.output/f"{name}_fold{k}.pt")
         fit_info.append(dict(fold=k,seed=seed,sample_hash=sample_hash,fit_rows=sum(m.sum().item() for m in masks.values()),
                              runtime_s=time.perf_counter()-tick,stream=tested,**fitted))
-    params = dict(version="cv_v1", variant=args.variant, epochs=args.epochs, lr=.002, weight_decay=.0005,
+    params = dict(version="cv_v1", variant=args.variant, epochs=args.epochs, dropout=args.dropout, lr=.002, weight_decay=.0005,
                   batch=BATCH, block=BLOCK, width=WIDTH, dilation=dilations, history_s=2*sum(dilations),
                   rich_whole_night=model_kind=="rich", stages=use_stages, boundary_loss_weight=.2 if auxiliary else 0,
                   feature_kind=model_kind, features=next(iter(xs.values())).shape[1], band_hz=BANDS,
@@ -385,10 +391,13 @@ def main():
                   python=platform.python_version(), torch=torch.__version__, numpy=np.__version__,
                   protocol_file_sha256=hashlib.sha256((Path(__file__).resolve().parents[1]/"configs/cv.json").read_bytes()).hexdigest(),
                   source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
-    validate_scores(args.variant,scores,ys,args.output,params)
+    for k, nights in scores.items():
+        for r, score in nights.items():
+            np.savez_compressed(args.output/f"{name}_fold{k}_night{r}.npz",score=score)
+    validate_scores(name,scores,ys,args.output,params)
     champion = frozen(args.contrast,ys)
     mixed = {k:{r:.5*s+.5*champion[k][r] for r,s in scores[k].items()} for k in scores}
-    validate_scores(args.variant+"_blend",mixed,ys,args.output,dict(base=params,weights=[.5,.5],offline=True))
+    validate_scores(name+"_blend",mixed,ys,args.output,dict(base=params,weights=[.5,.5],offline=True))
 
 
 if __name__=="__main__":
