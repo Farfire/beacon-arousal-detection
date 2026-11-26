@@ -19,3 +19,9 @@ Reuse cached [DINOv2-small](https://huggingface.co/facebook/dinov2-small), Apach
 ## Follow-up after first results
 
 The causal network improved the one-second model but its first fixed fifty-fifty blends lost to the reference. After observing those development outcomes, freeze a follow-up with six epochs and dropout 0.15 (random unit masking during training). Evaluate both causal/stage and rich/offline inputs using identical folds. Compare independent saved fits with fixed 10%, 25%, and 50% neural weights and a calibration-only selector over 0/10/25/50%. No new references or label access. These are exploratory follow-ups on the same reused nights. In particular, a better pooled score with worse nights is not a robust promotion result.
+
+## Repeatability check
+
+After seeing the first aggregation, run two additional random initializations and minibatch orders for the 20-epoch rich network, with offsets +1000 and +2000. Keep the same V1 fit sample exactly. Check fixed 10% fusion for each, and 10%/25% for the equal mean of the three independently fitted neural outputs. Quantify empirical night-to-night variability via a paired bootstrap of recordings (resampling entire nights). This stability exercise does not create independent labelled evaluation nights.
+
+Additional grounding: [Bai, Kolter and Koltun, 2018](https://arxiv.org/abs/1803.01271) motivates dilated temporal convolutions as a simple sequence model. [Ehrlich et al., 2024](https://www.nature.com/articles/s41598-024-67022-9) trains a temporal U-Net on EEG, ocular and chin muscle channels, with a distinct clinical dataset and evaluation protocol. Both sources and the original Tesla and DINO materials were checked 2026-11-26.

@@ -17,6 +17,9 @@ class Stream:
     def __init__(self, net, mean, std):
         self.net, self.mean, self.std = net, mean, std
         self.state = net.state()
+        with torch.inference_mode():
+            for _ in range(net.depth):
+                net.step(torch.zeros((1,len(mean)),dtype=torch.float32),self.state)
         self.buffer = np.empty((12,0),dtype=np.float32)
         self.history = deque(maxlen=33)
         self.total = np.zeros((12,6),dtype=np.float64)
@@ -58,6 +61,7 @@ class Stream:
 
 def main():
     cli = arguments()
+    cli.add_argument("--full",action="store_true")
     args = cli.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -72,14 +76,10 @@ def main():
         net.load_state_dict(saved["weights"])
         net.eval()
         comparisons = []
-        for r in f["validation"][:2]:
+        for r in (f["validation"] if args.full else f["validation"][:2]):
             signal = np.load(args.data/f"signal_{r}.npy",mmap_mode="r")
-            # Match the offline reference's standardized-zero commissioning state.
             streaming = Stream(net,mean,std)
-            with torch.inference_mode():
-                for _ in range(net.depth):
-                    net.step(torch.zeros((1,len(mean)),dtype=torch.float32),streaming.state)
-            n = 600
+            n = len(ys[r]) if args.full else 600
             source = signal[:,:n*FS]
             reference = np.clip((x[r][:n]-mean)/std,-12,12).astype(np.float32)
             expected = score_night(net,reference)
@@ -98,6 +98,7 @@ def main():
                 median_spectrum_ms=float(1000*np.median(t_s)),median_model_ms=float(1000*np.median(t_model)),
                 median_compute_ms=float(1000*np.median(t_s+t_model)),
                 p95_compute_ms=float(1000*np.quantile(t_s+t_model,.95))))
+            print(f"Verified raw replay night {r}, {n} decisions",flush=True)
         result.append(dict(fold=k,replays=comparisons))
     report = dict(seconds_per_decision=1,lookahead_seconds=0,channels=12,architecture="causal signal-only",
                   acquisition_wait_ms=1000,compute="FFT, rolling normalizer, queue, sigmoid",

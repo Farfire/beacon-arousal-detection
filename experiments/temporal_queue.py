@@ -352,6 +352,7 @@ def main():
     cli.add_argument("variant",choices=VARIANTS)
     cli.add_argument("--dropout",type=float,default=0)
     cli.add_argument("--run-name")
+    cli.add_argument("--optimization-offset",type=int,default=0)
     args = cli.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -370,19 +371,20 @@ def main():
         k = fold["fold"]
         print(name,"fold",k,flush=True)
         masks,seed,sample_hash = samples(ys,fold)
-        torch.manual_seed(seed)
+        optimization_seed = seed+args.optimization_offset
+        torch.manual_seed(optimization_seed)
         rows = np.concatenate([xs[r][mask] for r,mask in masks.items()])
         mean,std = rows.mean(0,dtype=np.float64),np.maximum(rows.std(0,dtype=np.float64),.05)
         bank = {r:np.clip((x-mean)/std,-12,12).astype(np.float32) for r,x in xs.items()}
         net = QueueNet(len(mean),dilations,auxiliary,args.dropout)
-        fitted = fit(net,bank,ys,masks,seed,args.epochs,auxiliary)
+        fitted = fit(net,bank,ys,masks,optimization_seed,args.epochs,auxiliary)
         net.eval()
         tested = stream_check(net,bank[fold["calibration"][0]][:240])
         scores[k] = {r:score_night(net,bank[r]) for r in fold["calibration"]+fold["validation"]}
         torch.save(dict(weights=net.state_dict(),mean=mean,std=std),args.output/f"{name}_fold{k}.pt")
-        fit_info.append(dict(fold=k,seed=seed,sample_hash=sample_hash,fit_rows=sum(m.sum().item() for m in masks.values()),
+        fit_info.append(dict(fold=k,seed=seed,optimization_seed=optimization_seed,sample_hash=sample_hash,fit_rows=sum(m.sum().item() for m in masks.values()),
                              runtime_s=time.perf_counter()-tick,stream=tested,**fitted))
-    params = dict(version="cv_v1", variant=args.variant, epochs=args.epochs, dropout=args.dropout, lr=.002, weight_decay=.0005,
+    params = dict(version="cv_v1", variant=args.variant, epochs=args.epochs, dropout=args.dropout, optimization_offset=args.optimization_offset, lr=.002, weight_decay=.0005,
                   batch=BATCH, block=BLOCK, width=WIDTH, dilation=dilations, history_s=2*sum(dilations),
                   rich_whole_night=model_kind=="rich", stages=use_stages, boundary_loss_weight=.2 if auxiliary else 0,
                   feature_kind=model_kind, features=next(iter(xs.values())).shape[1], band_hz=BANDS,
