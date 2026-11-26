@@ -87,6 +87,7 @@ def inner_checks(root, cv, ys):
         folder = root/'grid'/f"fold{f['fold']}"
         for p in sorted(folder.glob('*__*.json')):
             d = json.loads(p.read_text())
+            archives = {}
             assert d['status'] == 'complete'
             assert d['fold'] == f['fold'] and len(d['inner']) == 3
             for i, entry in enumerate(d['inner']):
@@ -96,11 +97,16 @@ def inner_checks(root, cv, ys):
                 n = sum(len(ys[r]) for r in split['fit'])
                 idx = np.random.default_rng(split['seed']).choice(n, min(60000, n), replace=False)
                 assert hashlib.sha256(idx.tobytes()).hexdigest() == entry['sample_sha']
+                target = np.concatenate([ys[r] for r in split['fit']])[idx]
+                assert entry['fit_sample_seconds'] == len(idx)
+                assert entry['fit_positive_seconds'] == int(target.sum())
                 saved = p.with_name(p.stem+f'_inner{i}.npz')
                 if saved.exists():
                     c, v = split['calibration'][0], split['validation'][0]
                     with np.load(saved) as arrays:
                         cs, vs = arrays[str(c)], arrays[str(v)]
+                    assert np.isfinite(cs).all() and np.isfinite(vs).all()
+                    archives[saved.name] = sha(saved)
                     assert len(cs) == len(ys[c]) and len(vs) == len(ys[v])
                     grid = np.unique(np.quantile(cs, np.linspace(0, 1, 201)))
                     values = [scores(counts(ys[c], cs >= t))['f1'] for t in grid]
@@ -110,7 +116,7 @@ def inner_checks(root, cv, ys):
                     assert abs(average_precision_score(ys[v], vs)-entry['average_precision']) < 1e-12
                     replayed += 1
             assert abs(d['inner_mean_ap']-np.mean([x['average_precision'] for x in d['inner']])) < 1e-12
-            rows.append(dict(fold=f['fold'], name=p.stem, sha256=sha(p)))
+            rows.append(dict(fold=f['fold'], name=p.stem, sha256=sha(p), score_archive_sha256=archives))
     return dict(cells=len(rows), inner_fits=sum(3 for _ in rows), replayed_inner_score_pairs=replayed,
                 inherited_inner_score_pairs_unavailable=len(rows)*3-replayed, manifest=rows)
 
