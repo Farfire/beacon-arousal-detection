@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-27T00:25:00.981318+00:00",
+  "updated_at": "2026-11-27T08:58:30.223887+00:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3148,6 +3148,147 @@
         0.7797789602947196
       ],
       "next_step": "Preregister one rotation of the frozen temporal reference and matched controls to test cutoff transfer. Independent labelled nights with compatible channels and annotations remain needed."
+    },
+    {
+      "name": "strong_dino_robust_lora",
+      "branch": "experiment/2026-11-27-dino-adaptation",
+      "commit": "c4ecba8173019c6cef52af15e23b95cc71158bfa",
+      "result_file": "reports/dino_adaptation/summary.json",
+      "report": "reports/dino_adaptation/RESULTS.md",
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "status": "complete",
+      "script": "experiments/dino_compare.py",
+      "config": "configs/cv.json",
+      "sources": "reports/dino_adaptation/PLAN.md",
+      "outcome": "exploratory_no_promotion",
+      "pooled": {
+        "f1": 0.7987012987012987,
+        "precision": 0.819890681242501,
+        "recall": 0.7785795670338017,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7501,
+        "average_precision": 0.6445628340891284,
+        "accuracy": 0.9889883489627735,
+        "truth": 868,
+        "matched": 710,
+        "alerts": 832,
+        "misses": 157,
+        "short_truth": 190,
+        "short_misses": 100,
+        "false_alerts_per_hour": 1.5601023017902813,
+        "start_errors_s": {
+          "median_abs": 1.0,
+          "p90_abs": 2.0,
+          "signed_median": 0.0
+        },
+        "stop_errors_s": {
+          "median_abs": 1.0,
+          "p90_abs": 3.0,
+          "signed_median": 0.0
+        }
+      },
+      "fold_f1": [
+        0.7917972831765935,
+        0.8006469874646178,
+        0.8078163536330867
+      ],
+      "next_step": "Validate on new independent recordings. Prioritize recovery of short missed events and separate onset/offset learning."
+    },
+    {
+      "name": "strong_dino_past_numeric",
+      "branch": "experiment/2026-11-27-dino-adaptation",
+      "commit": "c4ecba8173019c6cef52af15e23b95cc71158bfa",
+      "result_file": "reports/dino_adaptation/summary.json",
+      "report": "reports/dino_adaptation/RESULTS.md",
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "status": "complete",
+      "script": "experiments/dino_adaptation.py",
+      "config": "configs/cv.json",
+      "sources": "reports/dino_adaptation/PLAN.md",
+      "outcome": "low_compute_exploratory_reference",
+      "pooled": {
+        "f1": 0.795001295001295,
+        "precision": 0.8136514247846256,
+        "recall": 0.7771869856943917,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7545,
+        "average_precision": 0.6386110743070582,
+        "accuracy": 0.9887539073600454,
+        "truth": 868,
+        "matched": 708,
+        "alerts": 841,
+        "misses": 159,
+        "short_truth": 190,
+        "short_misses": 95,
+        "false_alerts_per_hour": 1.70076726342711,
+        "start_errors_s": {
+          "median_abs": 1.0,
+          "p90_abs": 2.0,
+          "signed_median": 0.0
+        },
+        "stop_errors_s": {
+          "median_abs": 1.0,
+          "p90_abs": 3.0,
+          "signed_median": 0.0
+        }
+      },
+      "fold_f1": [
+        0.7894873122734335,
+        0.7998389045509464,
+        0.8008401756730953
+      ],
+      "next_step": "Retain the band-only head as the matched low-compute reference for future vision ablations."
+    },
+    {
+      "name": "dino_trailing_frozen",
+      "branch": "experiment/2026-11-27-dino-adaptation",
+      "commit": "c4ecba8173019c6cef52af15e23b95cc71158bfa",
+      "result_file": "reports/dino_adaptation/summary.json",
+      "report": "reports/dino_adaptation/RESULTS.md",
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "status": "complete",
+      "script": "experiments/dino_stream.py",
+      "config": "configs/cv.json",
+      "sources": "reports/dino_adaptation/PLAN.md",
+      "outcome": "past_only_replay_no_promotion",
+      "pooled": {
+        "f1": 0.5335914085914086,
+        "precision": 0.5264260194653197,
+        "recall": 0.5409545512090138,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8117,
+        "average_precision": 0.5168047807379548,
+        "accuracy": 0.97346547314578,
+        "truth": 868,
+        "matched": 702,
+        "alerts": 2232,
+        "misses": 152,
+        "short_truth": 190,
+        "short_misses": 66,
+        "false_alerts_per_hour": 19.565217391304348,
+        "start_errors_s": {
+          "median_abs": 2.0,
+          "p90_abs": 5.0,
+          "signed_median": 2.0
+        },
+        "stop_errors_s": {
+          "median_abs": 2.0,
+          "p90_abs": 6.0,
+          "signed_median": -1.0
+        }
+      },
+      "fold_f1": [
+        0.5737434770667399,
+        0.5141187925998053,
+        0.49248186803467187
+      ],
+      "next_step": "Improve real-time specificity with past-only features and keep reporting actual invocation rate and total latency."
     }
   ],
   "active_ideas": [],
@@ -3191,7 +3332,8 @@
     "experiment/2026-11-26-arousal-morphology": "0cd33d80de363509df154f344954e6285399e378",
     "experiment/2026-11-26-temporal-queue": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf",
     "experiment/2026-11-26-channel-montage": "dbf3fd16915d0b504a638d7a07e33c3716c39767",
-    "experiment/2026-11-27-research-recovery": "3b48d4bac00c227c517dc1130eda5b82add6c1eb"
+    "experiment/2026-11-27-research-recovery": "3b48d4bac00c227c517dc1130eda5b82add6c1eb",
+    "experiment/2026-11-27-dino-adaptation": "c4ecba8173019c6cef52af15e23b95cc71158bfa"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
