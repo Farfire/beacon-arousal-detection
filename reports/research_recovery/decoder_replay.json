@@ -8318,8 +8318,30 @@
       }
     }
   ],
+  "nested": {
+    "status": "passed",
+    "outputs": [
+      "hgb",
+      "hgb_thirds",
+      "cat",
+      "cat_thirds",
+      "lgb",
+      "lgb_thirds",
+      "xgb",
+      "xgb_thirds",
+      "nested_overall",
+      "nested_overall_thirds",
+      "nested_family_average",
+      "nested_family_average_thirds",
+      "nested_queue_25pct",
+      "nested_queue_25pct_thirds"
+    ],
+    "selected_on_inner_only": true,
+    "final_fit_models": 12,
+    "final_sample_seconds_per_fit": 60000
+  },
   "exhaustive_small_interval_objectives": 20,
   "independent_hysteresis_nights": 60,
-  "runtime_s": 10.414920375013025,
+  "runtime_s": 9.375075250005466,
   "limitations": "Replays fixed policies; selecting the highest validation result remains exploratory."
 }
