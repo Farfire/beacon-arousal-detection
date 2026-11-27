@@ -3291,7 +3291,16 @@
       "next_step": "Improve real-time specificity with past-only features and keep reporting actual invocation rate and total latency."
     }
   ],
-  "active_ideas": [],
+  "active_ideas": [
+    {
+      "name": "sampled_duration_prior",
+      "branch": "experiment/2026-11-28-duration-prior",
+      "started_at": "2026-11-27T23:30:56.030727+00:00",
+      "plan": "reports/duration_prior/PLAN.md",
+      "owner": "daily automation",
+      "status": "preregistered"
+    }
+  ],
   "public_champion": {
     "verified_at": "2026-11-15T10:46:27.939223+01:00",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
