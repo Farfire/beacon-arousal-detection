@@ -44,3 +44,6 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Refresh Kaggle after unlock (2026-11-25):best.74500/latest.65459/rank15/four historical uploads; quota5/reset in an hour at check. ZERO uploads; fresh checks still required before future submission.
 
 - [ ] Review bounded temporal modeling on existing502 normalized multiscale features, after inspecting prior conv46 failures; preserve V1 sampled center targets or version/rerun bothchampions and references. Proposed only; do not tune outer validation.
+
+- [x] Finish the four-family nested search and review the frozen blend. Pooled .773845 trails the recent temporal reference .784055. No promotion or upload.
+- [ ] Preregister one bounded rotation with frozen temporal method and matched historical controls. Keep rotation and historical results distinct. Verify a compatible source of independent arousal labels before external evaluation.

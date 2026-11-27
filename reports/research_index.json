@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-26T15:17:51.495105+00:00",
+  "updated_at": "2026-11-27T00:25:00.981318+00:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3101,18 +3101,56 @@
       "sources": "reports/channel_montage/PLAN.md",
       "report": "reports/channel_montage/RESULTS.md",
       "next_step": "Stand-alone historical tree improves all folds, but ordinary CatBoost fusion loses. Additional strong time-queue fusion reaches 0.77908."
-    }
-  ],
-  "active_ideas": [
+    },
     {
+      "name": "nested_queue_25pct",
       "branch": "experiment/2026-11-27-research-recovery",
-      "commit": "89f1151",
-      "status": "running",
-      "started_at": "2026-11-26T23:13:55.724177+00:00",
-      "scope": "Recover unfinished nested four-family search; separate outputs in .worktrees/research-recovery/artifacts/research_recovery; two CPU threads each, no uploads",
-      "plan": "https://github.com/Farfire/beacon-arousal-detection/blob/89f1151/reports/research_recovery/PLAN.md"
+      "commit": "3b48d4bac00c227c517dc1130eda5b82add6c1eb",
+      "result_file": "reports/research_recovery/final_results.json",
+      "protocol_version": "v1_outer_nested_selection_recovery",
+      "protocol_sha256": "2bc528b96d52cf6b977461013faaf89347c85644933db9879ef8d889f3698b78",
+      "base_protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "status": "complete",
+      "script": "experiments/recovery_finish.py",
+      "config": "configs/cv_recovery_nested_v1.json",
+      "sources": "reports/research_recovery/PLAN.md",
+      "outcome": "exploratory_no_promotion",
+      "pooled": {
+        "f1": 0.7738446411012783,
+        "precision": 0.8690645212178577,
+        "recall": 0.6974300544372706,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6339,
+        "average_precision": 0.8777600604606537,
+        "accuracy": 0.988562091503268,
+        "truth": 868,
+        "matched": 697,
+        "alerts": 835,
+        "misses": 170,
+        "short_truth": 190,
+        "short_misses": 101,
+        "false_alerts_per_hour": 1.7647058823529411,
+        "start_errors_s": {
+          "median_abs": 1.0,
+          "p90_abs": 2.0,
+          "signed_median": 0.0
+        },
+        "stop_errors_s": {
+          "median_abs": 1.0,
+          "p90_abs": 4.0,
+          "signed_median": -1.0
+        }
+      },
+      "fold_f1": [
+        0.7652916073968705,
+        0.7872523686477175,
+        0.7797789602947196
+      ],
+      "next_step": "Preregister one rotation of the frozen temporal reference and matched controls to test cutoff transfer. Independent labelled nights with compatible channels and annotations remain needed."
     }
   ],
+  "active_ideas": [],
   "public_champion": {
     "verified_at": "2026-11-15T10:46:27.939223+01:00",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
@@ -3152,7 +3190,8 @@
     "experiment/2026-11-25-spectral-parameterization": "d7945593d02d58c7c8f8d9d6ed216ce14265a6de",
     "experiment/2026-11-26-arousal-morphology": "0cd33d80de363509df154f344954e6285399e378",
     "experiment/2026-11-26-temporal-queue": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf",
-    "experiment/2026-11-26-channel-montage": "dbf3fd16915d0b504a638d7a07e33c3716c39767"
+    "experiment/2026-11-26-channel-montage": "dbf3fd16915d0b504a638d7a07e33c3716c39767",
+    "experiment/2026-11-27-research-recovery": "3b48d4bac00c227c517dc1130eda5b82add6c1eb"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -3270,19 +3309,17 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-11-25",
-    "recorded_at": "2026-11-25T23:06:15.076335+00:00",
-    "verification_scope": "Live Chrome during this run before Paris midnight: all submissions, upload quota dialog, public leaderboard; no upload",
+    "checked_at": "2026-11-27",
+    "verification_scope": "Live Chrome at campaign start circa 00:03 Europe/Paris before scheduled continuation",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
-    "rank": 15,
+    "rank": 16,
     "submission_count": 4,
-    "new_submissions_this_run": 0,
     "submissions_this_run": 0,
     "remaining_kaggle_quota": 5,
     "quota_reset_notice": "You have 5 submissions remaining today. This resets in an hour.",
-    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard",
-    "quota_notice_is_at_check_not_current_permission": true
+    "quota_notice_is_at_check_not_current_permission": true,
+    "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard"
   },
   "daily_runs": [
     {
@@ -3478,6 +3515,24 @@
         "quota_notice_is_at_check_not_current_permission": true
       },
       "next_hypothesis": "Pause current aperiodic settings; review bounded temporal modeling of existing502 multiscale features after inspecting prior temporal failures, preserving V1 sampled targets or versioning/rerunning all controls. Transfer-function/independent-labelled-night provenance and registry integration remain unresolved."
+    },
+    {
+      "date": "2026-11-27",
+      "completed_at": "2026-11-27T00:25:00.981318+00:00",
+      "branch": "experiment/2026-11-27-research-recovery",
+      "commit": "3b48d4bac00c227c517dc1130eda5b82add6c1eb",
+      "protocol": "v1_outer_nested_selection_recovery",
+      "primary": "nested_queue_25pct",
+      "report": "reports/research_recovery/RESULTS.md",
+      "audit": "reports/research_recovery/audit.json",
+      "result_count": 14,
+      "search_cells": 96,
+      "inherited_inner_fits": 144,
+      "new_inner_fits": 144,
+      "final_fits": 12,
+      "submissions": 0,
+      "decision": "Primary pooled F1 0.773844641; 0.010210682 below frozen temporal reference, seven night regressions. No promotion.",
+      "next_hypothesis": "Preregister one rotation of the frozen temporal reference and matched controls to test cutoff transfer. Independent labelled nights with compatible channels and annotations remain needed."
     }
   ],
   "maintenance_runs": [
