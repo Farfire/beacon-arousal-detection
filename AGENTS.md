@@ -1,5 +1,14 @@
 # Project rules (all files)
 
+## Research findings
+
+- At the start of every Beacon task, open and read `reports/FINDINGS.md` before doing project work. Include this instruction in every delegated task.
+- Before closing the task, update `reports/FINDINGS.md` with any new or corrected conclusion that can inform future work. Include the supporting report, result or source. Label untested hypotheses and retain useful negative results.
+- If the task produces no new finding, replace the single latest-review line at the top of `reports/FINDINGS.md` with the date, the task, and “no new finding.” The task owner makes the update from the latest copy of the file. Read-only delegates report their findings or review status to that owner for integration.
+- In the completion report, link to the findings section or the latest-review line you updated.
+
+## Experiment rules
+
 - Keep replies concise; define unfamiliar metrics and terms.
 - Preserve original competition data and baseline history. Never publish raw data.
 - Split by entire recording/night, never randomly by neighbouring seconds.
