@@ -1,5 +1,19 @@
 # Beacon DINOv2 adaptation on real proposals
 
+## To-do list
+
+- [x] Recover the overnight search result and reproduce the strong temporal reference.
+- [x] Train heads for frozen DINO, last-two-block fine-tuning, and rank-4 LoRA on recent-mean-subtracted spectra.
+- [x] Compare recent mean, earlier median, and the band-only and image-only controls.
+- [ ] Finish the raw log-power control and the earlier-median LoRA run.
+- [ ] Test actual spectrogram smoothing with a 3 by 3 time-frequency median filter after earlier-median background subtraction.
+- [x] Render and inspect the before/after plot, including the smoothed variant.
+- [ ] Evaluate the past-only trigger and incremental spectral buffer.
+- [ ] Test a head for each time column and verify the full-night predictions.
+- [ ] Quantify how much F1 is lost to missed events, false alerts, and partial overlaps.
+- [ ] Test separate start and end thresholds on the spectral-band control.
+- [ ] Save results, night-level uncertainty and runtime, then update the experiment registry.
+
 2026-11-27. Use cached DINOv2-small (Apache 2.0, ed25f3a31f01632728cabb09d1542f84ab7b0056) from facebook/dinov2-small. Freeze the proposal generator, temporal frame alignment, fixed-duration windows, the V1 recording splits and existing contrast reference scores. Candidate selection uses the original signal-only fit proposal recipe, contained in the 60,000 standard fit seconds. Calibration and validation use the union of that generator and the previous detector peaks. No annotation chooses evaluation windows. Score the entire 281,520 seconds. Use only the V1 calibration nights and 201 score quantiles for thresholds. Remote inference is disabled.
 
 Compare fixed 12 s views at each timestamp: absolute log power, recent background subtraction (mean of earlier frames in the crop), and a robust earlier background (median of each frequency over 25 seconds before the crop's focal time, excluding the final 4 seconds). Preserve early DINO tokens in float16 locally. Match all models on a trained linear head and 108 numerical spectral features per candidate. Test a frozen head on each view. On the recent-subtracted view, compare rank-4 Q/V LoRA in the last two transformer blocks and full fine-tuning of those same blocks; test rank-4 LoRA also on the robust view. Use AdamW for six fixed epochs with fit-only standardization, no checkpoint selection using held-out nights. Use the exact previous candidate spread policy for the historical contrast fusion. Also check whether a fixed weaker addition to the existing strong temporal detector helps after the existing hysteresis decoder. Cached weights and images/signals stay local.
@@ -15,3 +29,17 @@ Check a bounded causal cascade on the prior signal-only detector. The trigger ex
 ## Time-localized adapter follow-up
 
 Compare a frozen temporal patch head and rank-4 LoRA on the same recent-background cache. Instead of one score per image, produce scores for the 16 time columns of the DINO image. Map column centers to time after resizing/cropping and use only labels in each fold's original 60,000-second mask for the loss. Repeated pixels can share a second and do not add unique labeled seconds. Use the same six-epoch budget, calibration and threshold grid. Map scores back to seconds by interpolation and the original 4 s taper. This tests whether the earlier window-level classifier lost information about event boundaries.
+
+## Input controls
+
+The main head uses both 384 DINO features and 108 numerical band features. Train one head with just the band features and one with just the frozen image features. Preserve the random initialization of the corresponding head weights, candidate IDs, sample masks, fit budget, both reference detectors, blend strength and calibration rules. Compare the joint head directly with the band-only head through paired resampling of complete validation nights.
+
+Related work for a future head designed for biosignals: [Ehrlich et al. on multichannel raw-signal U-Nets](https://pmc.ncbi.nlm.nih.gov/articles/PMC11247076/), [Gong et al. on masking spectrogram patches during pretraining](https://arxiv.org/abs/2110.09784), and [Lin et al. on reusing temporal features on edge devices](https://hanlab.mit.edu/projects/tsm). These papers use different tasks or datasets.
+
+## Spectrogram denoising
+
+Subtracting the ordinary frequency profile is baseline correction. To separately test whether removing isolated fluctuations improves detection, apply a fixed 3 by 3 median filter to the earlier-median residual. It smooths over adjacent time and frequency bins within each channel. Use the same recent numerical band features, frozen DINO and linear head, training masks and seeds, fusion strength, and calibration. Compare this to earlier-median subtraction without smoothing, including precision, false alerts, and missed short events. The fixed filter was added before seeing a score for that configuration.
+
+## Boundary thresholds
+
+Extend each interval above the entry cutoff left and right using separate margins. On the numerical-only addition, compare logit margins of (0.5, 0.5), (0, 0.5), (0.5, 0), (0.3, 0.8), and (0.8, 0.3). Select both the cutoff and margins only on the original calibration nights. Check symmetric output against the existing interval decoder and compare to the fixed symmetric numerical result.

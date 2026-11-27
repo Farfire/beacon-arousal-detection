@@ -19,16 +19,17 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--data",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--plot-only",action="store_true")
     args=p.parse_args()
     torch.set_num_threads(2)
     y=np.load(args.data/"target_0.npy")
     signal=np.load(args.data/"signal_0.npy",mmap_mode="r")
-    chosen=[(l,h) for l,h in intervals(y) if 6<=h-l<=13 and 29<l<len(y)-10]
+    chosen=[(l,h) for l,h in intervals(y) if 4<=h-l<=8 and 29<l<len(y)-10]
     examples=chosen[::max(1,len(chosen)//3)][:3]
     anchors=np.array([(a+b)//2 for a,b in examples])
-    modes=("raw","past","robust")
+    modes=("raw","past","robust","smooth")
     shown={mode:paint(signal,anchors,mode)[0][:,0] for mode in modes}
-    fig,ax=plt.subplots(len(anchors),3,figsize=(11,7),sharex=True,sharey=True,layout="constrained")
+    fig,ax=plt.subplots(len(anchors),len(modes),figsize=(14.5,7),sharex=True,sharey=True,layout="constrained")
     fig.suptitle("Three Beacon events on C4–M1, before and after background subtraction")
     for i,(start,end) in enumerate(examples):
         for j,mode in enumerate(modes):
@@ -43,15 +44,17 @@ def main():
                     ax[i,j].axvline(t,color="#00a99a",ls="--",lw=1.2)
             if i==0:
                 ax[i,j].set_title(dict(raw="Raw log power",past="Recent mean subtracted",
-                                      robust="Earlier median subtracted")[mode])
+                                      robust="Earlier median subtracted",smooth="Earlier median + 3×3 filter")[mode])
             if j==0:
                 ax[i,j].set_ylabel("Frequency (Hz)")
             if i==len(anchors)-1:
                 ax[i,j].set_xlabel("Seconds relative to crop center")
                 fig.colorbar(im,ax=ax[:,j],shrink=.55,label="dB" if mode=="raw" else "Difference (dB)")
-    fig.supxlabel("Teal lines mark annotations. Spectrogram frames use a 2 s window. Source: Beacon night 0.",fontsize=9)
+    fig.supxlabel("Teal lines mark the annotated start and end. Spectrogram frames use a 2 s window. Beacon night 0.",fontsize=9)
     fig.savefig(args.out/"background_comparison.png",dpi=155)
     plt.close(fig)
+    if args.plot_only:
+        return
 
     device="mps" if torch.backends.mps.is_available() else "cpu"
     m=AutoModel.from_pretrained(MODEL_ID,revision=REVISION,local_files_only=True).eval().to(device)

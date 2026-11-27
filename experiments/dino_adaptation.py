@@ -12,6 +12,7 @@ from queue_candidates import (
 from temporal_queue import CONFIG, labels, samples, validate_scores
 
 import numpy as np
+from scipy.ndimage import median_filter
 from scipy.signal import stft, find_peaks
 from scipy.special import expit, logit
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -19,8 +20,10 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-VIEWS=("raw","past","robust")
-ADAPT={"raw":("frozen",),"past":("frozen","lora","full"),"robust":("frozen","lora")}
+VIEWS=("raw","past","robust","smooth")
+ADAPT={"raw":("frozen",),"past":("frozen","lora","full"),"robust":("frozen","lora"),
+       "smooth":("frozen",)}
+ABLATIONS=("numeric","vision")
 BATCH=24
 EPOCHS=6
 RANK=4
@@ -66,7 +69,10 @@ def paint(signal, anchors, view):
     reference,_=db_spectrum(np.stack(ext))
     med=np.median(reference,axis=-1,keepdims=True)
     change=raw-med
-    return np.where((anchors>=29)[:,None,None,None],change,past),vector
+    relative=np.where((anchors>=29)[:,None,None,None],change,past)
+    if view=="smooth":
+        relative=median_filter(relative,size=(1,1,3,3),mode="nearest")
+    return relative,vector
 
 
 def pref(model,x):
@@ -136,9 +142,13 @@ class Tail(nn.Module):
         self.head=nn.Linear(384+numeric,1)
 
     def forward(self,z,n):
+        if self.mode=="numeric":
+            return F.linear(n,self.head.weight[:,384:],self.head.bias)[:,0]
         for layer in self.tail:
             z=layer(z)
         cls=self.final(z)[:,0,:]
+        if self.mode=="vision":
+            return F.linear(cls,self.head.weight[:,:384],self.head.bias)[:,0]
         return self.head(torch.cat((cls,n),dim=1))[:,0]
 
 
@@ -153,7 +163,7 @@ def training(tail,bank,anchors,y,mean,std,device,seed):
                             for r,a in anchors.items()]).astype(np.int64)
     rng=np.random.default_rng(seed)
     groups=[dict(params=tail.head.parameters(),lr=.001)]
-    if tail.mode!="frozen":
+    if tail.mode in ("lora","full"):
         rate=.0003 if tail.mode=="lora" else .00003
         weights=[p for m in (tail.tail,tail.final) for p in m.parameters() if p.requires_grad]
         assert weights
@@ -168,11 +178,12 @@ def training(tail,bank,anchors,y,mean,std,device,seed):
         loss_data=[]
         for a in range(0,len(order),BATCH):
             sample=dataset[order[a:a+BATCH]]
-            z=np.stack([bank[r][1][i] for r,i,_ in sample])
+            z=None
+            if tail.mode!="numeric":
+                z=torch.from_numpy(np.stack([bank[r][1][i] for r,i,_ in sample])).to(device,torch.float32)
             raw=np.stack([bank[r][2][i] for r,i,_ in sample])
             n=(raw-mean)/std
-            pred=tail(torch.from_numpy(z).to(device,torch.float32),
-                      torch.from_numpy(n).to(device,torch.float32))
+            pred=tail(z,torch.from_numpy(n).to(device,torch.float32))
             label=torch.from_numpy(sample[:,2].copy()).to(device,torch.float32)
             loss=F.binary_cross_entropy_with_logits(pred,label,pos_weight=weight)
             opt.zero_grad(set_to_none=True)
@@ -192,7 +203,7 @@ def predict(tail,bank,a,mean,std,device):
     with torch.inference_mode():
         for i in range(0,len(a),BATCH):
             take=rows_i[i:i+BATCH]
-            z=torch.from_numpy(bank[1][take]).to(device,torch.float32)
+            z=None if tail.mode=="numeric" else torch.from_numpy(bank[1][take]).to(device,torch.float32)
             n=torch.from_numpy((bank[2][take]-mean)/std).to(device,torch.float32)
             result.append(tail(z,n).sigmoid().cpu().numpy())
     return np.concatenate(result).astype(np.float64)
@@ -246,7 +257,8 @@ def run_one(args,y,model,view,mode,data,tr,ev,base,*,delivery=spread,lookahead=6
     mix={k:{r:expit(logit(np.clip(base[k][r],1e-6,1-1e-6))+v) for r,v in s.items()}
          for k,s in logits.items()}
     validate_scores(name,mix,y,args.out,dict(view=view,adapter=mode,weight=1,folds=details,
-            model=MODEL_ID,revision=REVISION,epochs=EPOCHS,device=args.device,
+            model=None if mode=="numeric" else MODEL_ID,revision=None if mode=="numeric" else REVISION,
+            epochs=EPOCHS,device=args.device,
             torch=torch.__version__,lookahead_s=lookahead))
     for k,s in logits.items():
         np.savez_compressed(out/f"{name}_logits_{k}.npz",**{str(r):v for r,v in s.items()})
@@ -258,6 +270,7 @@ def main():
         cli.add_argument("--"+key,type=Path,required=True)
     cli.add_argument("--device",choices=("cpu","mps"),default="mps")
     cli.add_argument("--views",nargs="+",choices=VIEWS,default=("past","robust","raw"))
+    cli.add_argument("--ablations",action="store_true",help="Test numeric-only and vision-only on the recent-view candidates")
     args=cli.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -279,9 +292,9 @@ def main():
             z=layer(z)
         assert z.shape==expected.shape
         assert torch.allclose(model.layernorm(z),expected,atol=1e-5,rtol=2e-5)
-    for view in args.views:
+    for view in ("past",) if args.ablations else args.views:
         arrays=bank(args,model,pre,anchors,view)
-        for mode in ADAPT[view]:
+        for mode in ABLATIONS if args.ablations else ADAPT[view]:
             run_one(args,y,model,view,mode,arrays,tr,ev,base)
 
 
