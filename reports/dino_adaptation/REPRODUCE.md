@@ -25,12 +25,14 @@ out=artifacts/dino_adaptation
 "$DINO_PYTHON" experiments/dino_adaptation.py --data "$data" --contrast "$contrast" --psd "$psd" --out "$out"
 "$DINO_PYTHON" experiments/dino_adaptation.py --data "$data" --contrast "$contrast" --psd "$psd" --out "$out" --ablations
 "$DINO_PYTHON" experiments/dino_adaptation.py --data "$data" --contrast "$contrast" --psd "$psd" --out "$out" --views smooth
+"$DINO_PYTHON" experiments/dino_adaptation.py --data "$data" --contrast "$contrast" --psd "$psd" --out "$out" --extended-lora
 "$DINO_PYTHON" experiments/dino_dense.py --data "$data" --contrast "$contrast" --psd "$psd" --out "$out"
 "$DINO_PYTHON" experiments/dino_stream.py --data "$data" --contrast "$contrast" --psd "$psd" --queue "$queue" --out "$out"
 "$DINO_PYTHON" experiments/dino_benchmark.py --data "$data" --out "$out"
 "$PROJECT_PYTHON" experiments/dino_compare.py --data "$data" --contrast "$contrast" --psd "$psd" --queue "$queue" --channel "$channel" --out "$out" --edge-check \
   dino_past_frozen dino_past_lora dino_past_full dino_past_numeric dino_past_vision dino_raw_frozen \
-  dino_robust_frozen dino_robust_lora dino_dense_frozen dino_dense_lora dino_smooth_frozen
+  dino_robust_frozen dino_robust_lora dino_robust_lora_e12 dino_dense_frozen dino_dense_lora dino_smooth_frozen \
+  dino_smooth_lora dino_ensemble_numeric dino_ensemble_smooth
 "$PROJECT_PYTHON" experiments/dino_audit.py --out "$out" --targets "$data/targets_train.csv" --report reports/dino_adaptation/summary.json
 ```
 

@@ -131,12 +131,29 @@ def main():
     numeric = "strong_dino_past_numeric"
     vision_addition = {}
     if numeric in counts:
-        for name in ("strong_dino_past_frozen", "strong_dino_past_vision", "strong_dino_robust_frozen"):
+        for name in ("strong_dino_past_frozen", "strong_dino_past_vision", "strong_dino_robust_frozen",
+                     "strong_dino_robust_lora", "strong_dino_robust_lora_e12"):
             if name in counts:
                 vision_addition[name] = dict(reference=numeric, **bootstrap(counts[numeric], counts[name]))
+    matched = {}
+    comparisons = (
+        ("strong_dino_raw_frozen", "strong_dino_past_frozen"),
+        ("strong_dino_raw_frozen", "strong_dino_robust_frozen"),
+        ("strong_dino_robust_frozen", "strong_dino_smooth_frozen"),
+        ("strong_dino_robust_lora", "strong_dino_smooth_lora"),
+        ("strong_dino_robust_frozen", "strong_dino_robust_lora"),
+        ("strong_dino_robust_lora", "strong_dino_robust_lora_e12"),
+        ("strong_dino_robust_lora", "strong_dino_ensemble_numeric"),
+        ("strong_dino_robust_lora", "strong_dino_ensemble_smooth"),
+        ("strong_dino_past_numeric", "strong_dino_numeric_asymmetric"),
+    )
+    for reference, name in comparisons:
+        if reference in counts and name in counts:
+            matched[name] = dict(reference=reference, **bootstrap(counts[reference], counts[name]))
     summary = dict(protocol_sha256=sha256(config.read_bytes()).hexdigest(),
                    verified_seconds=len(targets), results=results, error_budget=errors,
-                   paired_night_bootstrap=paired, vision_vs_numeric_bootstrap=vision_addition, **supplement)
+                   paired_night_bootstrap=paired, vision_vs_numeric_bootstrap=vision_addition,
+                   matched_comparisons=matched, **supplement)
     args.report.write_text(json.dumps(summary, indent=2) + "\n")
     for name, result in results.items():
         p = result["pooled"]

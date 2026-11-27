@@ -1,5 +1,6 @@
 """Evaluate DINO as a light addition to the strongest completed Beacon detector."""
 import argparse
+from contextlib import ExitStack
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -12,6 +13,10 @@ from scipy.special import expit, logit
 import torch
 
 EDGE_WIDTHS=((.5,.5),(0.,.5),(.5,0.),(.3,.8),(.8,.3))
+ENSEMBLES={
+    "dino_ensemble_numeric": ("dino_robust_lora", "dino_past_numeric"),
+    "dino_ensemble_smooth": ("dino_robust_lora", "dino_smooth_frozen"),
+}
 
 
 def edges(scores,cut,entry,exit):
@@ -65,8 +70,11 @@ def compare(args,y,base,name):
         c=f["calibration"][0]
         bank=base[k]
         if name!="control":
-            with np.load(args.out/"folds"/f"{name}_logits_{k}.npz") as d:
-                bank={r:expit(logit(np.clip(s,1e-6,1-1e-6))+.35*d[str(r)]) for r,s in bank.items()}
+            members=ENSEMBLES.get(name,(name,))
+            with ExitStack() as stack:
+                outputs=[stack.enter_context(np.load(args.out/"folds"/f"{m}_logits_{k}.npz")) for m in members]
+                bank={r:expit(logit(np.clip(s,1e-6,1-1e-6))+.35*np.mean([d[str(r)] for d in outputs],axis=0))
+                      for r,s in bank.items()}
         cut,cal=learn_cut(bank[c],y[c],.5,fn)
         threshold=logit(np.clip(cut,1e-6,1-1e-6))
         result[k]={r:decode(np.ascontiguousarray(logit(np.clip(s,1e-6,1-1e-6))),
@@ -75,6 +83,7 @@ def compare(args,y,base,name):
     return validate_scores(f"strong_{name}",result,y,args.out,dict(
             method=name,base="frozen queue+U-Net, .5 logit hysteresis",
             adapter_delta_weight=0 if name=="control" else .35,
+            ensemble_members=ENSEMBLES.get(name),
             calibration=rules,decoder_sha256=sha),fixed_cutoff=.5)
 
 

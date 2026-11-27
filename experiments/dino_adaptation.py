@@ -22,7 +22,7 @@ from torch.nn import functional as F
 
 VIEWS=("raw","past","robust","smooth")
 ADAPT={"raw":("frozen",),"past":("frozen","lora","full"),"robust":("frozen","lora"),
-       "smooth":("frozen",)}
+       "smooth":("frozen","lora")}
 ABLATIONS=("numeric","vision")
 BATCH=24
 EPOCHS=6
@@ -158,7 +158,7 @@ def rows(bank,anchors):
     return i
 
 
-def training(tail,bank,anchors,y,mean,std,device,seed):
+def training(tail,bank,anchors,y,mean,std,device,seed,epochs):
     dataset=np.concatenate([np.column_stack((np.full(len(a),r),rows(bank[r],a),y[r][a]))
                             for r,a in anchors.items()]).astype(np.int64)
     rng=np.random.default_rng(seed)
@@ -172,7 +172,7 @@ def training(tail,bank,anchors,y,mean,std,device,seed):
     p=dataset[:,2].sum()
     weight=torch.tensor((len(dataset)-p)/p,dtype=torch.float32,device=device)
     result=[]
-    for epoch in range(EPOCHS):
+    for epoch in range(epochs):
         tail.train()
         order=rng.permutation(len(dataset))
         loss_data=[]
@@ -209,11 +209,13 @@ def predict(tail,bank,a,mean,std,device):
     return np.concatenate(result).astype(np.float64)
 
 
-def run_one(args,y,model,view,mode,data,tr,ev,base,*,delivery=spread,lookahead=6):
+def run_one(args,y,model,view,mode,data,tr,ev,base,*,delivery=spread,lookahead=6,epochs=EPOCHS):
     result,details={},[]
     out=args.out/"folds"
     out.mkdir(exist_ok=True)
     name=f"dino_{view}_{mode}"
+    if epochs!=EPOCHS:
+        name+=f"_e{epochs}"
     for f in CONFIG["folds"]:
         k=f["fold"]
         path=out/f"{name}_{k}.npz"
@@ -231,7 +233,7 @@ def run_one(args,y,model,view,mode,data,tr,ev,base,*,delivery=spread,lookahead=6
         tail=Tail(model,mode,x.shape[1]).to(args.device)
         started=perf_counter()
         print(name,"fold",k,flush=True)
-        losses,count,positive=training(tail,data,tr[k],y,mu,sd,args.device,seed)
+        losses,count,positive=training(tail,data,tr[k],y,mu,sd,args.device,seed,epochs)
         scores={r:predict(tail,data[r],a,mu,sd,args.device) for r,a in ev[k].items()}
         names=f["validation"]
         va=np.concatenate([y[r][ev[k][r]] for r in names])
@@ -258,7 +260,7 @@ def run_one(args,y,model,view,mode,data,tr,ev,base,*,delivery=spread,lookahead=6
          for k,s in logits.items()}
     validate_scores(name,mix,y,args.out,dict(view=view,adapter=mode,weight=1,folds=details,
             model=None if mode=="numeric" else MODEL_ID,revision=None if mode=="numeric" else REVISION,
-            epochs=EPOCHS,device=args.device,
+            epochs=epochs,device=args.device,
             torch=torch.__version__,lookahead_s=lookahead))
     for k,s in logits.items():
         np.savez_compressed(out/f"{name}_logits_{k}.npz",**{str(r):v for r,v in s.items()})
@@ -270,7 +272,9 @@ def main():
         cli.add_argument("--"+key,type=Path,required=True)
     cli.add_argument("--device",choices=("cpu","mps"),default="mps")
     cli.add_argument("--views",nargs="+",choices=VIEWS,default=("past","robust","raw"))
-    cli.add_argument("--ablations",action="store_true",help="Test numeric-only and vision-only on the recent-view candidates")
+    variants=cli.add_mutually_exclusive_group()
+    variants.add_argument("--ablations",action="store_true",help="Test numeric-only and vision-only on the recent-view candidates")
+    variants.add_argument("--extended-lora",action="store_true",help="Train the earlier-median LoRA for twelve epochs")
     args=cli.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -292,6 +296,10 @@ def main():
             z=layer(z)
         assert z.shape==expected.shape
         assert torch.allclose(model.layernorm(z),expected,atol=1e-5,rtol=2e-5)
+    if args.extended_lora:
+        arrays=bank(args,model,pre,anchors,"robust")
+        run_one(args,y,model,"robust","lora",arrays,tr,ev,base,epochs=12)
+        return
     for view in ("past",) if args.ablations else args.views:
         arrays=bank(args,model,pre,anchors,view)
         for mode in ABLATIONS if args.ablations else ADAPT[view]:

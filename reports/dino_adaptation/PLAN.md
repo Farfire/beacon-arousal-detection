@@ -5,14 +5,19 @@
 - [x] Recover the overnight search result and reproduce the strong temporal reference.
 - [x] Train heads for frozen DINO, last-two-block fine-tuning, and rank-4 LoRA on recent-mean-subtracted spectra.
 - [x] Compare recent mean, earlier median, and the band-only and image-only controls.
-- [ ] Finish the raw log-power control and the earlier-median LoRA run.
-- [ ] Test actual spectrogram smoothing with a 3 by 3 time-frequency median filter after earlier-median background subtraction.
+- [x] Fit and score earlier-median LoRA at six epochs.
+- [x] Finish the raw log-power control.
+- [x] Test a 3 by 3 time-frequency median filter after earlier-median subtraction.
+- [x] Finish the matched 2 by 2 subtraction/smoothing and frozen/LoRA comparison.
 - [x] Render and inspect the before/after plot, including the smoothed variant.
-- [ ] Evaluate the past-only trigger and incremental spectral buffer.
-- [ ] Test a head for each time column and verify the full-night predictions.
-- [ ] Quantify how much F1 is lost to missed events, false alerts, and partial overlaps.
-- [ ] Test separate start and end thresholds on the spectral-band control.
-- [ ] Save results, night-level uncertainty and runtime, then update the experiment registry.
+- [x] Evaluate the past-only trigger and incremental spectral buffer.
+- [x] Train and score a head for each time column.
+- [x] Verify the final set of full-night predictions.
+- [x] Quantify how much F1 is lost to missed events, false alerts, and partial overlaps.
+- [x] Test separate start and end thresholds on the spectral-band control.
+- [x] Check whether doubling the leading LoRA training budget to 12 epochs helps.
+- [x] Check whether adding the numeric-only or smoothed frozen-head score to the six-epoch LoRA stabilizes it.
+- [x] Save results, night-level uncertainty and runtime.
 
 2026-11-27. Use cached DINOv2-small (Apache 2.0, ed25f3a31f01632728cabb09d1542f84ab7b0056) from facebook/dinov2-small. Freeze the proposal generator, temporal frame alignment, fixed-duration windows, the V1 recording splits and existing contrast reference scores. Candidate selection uses the original signal-only fit proposal recipe, contained in the 60,000 standard fit seconds. Calibration and validation use the union of that generator and the previous detector peaks. No annotation chooses evaluation windows. Score the entire 281,520 seconds. Use only the V1 calibration nights and 201 score quantiles for thresholds. Remote inference is disabled.
 
@@ -40,6 +45,14 @@ Related work for a future head designed for biosignals: [Ehrlich et al. on multi
 
 Subtracting the ordinary frequency profile is baseline correction. To separately test whether removing isolated fluctuations improves detection, apply a fixed 3 by 3 median filter to the earlier-median residual. It smooths over adjacent time and frequency bins within each channel. Use the same recent numerical band features, frozen DINO and linear head, training masks and seeds, fusion strength, and calibration. Compare this to earlier-median subtraction without smoothing, including precision, false alerts, and missed short events. The fixed filter was added before seeing a score for that configuration.
 
+Cross the smoothing setting with rank-4 LoRA using the same six-epoch budget and cached preprocessed inputs. This follow-up tests whether the filter helps the adapter as well as the frozen head.
+
 ## Boundary thresholds
 
 Extend each interval above the entry cutoff left and right using separate margins. On the numerical-only addition, compare logit margins of (0.5, 0.5), (0, 0.5), (0.5, 0), (0.3, 0.8), and (0.8, 0.3). Select both the cutoff and margins only on the original calibration nights. Check symmetric output against the existing interval decoder and compare to the fixed symmetric numerical result.
+
+## Longer adapter training
+
+Replay the successful earlier-median LoRA architecture with the same initialization, sampling, estimator settings and fusion, doubling the fixed training budget from six to twelve epochs. Report the twelve-epoch result as a follow-up chosen after the six-epoch development result. Do not select checkpoints on any validation night.
+
+Compare two fixed equal-weight averages of the proposal-level logit additions. Average the six-epoch earlier-median LoRA with either the numerical features head or the smoothed-spectrogram frozen head. Add 0.35 times the average to the unchanged reference logits. The two alternatives are follow-ups to available development results.
