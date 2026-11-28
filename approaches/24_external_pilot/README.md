@@ -1,7 +1,7 @@
 # 24 · External PhysioNet pilot with Beacon-trained trees
 
 **Date:** 2026-11-26 · **Branch:** [`experiment/2026-11-26-extended-research`](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-26-extended-research) (archived on GitHub)
-**Result:** pooled development F1 0.0335 external pooled F1 (best of six variants) · **Kaggle public F1:** not submitted
+**Result:** external pooled F1 0.0335 (best of six variants) · **Kaggle public F1:** not submitted
 **Status:** Dropped (negative result)
 
 ## What was tested
@@ -14,7 +14,7 @@ Six compact two- or three-channel tree variants applied to 12 PhysioNet nights w
 External nights, Beacon-fitted thresholds. Not V1.
 
 ## Score and decision
-F1 here is pooled over all validated seconds (never an average of fold scores). It is a development score on reused nights, not a hidden-test estimate. Status above is the decision recorded in the project registry.
+F1 here is pooled over all validated seconds (never an average of fold scores). This external transfer score is not a hidden-test estimate. Status above is the decision recorded in the project registry.
 
 
 ## Scripts and results

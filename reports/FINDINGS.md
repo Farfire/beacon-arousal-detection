@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review without a new research finding** — 2026-11-28 · Reviewed and indexed the extended research archive; no new finding. See the [archive results and limitations](https://github.com/Farfire/beacon-arousal-detection/blob/5e68fac030ff7eec6a6131b097bc0b985d3839e9/reports/extended_research/RESULTS.md).
+**Latest review without a new research finding** — 2026-11-28 · Reviewed the extended research archive, its pull request and temporary workspaces; no new finding. See the [archive results and limitations](https://github.com/Farfire/beacon-arousal-detection/blob/5e68fac030ff7eec6a6131b097bc0b985d3839e9/reports/extended_research/RESULTS.md).
 
 ## Micro-arousal duration and spectral changes
 
