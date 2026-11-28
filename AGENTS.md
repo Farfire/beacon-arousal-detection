@@ -24,3 +24,10 @@
 - Download external models/data only after recording the source/license and checking compatibility.
 - Read RULES.md and reports/research_index.json before a daily research run. Follow branch-only experiment development; main receives registry/docs updates without automatic merges.
 - A standing daily run authorizes researched experiments and checked Kaggle predictions, subject to a strict maximum of ONE submission per Kaggle day (including manual uploads), live quota/reset checks, and RULES.md.
+
+## Repository maintenance
+
+- A new method gets a new folder `approaches/NN_<name>/README.md` (next number, chronological). Each README covers what was tested, the method, the validation protocol, the score, kept or dropped, and the scripts.
+- After each result, update that approach README, the row in `EXPERIMENTS.md`, and the results table in `README.md`.
+- Choose methods on validation (calibration and validation nights) only, never on Kaggle scores or the outer validation folds.
+- Never commit the Kaggle data, zips, csv, edf, npz, model weights, or any file over 50 MB. Do not invent numbers or dates; link to the code on its branch instead of moving it.

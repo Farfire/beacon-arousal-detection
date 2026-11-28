@@ -1,35 +1,34 @@
-# Beacon Arousal Detection
+# Beacon sleep arousal detection
 
-Detect brief sleep arousals once per second in 12-channel overnight recordings.
+Kaggle: [Beacon Biosignals Arousal Detection Challenge 2026](https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026). Label every second of a full-night sleep recording as arousal (a brief shift towards wakefulness) or not. Data: 15 nights of 12-channel polysomnography at 250 Hz (8 EEG, 2 EOG, chin EMG, ECG) with expert sleep stages; 10 nights are labelled, 5 are the hidden test. Score: F1 of the arousal class over all seconds. Arousals are about 3% of seconds, so predicting "no arousal" scores 0.
 
-## Current result
+**Best verified Kaggle public F1: 0.74500** (multiscale HGB, rank 6 when submitted, rank 15 on 2026-11-25). Best local development F1: **0.7987** (not submitted).
 
-Last verified public Kaggle F1: **0.74500**, rank **15**, checked live on **2026-11-25**, under team **FARFIRE** (four successful historical submissions). Latest public score remains0.65459. The original score was0.16500; intermediate contextual model0.60577. F1 balances false alarms and missed arousal seconds.
+## Approach
 
-The published model uses whole-night label-free robust normalization, amplitude/band-power inputs, sleep stages,5/15/30/60-second past/future context and fixed5-second probability smoothing. Its original-protocol exploratory pooled cross-validation F1 is0.743295. Source is kept on `experiment/2026-11-14-multiscale` rather than automatically merged.
+Gradient-boosted trees on per-second band-power and amplitude features, with whole-night normalisation, sleep stage and 5/15/30/60-second past and future context, then probability smoothing and a cutoff chosen on a calibration night. Later work adds temporal queues, a U-Net, and DINOv2 adapters on spectrograms. 27 approaches are logged, including many negative results.
 
-`reports/research_index.json` is the authoritative current cross-branch index and champion pointer; `reports/research_comparison.csv` contains compact results. These reused-night development scores are separate from Kaggle's hidden test score. The private repository keeps experiment code on idea branches; main tracks shared evaluation, aggregate results and documentation.
+Evaluation rules: whole nights are never split, fitting uses fit nights only, cutoffs use calibration nights only, and pooled F1 is computed over all validated seconds (never an average of fold scores). Local scores reuse the same 10 nights for model selection, so they are development scores, not unbiased test estimates.
 
-Daily research is scheduled at midnight local Europe/Paris under automation `beacon-daily-research-and-submissions`. See `RULES.md` and `docs/DAILY_AUTOMATION_PROMPT.md`. Configuration does not establish that any particular scheduled run completed.
+## Results
 
-## Layout
+| Approach | Dev F1 | Kaggle public | Status |
+|---|---|---|---|
+| [26 DINOv2 LoRA adapters](approaches/26_dino_adaptation/README.md) | 0.7987 | not submitted | exploratory best |
+| [23 Queue + U-Net fusion](approaches/23_channel_montage/README.md) | 0.7841 | not submitted | exploratory |
+| [22 Temporal queue](approaches/22_temporal_queue/README.md) | 0.7763 | not submitted | exploratory |
+| [25 Nested search recovery](approaches/25_research_recovery/README.md) | 0.7738 | not submitted | exploratory |
+| [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
+| [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
+| [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | **0.74500** | kept, public champion |
+| [02 Stage + context HGB](approaches/02_references_supervised/README.md) | 0.5801 | 0.60577 | superseded |
+| [01 Random Forest, 72 features](approaches/01_baseline_rf72/README.md) | n/a | 0.16500 | superseded |
 
-- `AGENTS.md`: project-wide experiment and collaboration rules.
-- `TODO.md`: completed work and remaining research ideas.
-- `configs/cv.json`: fixed fit/calibration/validation nights and sampling settings.
-- `src/beacon/`: reusable evaluation and metric utilities.
-- `experiments/`: supervised, wavelet/context, anomaly, references, summarization and selected-model scripts.
-- `tests/`: evaluation-integrity checks.
-- `reports/`: complete configurations, results, comparisons, predictions and independent audit.
-- `logs/`: progress, run logs and environment/source manifests.
-- `artifacts/selected/`: trained model, fitting sample, calibration output and verified submission.
-- `baseline/`: unchanged first-baseline source, cache and submission history.
-- `beacon-biosignals-arousal-detection-challenge-2026 - kaggle rawr untouched data/`: original competition files, preserved unchanged.
-- `inspect_data.ipynb`: pre-existing exploration notebook.
+Full table with every approach: [EXPERIMENTS.md](EXPERIMENTS.md). Dev F1 under protocol V1 ([`configs/cv.json`](configs/cv.json)); a few approaches use separate protocols and say so.
 
-## Setup and reproduce
+![Best F1 per approach family](docs/results.png)
 
-Use Python 3.10 or a compatible version with the pinned packages:
+## Reproduce
 
 ```sh
 python3 -m venv .venv
@@ -37,22 +36,15 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 PYTHONPATH=src .venv/bin/python experiments/references.py
 .venv/bin/python experiments/supervised.py
-PYTHONPATH=src .venv/bin/python experiments/wavelet_context.py
-.venv/bin/python experiments/anomaly.py
-.venv/bin/python experiments/train_selected.py
-.venv/bin/python experiments/summarize.py
 ```
 
-Run from this project root. On a clean copy, restore the competition data to the original data folder and first run `.venv/bin/python baseline/train_baseline.py` to rebuild the original 72-feature caches used by comparison experiments. The working project already has these caches. Source scripts limit learning tasks to two threads. Feature caches accelerate repeat runs; clear the appropriate branch cache if changing feature definitions. Do not mix feature versions or reuse models with a different feature ordering.
+The competition data is not in this repository. Download it from Kaggle into the folder `beacon-biosignals-arousal-detection-challenge-2026 - kaggle rawr untouched data/` (git-ignored), then run `baseline/train_baseline.py` once to build the 72-feature caches. Code for the later approaches lives on `experiment/*` branches, linked from each approach README; `main` holds the shared evaluation, aggregate results and documentation. Every script limits itself to two CPU threads.
 
-## Evaluation safeguards
+## Layout
 
-Whole nights remain separate. Fit transformations use fit nights only; cutoffs use calibration nights only; outer validation uses full nights. Every labelled second is validated once. Selecting the best experiment from these folds makes these development results, not an unbiased final claim. Autoencoder and DBSCAN training uses normal labels and is therefore semi-supervised.
-
-The selected artifact fits 60,000 uniformly sampled seconds from nights 0–8 and calibrates on night 9, without refitting. The submission matches the sample identifiers exactly, with 145,260 binary targets. Exact cutoff, software versions, feature settings, source hashes and fitting indices are saved in its manifest.
-
-## Data and competition
-
-Competition: https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026
-
-All 32 original files were verified against the downloaded ZIP. Keep data private within the competition. The supplied walkthrough and host's learning guidance remain in the original data folder. No extra dataset or pretrained weights were downloaded in this campaign.
+- `approaches/NN_<name>/README.md`: one folder per approach, chronological.
+- `EXPERIMENTS.md`: index of every approach and untested idea.
+- `AGENTS.md`, `RULES.md`: experiment and maintenance rules.
+- `configs/cv.json`: fixed folds. `src/beacon/`: evaluation and metrics. `experiments/`: scripts on main. `tests/`: evaluation-integrity checks.
+- `reports/`: results, audits, [FINDINGS.md](reports/FINDINGS.md), and `research_index.json` (machine-readable registry).
+- `baseline/`: first baseline. `logs/`: progress and submission logs.

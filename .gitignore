@@ -16,3 +16,4 @@ artifacts/
 baseline/artifacts
 reports/**/cache
 beacon-biosignals-arousal-detection-challenge-2026 - kaggle rawr untouched data
+.cursor/

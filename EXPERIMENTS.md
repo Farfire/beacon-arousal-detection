@@ -1,0 +1,44 @@
+# Experiments index
+
+One row per approach, in chronological order. F1 = pooled F1 of the arousal class over all validated seconds under the V1 protocol (`configs/cv.json`) unless the row says otherwise. Details live in each approach README.
+
+| # | Approach | Date | Best dev F1 | Kaggle public | Status |
+|---|---|---|---|---|---|
+| 01 | [First baseline: Random Forest on 72 signal statistics](approaches/01_baseline_rf72/README.md) | 2026-11-14 | n/a (validated on nights 8-9 only) | 0.16500 | Dropped (superseded) |
+| 02 | [Reference scores and supervised models (HGB, Random Forest, sleep stage and context)](approaches/02_references_supervised/README.md) | 2026-11-14 | 0.5801 (hgb_enriched_stage_context) | 0.60577 | Dropped (superseded by multiscale) |
+| 03 | [Wavelet and spectral context features](approaches/03_wavelet_context/README.md) | 2026-11-14 | 0.5427 (hgb_combined_smooth5_context) | not submitted | Dropped |
+| 04 | [Anomaly detection: autoencoder and DBSCAN](approaches/04_anomaly_autoencoder_dbscan/README.md) | 2026-11-14 | 0.2310 (best: DBSCAN, context PCA8, q70) | not submitted | Dropped (negative result) |
+| 05 | [Multiscale offline context HGB (public champion)](approaches/05_multiscale_hgb/README.md) | 2026-11-14 | 0.7433 (hgb_multiscale_combined_smooth5) | 0.74500 | Kept: best verified Kaggle score |
+| 06 | [CatBoost on 72 features and context](approaches/06_catboost/README.md) | 2026-11-14 | 0.6098 (catboost_offline_d6) | not submitted | Dropped |
+| 07 | [Causal temporal Conv1D network](approaches/07_temporal_conv1d/README.md) | 2026-11-14 | 0.5228 (conv46_causal31_e12) | not submitted | Dropped (negative result) |
+| 08 | [Haar wavelet and spectral additions to the multiscale model](approaches/08_wavelet_multiscale/README.md) | 2026-11-15 | 0.7279 (hgb_haar_context_smooth5) | not submitted | Dropped (below champion 0.7433) |
+| 09 | [Duration morphology rules after smoothing](approaches/09_event_duration/README.md) | 2026-11-15 | 0.7424 (hgb_smooth5_closing_opening3) | not submitted | Dropped (slightly below champion) |
+| 10 | [Normalised CatBoost and HGB/CatBoost equal-weight ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 2026-11-15 | 0.7473 (normalized_catboost_hgb_equalweight) | 0.65459 | Dropped: better locally, worse on Kaggle |
+| 11 | [All fit-night seconds versus 60,000 sampled seconds (V2)](approaches/11_full_fit_budget/README.md) | 2026-11-15 | 0.7433 (60k control) vs 0.7335 (all fit seconds) | not submitted | Dropped (more data did not help) |
+| 12 | [Two calibration nights per fold (V3)](approaches/12_calibration_v3/README.md) | 2026-11-16 | 0.7685 (worst-two ensemble; protocol V3, not comparable with V1) | not submitted | Dropped (diagnostic, not promoted) |
+| 13 | [Alternate calibration-night pairs (V4)](approaches/13_calibration_v4/README.md) | 2026-11-17 | 0.7440 (pooled-two ensemble; protocol V4) | not submitted | Dropped (no robust benefit) |
+| 14 | [Longer spectral windows and band-pass filtering](approaches/14_spectral_windows/README.md) | 2026-11-18 | 0.7542 (welch4_blend) | not submitted | Dropped (unpromoted lead) |
+| 15 | [Spectral change contrasts versus the preceding 30 seconds](approaches/15_spectral_contrasts/README.md) | 2026-11-20 | 0.7558 (contrast_blend) | not submitted | Dropped (inconsistent across folds) |
+| 16 | [Spatial EEG agreement (median and spread across channels)](approaches/16_spatial_agreement/README.md) | 2026-11-21 | 0.7498 (spatial_context) | not submitted | Dropped (two folds regressed) |
+| 17 | [Mastoid-referenced derivation pooling](approaches/17_mastoid_pooling/README.md) | 2026-11-22 | 0.7502 (mastoid_blend) | not submitted | Dropped (gain too small) |
+| 18 | [30-45 Hz spectral slope compatibility audit](approaches/18_spectral_slope_audit/README.md) | 2026-11-23 | n/a (audit, no model fitted) | not submitted | Dropped (feasibility gate failed) |
+| 19 | [Acquisition lineage and named-channel audit](approaches/19_acquisition_provenance/README.md) | 2026-11-24 | n/a (audit, no model fitted) | not submitted | Done (information only) |
+| 20 | [Peak and background spectral separation (FOOOF) feasibility](approaches/20_spectral_parameterization/README.md) | 2026-11-25 | n/a (feasibility audit, no model fitted) | not submitted | Dropped (feasibility gates failed) |
+| 21 | [Arousal morphology and spectral background analysis](approaches/21_arousal_morphology/README.md) | 2026-11-26 | 0.7063 (past30_context_centered) | not submitted | Analysis; model not promoted |
+| 22 | [Temporal feature queue and DINOv2 candidate rescoring](approaches/22_temporal_queue/README.md) | 2026-11-26 | 0.7763 (offline_rich_three_seeds_blend25) | not submitted | Exploratory, not promoted |
+| 23 | [Channel ablations, interactions and model fusion](approaches/23_channel_montage/README.md) | 2026-11-26 | 0.7841 (queue_plus_unet_all) | not submitted | Exploratory, not promoted |
+| 24 | [External PhysioNet pilot with Beacon-trained trees](approaches/24_external_pilot/README.md) | 2026-11-26 | 0.0335 external pooled F1 (best of six variants) | not submitted | Dropped (negative result) |
+| 25 | [Nested search recovery](approaches/25_research_recovery/README.md) | 2026-11-27 | 0.7738 (nested_queue_25pct) | not submitted | Exploratory, not promoted |
+| 26 | [DINOv2 adapters on spectrograms (best local score)](approaches/26_dino_adaptation/README.md) | 2026-11-27 | 0.7987 (strong_dino_robust_lora) | not submitted | Exploratory best; not promoted (reused development nights) |
+| 27 | [Sampled-label duration prior (preregistered, not run)](approaches/27_duration_prior/README.md) | 2026-11-28 | not run | not submitted | Planned |
+
+## Ideas not tested yet
+
+| Idea | Why | Source |
+|---|---|---|
+| Candidate verifier with start/end boundary regression, frozen proposals | 145 of 157 fully missed events are touched by existing proposals, so a verifier could recover them | [FINDINGS.md](reports/FINDINGS.md) |
+| Soft duration prior | Only the plan exists, see approach 27 | [27](approaches/27_duration_prior/README.md) |
+| Evaluation on independent labelled nights | All V1 scores reuse the same 10 nights; provenance of compatible external nights is unresolved | [FINDINGS.md](reports/FINDINGS.md) |
+| External pretraining or externally recalibrated model | Direct transfer failed (approach 24); pretraining untested, rights unchecked | [24](approaches/24_external_pilot/README.md) |
+
+Rule: the Kaggle public score is never used to choose parameters. The authoritative machine-readable registry is [`reports/research_index.json`](reports/research_index.json).
