@@ -32,6 +32,10 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 | 26 | [DINOv2 adapters on spectrograms (best local score)](approaches/26_dino_adaptation/README.md) | 2026-11-27 | 0.7987 (strong_dino_robust_lora) | not submitted | Exploratory best; not promoted (reused development nights) |
 | 27 | [Sampled-label duration prior (preregistered, not run)](approaches/27_duration_prior/README.md) | 2026-11-28 | not run | not submitted | Planned |
 
+## Extended research archive
+
+The [extended research archive](https://github.com/Farfire/beacon-arousal-detection/blob/5e68fac030ff7eec6a6131b097bc0b985d3839e9/reports/extended_research/RESULTS.md) preserves decoder, spectrogram and difficulty-weighting analyses alongside the external pilot. The best decoder score (0.792536) was selected from 18 combinations on the same development nights and was not promoted. The nested grid and split rotations were incomplete; the later [recovery](approaches/25_research_recovery/README.md) is a separate, completed follow-up. The archive report identifies companion branch revisions and local-only artifacts.
+
 ## Ideas not tested yet
 
 | Idea | Why | Source |

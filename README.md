@@ -24,7 +24,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [02 Stage + context HGB](approaches/02_references_supervised/README.md) | 0.5801 | 0.60577 | superseded |
 | [01 Random Forest, 72 features](approaches/01_baseline_rf72/README.md) | n/a | 0.16500 | superseded |
 
-Full table with every approach: [EXPERIMENTS.md](EXPERIMENTS.md). Dev F1 under protocol V1 ([`configs/cv.json`](configs/cv.json)); a few approaches use separate protocols and say so.
+Full table with every approach and the [extended research archive](EXPERIMENTS.md#extended-research-archive): [EXPERIMENTS.md](EXPERIMENTS.md). Dev F1 under protocol V1 ([`configs/cv.json`](configs/cv.json)); a few approaches use separate protocols and say so.
 
 ![Best F1 per approach family](docs/results.png)
 

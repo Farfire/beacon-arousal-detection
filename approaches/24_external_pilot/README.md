@@ -1,6 +1,6 @@
 # 24 · External PhysioNet pilot with Beacon-trained trees
 
-**Date:** 2026-11-26 · **Branch:** [`experiment/2026-11-26-extended-research`](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-26-extended-research) (local branch, not pushed)
+**Date:** 2026-11-26 · **Branch:** [`experiment/2026-11-26-extended-research`](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-26-extended-research) (archived on GitHub)
 **Result:** pooled development F1 0.0335 external pooled F1 (best of six variants) · **Kaggle public F1:** not submitted
 **Status:** Dropped (negative result)
 
@@ -18,6 +18,9 @@ F1 here is pooled over all validated seconds (never an average of fold scores). 
 
 
 ## Scripts and results
+- [External pilot protocol](https://github.com/Farfire/beacon-arousal-detection/blob/5e68fac030ff7eec6a6131b097bc0b985d3839e9/reports/extended_research/EXTERNAL_DATA.md)
+- [Archive results and limitations](https://github.com/Farfire/beacon-arousal-detection/blob/5e68fac030ff7eec6a6131b097bc0b985d3839e9/reports/extended_research/RESULTS.md)
+- [External pilot code](https://github.com/Farfire/beacon-arousal-detection/blob/5e68fac030ff7eec6a6131b097bc0b985d3839e9/experiments/extended_external.py)
 - [reports/FINDINGS.md](../../reports/FINDINGS.md)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
