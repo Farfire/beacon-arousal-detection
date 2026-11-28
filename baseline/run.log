@@ -1,0 +1,110 @@
+Extracted record 0: (24660, 72)
+Extracted record 1: (28830, 72)
+Extracted record 2: (33180, 72)
+Extracted record 3: (22710, 72)
+Extracted record 4: (27780, 72)
+Extracted record 5: (30960, 72)
+Extracted record 6: (29190, 72)
+Extracted record 7: (27540, 72)
+Extracted record 8: (30720, 72)
+Extracted record 9: (25950, 72)
+Extracted record 10: (26040, 72)
+Extracted record 11: (25830, 72)
+Extracted record 12: (29850, 72)
+Extracted record 13: (27150, 72)
+Extracted record 14: (36390, 72)
+Training validation model on nights 0–7; holding out 8–9
+{
+  "seed": 42,
+  "fit_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "validation_records": [
+    8,
+    9
+  ],
+  "threshold": 0.6250000000000002,
+  "validation_f1": 0.2054380664652568,
+  "validation_precision": 0.19701986754966888,
+  "validation_recall": 0.2146077547339946,
+  "random_validation_f1": 0.023977433004231313,
+  "validation_note": "Threshold selected on these held-out nights; score is a development estimate, not an unbiased final test.",
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 16,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 10,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  }
+}
+Refitting final model on all ten training nights
+Saved verified submission: /Users/fabianarfire/Coding/Machine Learning Class/Beacon Arousal Detection/baseline/artifacts/submission_fabian_rf.csv
+{
+  "seed": 42,
+  "fit_records": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "validation_records": [
+    8,
+    9
+  ],
+  "threshold": 0.6250000000000002,
+  "validation_f1": 0.2054380664652568,
+  "validation_precision": 0.19701986754966888,
+  "validation_recall": 0.2146077547339946,
+  "random_validation_f1": 0.023977433004231313,
+  "validation_note": "Threshold selected on these held-out nights; score is a development estimate, not an unbiased final test.",
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 16,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 10,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "submission_rows": 145260,
+  "predicted_arousal_seconds": 12185,
+  "submission_sha256": "151db820b28cf7120790b78fe8306a151b91996cc591fe08ce87d2b70153f902",
+  "elapsed_seconds": 102.6
+}

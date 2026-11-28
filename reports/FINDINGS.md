@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review without a new finding** — 2026-11-28 · Reorganised the repository into approach folders and EXPERIMENTS.md; searched ChatGPT history (two chats found, no approaches in them) · no new finding.
+**Latest review without a new research finding** — 2026-11-28 · Audited GitHub completeness, repository rules and security settings for Beacon, transaction-foundation-models and HotpotQA; see [GitHub health audit](GITHUB_HEALTH_AUDIT_2026-11-28.md).
 
 ## Micro-arousal duration and spectral changes
 
