@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review without a new research finding** — 2026-11-28 · Corrected the HotpotQA checkpoint policy attribution in the GitHub health audit; the public repository documents the included weights and has no `AGENTS.md` policy file. See [the corrected audit](GITHUB_HEALTH_AUDIT_2026-11-28.md).
+**Latest review without a new research finding** — 2026-11-28 · Polished the public GitHub profile and corrected project setup, security, and CI inconsistencies; see the updated [GitHub health audit](GITHUB_HEALTH_AUDIT_2026-11-28.md).
 
 ## Micro-arousal duration and spectral changes
 
