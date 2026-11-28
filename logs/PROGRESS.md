@@ -114,3 +114,8 @@
 - Full coverage, pooled/fold/night metrics, 144 new inner pairs, 18 inherited decoders and calibration/selection replay passed. Historical inner score pairs unavailable. Inherited weighting consumes extra proxy labels, and prior rotation jobs failed before fitting.
 - Live at campaign start: public best .74500/rank16, latest .65459, four historical successes, five remaining, reset in an hour. Zero uploads.
 - Next: Preregister one rotation of the frozen temporal reference and matched controls to test cutoff transfer. Independent labelled nights with compatible channels and annotations remain needed.
+
+## 2026-11-29 — lightweight checkpoint
+- Owner requested no training or heavy computation because the Mac is lagging and fans are spinning. No model, evaluation, promotion or submission was run. Kaggle history, score, quota and reset were not checked in this curtailed run; .74500 is historical as last recorded on 27 November.
+- The newer exploratory DINO result is pooled F1 .79870 on reused development nights; it is not a public score or a promoted champion. The preregistered sampled-label duration prior remains untested on branch experiment/2026-11-28-duration-prior at f18f60b2f75eae9e2f68b895d02143082854834a. Its former DINO and temporal worktree paths are absent; locate and verify the required saved score banks before attempting replay, without assuming deletion or retraining.
+- Resume when compute is permitted: audit available artifacts, replay matched controls, then evaluate the frozen plan only if all prerequisites and calibration safeguards hold. Fresh live Kaggle history/quota/reset checks are mandatory before any eligible submission.

@@ -47,3 +47,5 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 
 - [x] Finish the four-family nested search and review the frozen blend. Pooled .773845 trails the recent temporal reference .784055. No promotion or upload.
 - [ ] Preregister one bounded rotation with frozen temporal method and matched historical controls. Keep rotation and historical results distinct. Verify a compatible source of independent arousal labels before external evaluation.
+
+- [ ] When the owner permits compute, locate and verify the saved DINO and temporal score banks and execute the preregistered duration-prior replay only if its prerequisites are intact (2026-11-29 checkpoint; no evaluation run).
