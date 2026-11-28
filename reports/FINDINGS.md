@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review without a new finding** — 2026-11-27 · Added the project-wide findings review rule · no new finding.
+**Latest review without a new finding** — 2026-11-28 · Reorganised the repository into approach folders and EXPERIMENTS.md; searched ChatGPT history (two chats found, no approaches in them) · no new finding.
 
 ## Micro-arousal duration and spectral changes
 
