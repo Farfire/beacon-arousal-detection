@@ -1,6 +1,10 @@
 # Beacon research findings
 
-**Latest review without a new research finding** — 2026-11-28 · Polished the public GitHub profile and corrected project setup, security, and CI inconsistencies; see the updated [GitHub health audit](GITHUB_HEALTH_AUDIT_2026-11-28.md).
+**Latest review** — 2026-11-28 · Audited the extended-research branch artifacts; incomplete nested-search and rotation runs are documented below.
+
+## Extended research archive status
+
+**Observed 28 November 2026.** The 26–27 November extended-research plan is only partly supported by saved results: its nested-search code specifies 32 configurations per fold across four model families, but the artifact records contain 16 configurations per fold (HGB and CatBoost only) for three folds, with no final outer-fold selection summary. The whole-night rotation supervisor records 40 of 46 planned jobs as `exit_1`, `complete: false`, and no aggregate rotation report. Treat both comparisons as incomplete. Completed exploratory decoder, spectrogram, reweighting, calibration-transfer, and external-transfer results are summarized with their limits in [the archive report](extended_research/RESULTS.md). The report preserves aggregate evidence only; the 3.5 GB of ignored raw recordings, caches, predictions, and weights remain local. [Plan](extended_research/PLAN.md) · [External protocol](extended_research/EXTERNAL_DATA.md)
 
 ## Micro-arousal duration and spectral changes
 
@@ -16,4 +20,4 @@ The duration distribution describes annotated intervals. Whether it improves the
 
 **Next hypothesis, untested.** Freeze the current proposals first. Train a candidate verifier using out-of-night fit predictions to find weak true short events and confident false alarms, with a head that predicts start and end distances in seconds. Compare with the existing verifier at the same false-alert rate, keeping candidate identities fixed. An ablation can add a soft duration prior from fit nights. Evaluate proposal coverage, event acceptance and boundary error separately. [ActionFormer boundary regression](https://arxiv.org/abs/2202.07925)
 
-**Historical external result recovered.** Six compact two- or three-channel Beacon-trained tree variants were applied to 12 PhysioNet nights with Beacon-fitted thresholds. Best pooled external F1 was **0.03354**. Every included positive event tag in those selected records was `arousal_rera` (respiratory-effort-related arousal). Channels and annotation mix differ from Beacon. This is evidence against direct transfer of that compact setup and does not evaluate the 12-channel winner, external pretraining, or an externally recalibrated model. [External pilot protocol](../.worktrees/research-recovery/reports/research_recovery/INHERITED_EXTERNAL_DATA.md) · [Saved external scores](../.worktrees/extended-research/artifacts/extended_research/external_summary.json)
+**Historical external result recovered.** Six compact two- or three-channel Beacon-trained tree variants were applied to 12 PhysioNet nights with Beacon-fitted thresholds. Best pooled external F1 was **0.03354**. Every included positive event tag in those selected records was `arousal_rera` (respiratory-effort-related arousal). Channels and annotation mix differ from Beacon. This is evidence against direct transfer of that compact setup and does not evaluate the 12-channel winner, external pretraining, or an externally recalibrated model. [External pilot protocol](extended_research/EXTERNAL_DATA.md) · [Aggregate score audit](extended_research/RESULTS.md)
