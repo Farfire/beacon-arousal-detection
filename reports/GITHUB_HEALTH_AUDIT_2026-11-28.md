@@ -17,13 +17,13 @@
 
 - Two repositories exist: [hotpotqa-rag](https://github.com/Farfire/hotpotqa-rag) and [hotpotqa-multihop-rag](https://github.com/Farfire/hotpotqa-multihop-rag). The latter is the active multi-hop project and has a CI workflow.
 - The latest CI run for `hotpotqa-multihop-rag` (run `40092625012`, commit `5c5be90`) failed at `ruff check .`: import ordering in `scripts/ask.py` is the single reported error. CI stopped before its pytest step. Locally, after editable installation, its test suite passed: **22 passed**. Ruff reproduces the same one-error failure.
-- The repository tracks `models/reranker-hardneg/model.safetensors` at about **87 MiB**, although its `AGENTS.md` says never to commit model weights or files over 50 MB. This is under GitHub's single-file hard limit but makes clones heavier and breaks the project's own policy. The README explains why the checkpoint is retained, so decide whether to keep it under an explicit exception or move it to a release/artifact with a checksum.
+- The repository tracks `models/reranker-hardneg/model.safetensors` at about **87 MiB**. Its README and `NOTICE.md` explicitly document the checkpoint and its upstream license; this repository has no `AGENTS.md` file. It is below GitHub's 100 MiB single-file limit, though storing large weights in Git makes clones heavier. Consider Git LFS or a release if the model grows. (The previous audit incorrectly attributed a no-model-files rule to this repository; that rule belongs to the separate transaction-foundation-models project.)
 - Both HotpotQA repositories' `main` branches lack branch protection. The smaller `hotpotqa-rag` repository has no CI workflow, so its status cannot be inferred from the active project's CI.
 
 ## Recommended follow-up
 
 1. Fix the Ruff import ordering in `scripts/ask.py` and rerun CI so the tests execute on GitHub.
 2. Add branch protection and require CI on Beacon and HotpotQA `main`; pin third-party Actions by full commit SHA.
-3. Enable secret scanning and Dependabot alerts where available, and review the checkpoint policy conflict in HotpotQA.
+3. Enable secret scanning and Dependabot alerts where available, and consider moving large checkpoints out of Git if clone size grows.
 4. Keep generated logs and local-data inspection notebooks free of embedded data, and explicitly review staged files before each push.
 5. Add lightweight CI to Beacon and the SIA repository so future changes get a verifiable test/lint result.
