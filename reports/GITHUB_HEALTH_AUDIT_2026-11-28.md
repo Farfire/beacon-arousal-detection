@@ -3,6 +3,7 @@
 ## Beacon
 
 - Local `main` matched `origin/main` at `b48fdbb` during the audit. `baseline/run.log` and `inspect_data.ipynb` were untracked and absent from GitHub; both are included with this audit update. Neither contains a data payload; the notebook reads the ignored local dataset.
+- Checked local branch tips without upstream tracking: the three merged docs branches and `experiment/2026-11-26-extended-research` are present on `main`; the active `experiment/2026-11-28-duration-prior` SHA (`f18f60b`) exists on GitHub. Its local branch simply lacks upstream configuration; its experiment files are already published.
 - `main` has no branch protection. Actions allow all actions and do not require SHA pinning. Secret scanning and Dependabot alerts are disabled. No GitHub Actions workflows are configured. This prevents automated checks and makes direct pushes and future workflow changes less guarded.
 - `RULES.md` and `AGENTS.md` correctly prohibit committing raw data, credentials, caches and models and require whole-night splits and fit/calibration/validation separation. GitHub settings do not enforce those rules; explicit staging and branch-only development remain essential.
 - No credential-shaped strings were found by the local working-tree scan. This was not a historical secret scan; GitHub secret scanning is disabled.
