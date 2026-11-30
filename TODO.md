@@ -48,4 +48,4 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [x] Finish the four-family nested search and review the frozen blend. Pooled .773845 trails the recent temporal reference .784055. No promotion or upload.
 - [ ] Preregister one bounded rotation with frozen temporal method and matched historical controls. Keep rotation and historical results distinct. Verify a compatible source of independent arousal labels before external evaluation.
 
-- [ ] When the owner permits compute, locate and verify the saved DINO and temporal score banks and execute the preregistered duration-prior replay only if its prerequisites are intact (2026-11-29 checkpoint; no evaluation run).
+- [ ] Recover the frozen pre-decoder score banks and saved LoRA and band-only control predictions listed in the [November 30 artifact audit](logs/PROGRESS.md#2026-11-30--duration-prior-provenance-audit). Verify provenance and exact no-prior replay on all three controls before running the preregistered duration penalty. The surviving temporal control has binary decisions only.

@@ -30,7 +30,7 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 | 24 | [External PhysioNet pilot with Beacon-trained trees](approaches/24_external_pilot/README.md) | 2026-11-26 | 0.0335 external pooled F1 (best of six variants) | not submitted | Dropped (negative result) |
 | 25 | [Nested search recovery](approaches/25_research_recovery/README.md) | 2026-11-27 | 0.7738 (nested_queue_25pct) | not submitted | Exploratory, not promoted |
 | 26 | [DINOv2 adapters on spectrograms (best local score)](approaches/26_dino_adaptation/README.md) | 2026-11-27 | 0.7987 (strong_dino_robust_lora) | not submitted | Exploratory best; not promoted (reused development nights) |
-| 27 | [Sampled-label duration prior (preregistered, not run)](approaches/27_duration_prior/README.md) | 2026-11-28 | not run | not submitted | Planned |
+| 27 | [Sampled-label duration prior](approaches/27_duration_prior/README.md) | 2026-11-28 | not run | not submitted | Awaiting frozen score banks |
 
 ## Extended research archive
 

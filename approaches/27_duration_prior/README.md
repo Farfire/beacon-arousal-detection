@@ -1,11 +1,11 @@
 # 27 · Sampled-label duration prior (preregistered, not run)
 
-**Date:** 2026-11-28 · **Branch:** [`experiment/2026-11-28-duration-prior`](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-28-duration-prior) (local branch, not pushed)
+**Date:** 2026-11-28 · **Branch:** [`experiment/2026-11-28-duration-prior`](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-28-duration-prior)
 **Result:** pooled development F1 not run · **Kaggle public F1:** not submitted
-**Status:** Planned
+**Status:** Preregistered, awaiting frozen score banks
 
-## What was tested
-Test a smooth duration penalty that suppresses implausible long alerts on the frozen DINO/temporal blend.
+## What is planned
+Test whether a smooth duration penalty suppresses implausible long alerts on the frozen DINO/temporal blend.
 
 ## Method
 Preregistered: an upper-tail-only penalty is primary, two-sided secondary, learned from fit-night labels only, with no later tuning. Earlier hard duration filters were negative, so this is a bounded ablation. Only the plan exists.
@@ -19,6 +19,7 @@ F1 here is pooled over all validated seconds (never an average of fold scores). 
 
 ## Scripts and results
 - [reports/FINDINGS.md](../../reports/FINDINGS.md)
+- [November 30 artifact audit](../../logs/PROGRESS.md#2026-11-30--duration-prior-provenance-audit)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
 Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
