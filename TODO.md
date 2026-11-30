@@ -23,7 +23,7 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 ## Daily research workflow
 
 - [x] PrivateGitHub repository, mainresearchindex, isolatedideabranches and standingRULES.md.
-- [x] Daily00:00Europe/Paris automation configuredACTIVE.
+- [x] Active Orca automation scheduled daily at 01:00 Europe/Paris. The predecessor Codex automation is paused.
 - [x] Verify all15nights/12channels/250Hz and bothlabelrepresentations.
 - [x] Extendedautoencoder/DBSCAN, temporalConv1D, normalizedCatBoost, multiscale/wavelet/duration and fullfitbudget experiments logged.
 - [x] Compare multipleinnercalibration nights under V3; bothchampions and references rerun (23 results, branch8480f35).

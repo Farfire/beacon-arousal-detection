@@ -39,7 +39,8 @@ Applies to all experiments and scheduled research. AGENTS.md remains the concise
 
 ## Daily execution
 
-- Schedule midnight Europe/Paris; run locally on this computer. Check for another active campaign to avoid overlapping training or duplicate submissions.
+- The active Orca automation runs locally at 01:00 Europe/Paris. Its precheck uses `schedlock gate beacon` with a 04:10 lease and a once-per-day guard. Start no new training or evaluation after 03:40. Check for another active campaign before training or submitting.
+- For a dispatch failure, check Orca run history and `schedlock status` before considering recovery. Orca's manual **Run now** skips the scheduled precheck. Leave the day markers in place and resume at the next guarded occurrence once agent usage is available.
 - Inspect latest index, champion, failures and backlog first. Research, prerecord a bounded candidate plan, then implement3–5 useful candidates if resources permit.
 - Prioritize repeatable gains: preprocessing, normalization, spectral/wavelet changes, past/future context, sleep-stage interactions, temporal neural models, convergence, ensembles and eligible pretrained encoders.
 - Push experiment branches and main metadata, update progress/backlog, and report meaningful changes and blockers concisely. Do not claim0.81+ until measured. Do not modify the CV automatically.
