@@ -1,0 +1,323 @@
+{
+  "name": "blend_hgb_bigru502",
+  "status": "complete",
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "feature_count": 502,
+  "params": {
+    "blend_type": "fixed_equal_weight_probability_average",
+    "components": [
+      "control_hgb_multiscale_smooth5",
+      "bigru_multiscale_502"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "components": [
+        "control_hgb_multiscale_smooth5",
+        "bigru_multiscale_502"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "threshold": 0.7542728374928288,
+      "calibration_f1": 0.8469055374592834,
+      "calibration_thirds_f1_diagnostic": [
+        0.847457627118644,
+        0.8459530026109661,
+        0.8469184890656064
+      ],
+      "f1": 0.6924275475225927,
+      "precision": 0.8930868167202572,
+      "recall": 0.5653944020356234,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 2488,
+      "average_precision": 0.8528751823052615
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "components": [
+        "control_hgb_multiscale_smooth5",
+        "bigru_multiscale_502"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "threshold": 0.2906573589068643,
+      "calibration_f1": 0.8278688524590164,
+      "calibration_thirds_f1_diagnostic": [
+        0.7662835249042146,
+        0.87248322147651,
+        0.8571428571428571
+      ],
+      "f1": 0.7062164720732093,
+      "precision": 0.5806953814218994,
+      "recall": 0.9009661835748792,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 1927,
+      "average_precision": 0.8618266688983042
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "components": [
+        "control_hgb_multiscale_smooth5",
+        "bigru_multiscale_502"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "threshold": 0.4235251723569959,
+      "calibration_f1": 0.8142076502732241,
+      "calibration_thirds_f1_diagnostic": [
+        0.7800829875518672,
+        0.9115646258503401,
+        0.7965116279069767
+      ],
+      "f1": 0.6761878604778907,
+      "precision": 0.5405049396267838,
+      "recall": 0.9028236156949028,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 4555,
+      "average_precision": 0.8599889976396465
+    }
+  ],
+  "pooled": {
+    "f1": 0.6880075878830991,
+    "precision": 0.6469342251950948,
+    "recall": 0.7346499556905938,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 8970,
+    "average_precision": 0.8500870391752722
+  },
+  "per_night": {
+    "0": {
+      "f1": 0.7262892174540209,
+      "precision": 0.8666092943201377,
+      "recall": 0.6250775915580384,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 1162,
+      "average_precision": 0.8700826408819138
+    },
+    "1": {
+      "f1": 0.6881472957422324,
+      "precision": 0.5282685512367491,
+      "recall": 0.9867986798679867,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 566,
+      "average_precision": 0.9427809340965941
+    },
+    "2": {
+      "f1": 0.6491849751948973,
+      "precision": 0.5201590005678591,
+      "recall": 0.8633364750235627,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 1761,
+      "average_precision": 0.783464756596318
+    },
+    "3": {
+      "f1": 0.6666666666666666,
+      "precision": 0.8839285714285714,
+      "recall": 0.5351351351351351,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 448,
+      "average_precision": 0.8171730468660499
+    },
+    "4": {
+      "f1": 0.6546052631578947,
+      "precision": 0.5452054794520548,
+      "recall": 0.8189300411522634,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 730,
+      "average_precision": 0.7513555428550772
+    },
+    "5": {
+      "f1": 0.755385351842987,
+      "precision": 0.6630252100840336,
+      "recall": 0.8776418242491657,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 1190,
+      "average_precision": 0.9144718209344485
+    },
+    "6": {
+      "f1": 0.6484210526315789,
+      "precision": 0.9291101055806938,
+      "recall": 0.49797898140662894,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 663,
+      "average_precision": 0.847523208995178
+    },
+    "7": {
+      "f1": 0.7785977859778598,
+      "precision": 0.6687797147385103,
+      "recall": 0.9315673289183223,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 631,
+      "average_precision": 0.9167444761588794
+    },
+    "8": {
+      "f1": 0.6385491353859131,
+      "precision": 0.47194513715710723,
+      "recall": 0.9869621903520208,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 1604,
+      "average_precision": 0.9135956078556904
+    },
+    "9": {
+      "f1": 0.7289048473967684,
+      "precision": 0.9441860465116279,
+      "recall": 0.5935672514619883,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 215,
+      "average_precision": 0.8926554763781065
+    }
+  },
+  "elapsed_seconds": 1.92,
+  "warnings": [],
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2",
+    "catboost": "1.2.10",
+    "torch": "2.14.1"
+  },
+  "resource": {
+    "cpu_threads": 2,
+    "device": "cpu",
+    "max_rss_bytes_macos": 2746744832
+  },
+  "source_sha256": "c1293f068a827f2bc70ee707d4de6261d0040c381ac085d8b58cebf47ca6f174"
+}
