@@ -172,16 +172,27 @@ def load_multiscale(record: int, variant: str) -> np.ndarray:
     return result
 
 
+class ChannelLayerNorm(nn.Module):
+    """Per-timestep LayerNorm across channels (invariant to sequence length T)."""
+    def __init__(self, channels: int):
+        super().__init__()
+        self.norm = nn.LayerNorm(channels)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # x: (B, C, T)
+        return self.norm(x.transpose(1, 2)).transpose(1, 2)
+
+
 class ResidualDilatedBlock(nn.Module):
     def __init__(self, channels: int, kernel_size: int, dilation: int, dropout: float):
         super().__init__()
         self.net = nn.Sequential(
             nn.Conv1d(channels, channels, kernel_size=kernel_size, dilation=dilation, padding='same'),
-            nn.GroupNorm(8, channels),
+            ChannelLayerNorm(channels),
             nn.GELU(),
             nn.Dropout(dropout),
             nn.Conv1d(channels, channels, kernel_size=kernel_size, dilation=dilation, padding='same'),
-            nn.GroupNorm(8, channels),
+            ChannelLayerNorm(channels),
             nn.GELU(),
             nn.Dropout(dropout),
         )
@@ -196,7 +207,7 @@ class BiTCN(nn.Module):
         super().__init__()
         self.stem = nn.Sequential(
             nn.Conv1d(in_features, hidden, kernel_size=1),
-            nn.GroupNorm(8, hidden),
+            ChannelLayerNorm(hidden),
             nn.GELU(),
         )
         self.blocks = nn.Sequential(*[
