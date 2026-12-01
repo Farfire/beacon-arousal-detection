@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-11-27T08:58:30.223887+00:00",
+  "updated_at": "2026-12-01T00:38:45.225829+00:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3289,6 +3289,230 @@
         0.49248186803467187
       ],
       "next_step": "Improve real-time specificity with past-only features and keep reporting actual invocation rate and total latency."
+    },
+    {
+      "name": "bitcn_multiscale_502",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/bitcn_multiscale_502.json",
+      "pooled": {
+        "f1": 0.6921815199562602,
+        "precision": 0.6653819201121234,
+        "recall": 0.7212305355108242,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8562,
+        "average_precision": 0.7945936275441351
+      },
+      "fold_f1": [
+        0.6625802685347344,
+        0.6770282872241219,
+        0.7315394242803505
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "bitcn_multiscale_382_norm",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/bitcn_multiscale_382_norm.json",
+      "pooled": {
+        "f1": 0.699363357698656,
+        "precision": 0.65438499724214,
+        "recall": 0.7509811368527661,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 9065,
+        "average_precision": 0.7934647256221027
+      },
+      "fold_f1": [
+        0.6864796986186689,
+        0.6869734283862605,
+        0.7188198480107286
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "bigru_multiscale_502",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/bigru_multiscale_502.json",
+      "pooled": {
+        "f1": 0.6472610860801518,
+        "precision": 0.6086520236369718,
+        "recall": 0.691100139258134,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8969,
+        "average_precision": 0.7661672755312952
+      },
+      "fold_f1": [
+        0.6215277777777778,
+        0.6960587842351369,
+        0.6495091536216503
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "blend_hgb_bitcn502",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/blend_hgb_bitcn502.json",
+      "pooled": {
+        "f1": 0.7201261995530432,
+        "precision": 0.7488721804511278,
+        "recall": 0.6935055070262058,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7315,
+        "average_precision": 0.8482891093618828
+      },
+      "fold_f1": [
+        0.6907278767743884,
+        0.6764104063139433,
+        0.7866950299748598
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "blend_hgb_bitcn382",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/blend_hgb_bitcn382.json",
+      "pooled": {
+        "f1": 0.721763085399449,
+        "precision": 0.6987908961593172,
+        "recall": 0.7462969996202051,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8436,
+        "average_precision": 0.8470003276826508
+      },
+      "fold_f1": [
+        0.6975444787531245,
+        0.6922604422604423,
+        0.763300414144632
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "blend_hgb_bigru502",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/blend_hgb_bigru502.json",
+      "pooled": {
+        "f1": 0.6880075878830991,
+        "precision": 0.6469342251950948,
+        "recall": 0.7346499556905938,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8970,
+        "average_precision": 0.8500870391752722
+      },
+      "fold_f1": [
+        0.6924275475225927,
+        0.7062164720732093,
+        0.6761878604778907
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "blend_champ_bitcn502",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/blend_champ_bitcn502.json",
+      "pooled": {
+        "f1": 0.735337972166998,
+        "precision": 0.721971452970599,
+        "recall": 0.7492087606026079,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8197,
+        "average_precision": 0.8496028617031066
+      },
+      "fold_f1": [
+        0.7217601287899115,
+        0.6811000585137508,
+        0.7901990811638591
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "blend_champ_bigru502",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "result_file": "reports/temporal_multiscale/blend_champ_bigru502.json",
+      "pooled": {
+        "f1": 0.6895733190908552,
+        "precision": 0.6490169794459338,
+        "recall": 0.7355361438156729,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8952,
+        "average_precision": 0.8518352857972393
+      },
+      "fold_f1": [
+        0.6936559640142702,
+        0.7075173720783323,
+        0.6780878695772313
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/temporal_multiscale.py",
+      "config": "configs/cv.json",
+      "sources": "reports/temporal_multiscale/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
     }
   ],
   "active_ideas": [
@@ -3344,7 +3568,8 @@
     "experiment/2026-11-26-temporal-queue": "192b5ffc1aa96787a021a4aba261a89fc9a3d8bf",
     "experiment/2026-11-26-channel-montage": "dbf3fd16915d0b504a638d7a07e33c3716c39767",
     "experiment/2026-11-27-research-recovery": "3b48d4bac00c227c517dc1130eda5b82add6c1eb",
-    "experiment/2026-11-27-dino-adaptation": "c4ecba8173019c6cef52af15e23b95cc71158bfa"
+    "experiment/2026-11-27-dino-adaptation": "c4ecba8173019c6cef52af15e23b95cc71158bfa",
+    "experiment/2026-12-01-temporal-multiscale": "4534bef154dc0a3650978fffdf1adbb69c99f514"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -3714,6 +3939,42 @@
       },
       "decision": "No raw-score control replay or prior evaluation. No promotion or Kaggle submission.",
       "next_hypothesis": "Recover exact frozen inputs and matched controls, then test the preregistered upper-tail duration penalty with calibration-only selection."
+    },
+    {
+      "date": "2026-12-01",
+      "completed_at": "2026-12-01T00:38:45.226042+00:00",
+      "branch": "experiment/2026-12-01-temporal-multiscale",
+      "commit": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+      "preregistration_commit": "74585d0189a10a3815b750f8619287bc17a3ed10",
+      "implementation_commit": "58e2eae148be895e4f1c3fa75ec228a6ba39e25e",
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "primary": "blend_champ_bitcn502",
+      "result_count": 11,
+      "trained_fold_models": 15,
+      "matched_controls_reproduced_exact": 3,
+      "audit": "reports/temporal_multiscale/audit.json",
+      "report": "reports/temporal_multiscale/RESULTS.md",
+      "submissions": 0,
+      "best_unpromoted_candidate": {
+        "name": "blend_champ_bitcn502",
+        "pooled_f1": 0.7353375417513957,
+        "average_precision": 0.8496032277396809
+      },
+      "best_average_precision_candidate": {
+        "name": "blend_champ_bigru502",
+        "pooled_f1": 0.6895729839527203,
+        "average_precision": 0.8518351393954391
+      },
+      "live_verification_attempt": {
+        "status": "blocked",
+        "reason": "Mac screen locked (CGSSessionScreenIsLocked=Yes); no Kaggle CLI; unauthenticated leaderboard HTTP 404 and submissions API HTTP 401.",
+        "last_successful_verification": "2026-11-27",
+        "last_verified_public_f1": 0.745,
+        "values_are_historical": true
+      },
+      "decision": "No promotion; ZERO Kaggle submissions. Standalone BiTCN recovered +0.1766 F1 over prior causal Conv1D (0.6994 vs 0.5228) and all five tree+neural blends exceeded local champion AP (0.8463 -> up to 0.8518), but 25-epoch overfitting saturated probabilities and hurt thresholded F1 (primary 0.7353 vs 0.7473).",
+      "next_hypothesis": "Preregister strongly regularized, shorter-schedule BiTCN/BiGRU (6-8 epochs, width 32, dropout 0.35, unweighted/label-smoothed BCE) with calibration-only temperature scaling or standardized logit-space blending."
     }
   ],
   "maintenance_runs": [

@@ -31,6 +31,7 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 | 25 | [Nested search recovery](approaches/25_research_recovery/README.md) | 2026-11-27 | 0.7738 (nested_queue_25pct) | not submitted | Exploratory, not promoted |
 | 26 | [DINOv2 adapters on spectrograms (best local score)](approaches/26_dino_adaptation/README.md) | 2026-11-27 | 0.7987 (strong_dino_robust_lora) | not submitted | Exploratory best; not promoted (reused development nights) |
 | 27 | [Sampled-label duration prior](approaches/27_duration_prior/README.md) | 2026-11-28 | not run | not submitted | Awaiting frozen score banks |
+| 28 | [Bounded BiTCN and BiGRU on multiscale V1 features](approaches/28_temporal_multiscale/README.md) | 2026-12-01 | 0.7353 (blend_champ_bitcn502; AP 0.8518) | not submitted | Dropped (thresholded F1 below champion; AP improved) |
 
 ## Extended research archive
 
