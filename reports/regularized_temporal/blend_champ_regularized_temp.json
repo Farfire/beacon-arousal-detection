@@ -1,0 +1,326 @@
+{
+  "name": "blend_champ_regularized_temp",
+  "status": "complete",
+  "protocol": {
+    "seed": 42,
+    "max_fit_seconds": 60000,
+    "folds": [
+      {
+        "fold": 0,
+        "fit": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "calibration": [
+          8
+        ],
+        "validation": [
+          0,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "fold": 1,
+        "fit": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "fold": 2,
+        "fit": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "calibration": [
+          9
+        ],
+        "validation": [
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "notes": "Uniform random sample of fit seconds, full calibration and validation nights. Outer validation covers all 10 nights exactly once. Single fixed inner calibration night per fold; exploratory comparison, not final unbiased model-selection estimate."
+  },
+  "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+  "feature_count": 502,
+  "params": {
+    "blend_type": "fixed_equal_weight_probability_average",
+    "components": [
+      "control_ensemble_hgb_catboost",
+      "bitcn_regularized_temp"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "calibration": [
+        8
+      ],
+      "validation": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "components": [
+        "control_ensemble_hgb_catboost",
+        "bitcn_regularized_temp"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "temperature": 1.0,
+      "threshold": 0.33765180257263316,
+      "calibration_f1": 0.8194197750148017,
+      "calibration_thirds_f1_diagnostic": [
+        0.8183079056865464,
+        0.7729468599033816,
+        0.855595667870036
+      ],
+      "f1": 0.7591740102591082,
+      "precision": 0.7857337326436156,
+      "recall": 0.7343511450381679,
+      "seconds": 102510,
+      "positive_seconds": 3930,
+      "predicted_positive_seconds": 3673,
+      "average_precision": 0.8539673905796082
+    },
+    {
+      "fold": 1,
+      "fit": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        1,
+        4,
+        7
+      ],
+      "components": [
+        "control_ensemble_hgb_catboost",
+        "bitcn_regularized_temp"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "temperature": 1.0,
+      "threshold": 0.2744068990961828,
+      "calibration_f1": 0.8114754098360656,
+      "calibration_thirds_f1_diagnostic": [
+        0.7874015748031497,
+        0.8129032258064516,
+        0.8297213622291022
+      ],
+      "f1": 0.6737935247403788,
+      "precision": 0.5428149606299213,
+      "recall": 0.8880837359098228,
+      "seconds": 84150,
+      "positive_seconds": 1242,
+      "predicted_positive_seconds": 2032,
+      "average_precision": 0.834010205797006
+    },
+    {
+      "fold": 2,
+      "fit": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "calibration": [
+        9
+      ],
+      "validation": [
+        2,
+        5,
+        8
+      ],
+      "components": [
+        "control_ensemble_hgb_catboost",
+        "bitcn_regularized_temp"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "temperature": 1.0,
+      "threshold": 0.33868567240248354,
+      "calibration_f1": 0.8142076502732241,
+      "calibration_thirds_f1_diagnostic": [
+        0.8347107438016529,
+        0.8472222222222222,
+        0.7861271676300579
+      ],
+      "f1": 0.7525588952071487,
+      "precision": 0.67561260210035,
+      "recall": 0.8492849284928493,
+      "seconds": 94860,
+      "positive_seconds": 2727,
+      "predicted_positive_seconds": 3428,
+      "average_precision": 0.8667099155753377
+    }
+  ],
+  "pooled": {
+    "f1": 0.7403710662282762,
+    "precision": 0.6903536625424286,
+    "recall": 0.7982023040891252,
+    "seconds": 281520,
+    "positive_seconds": 7899,
+    "predicted_positive_seconds": 9133,
+    "average_precision": 0.8306037495316926
+  },
+  "per_night": {
+    "0": {
+      "f1": 0.7872140394860545,
+      "precision": 0.7949367088607595,
+      "recall": 0.7796399751707014,
+      "seconds": 24660,
+      "positive_seconds": 1611,
+      "predicted_positive_seconds": 1580,
+      "average_precision": 0.8745993126902519
+    },
+    "1": {
+      "f1": 0.6100966702470462,
+      "precision": 0.45222929936305734,
+      "recall": 0.9372937293729373,
+      "seconds": 28830,
+      "positive_seconds": 303,
+      "predicted_positive_seconds": 628,
+      "average_precision": 0.8317881260108042
+    },
+    "2": {
+      "f1": 0.7242009132420091,
+      "precision": 0.7023914968999114,
+      "recall": 0.7474081055607917,
+      "seconds": 33180,
+      "positive_seconds": 1061,
+      "predicted_positive_seconds": 1129,
+      "average_precision": 0.7798326601925556
+    },
+    "3": {
+      "f1": 0.7197132616487455,
+      "precision": 0.766412213740458,
+      "recall": 0.6783783783783783,
+      "seconds": 22710,
+      "positive_seconds": 740,
+      "predicted_positive_seconds": 655,
+      "average_precision": 0.8272905153058284
+    },
+    "4": {
+      "f1": 0.6476987447698744,
+      "precision": 0.5458392101551481,
+      "recall": 0.7962962962962963,
+      "seconds": 27780,
+      "positive_seconds": 486,
+      "predicted_positive_seconds": 709,
+      "average_precision": 0.7799277806096294
+    },
+    "5": {
+      "f1": 0.8002028397565923,
+      "precision": 0.7353215284249767,
+      "recall": 0.8776418242491657,
+      "seconds": 30960,
+      "positive_seconds": 899,
+      "predicted_positive_seconds": 1073,
+      "average_precision": 0.9237160987880615
+    },
+    "6": {
+      "f1": 0.7330811265237495,
+      "precision": 0.7635726795096323,
+      "recall": 0.7049312853678253,
+      "seconds": 29190,
+      "positive_seconds": 1237,
+      "predicted_positive_seconds": 1142,
+      "average_precision": 0.8370010260552202
+    },
+    "7": {
+      "f1": 0.7526132404181185,
+      "precision": 0.6215827338129496,
+      "recall": 0.9536423841059603,
+      "seconds": 27540,
+      "positive_seconds": 453,
+      "predicted_positive_seconds": 695,
+      "average_precision": 0.9104044633030249
+    },
+    "8": {
+      "f1": 0.7365780230807827,
+      "precision": 0.598694942903752,
+      "recall": 0.9569752281616688,
+      "seconds": 30720,
+      "positive_seconds": 767,
+      "predicted_positive_seconds": 1226,
+      "average_precision": 0.9272552763809977
+    },
+    "9": {
+      "f1": 0.8025078369905956,
+      "precision": 0.8648648648648649,
+      "recall": 0.7485380116959064,
+      "seconds": 25950,
+      "positive_seconds": 342,
+      "predicted_positive_seconds": 296,
+      "average_precision": 0.8693254044951582
+    }
+  },
+  "elapsed_seconds": 2.02,
+  "warnings": [],
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2",
+    "catboost": "1.2.10",
+    "torch": "2.14.1"
+  },
+  "resource": {
+    "cpu_threads": 2,
+    "device": "cpu",
+    "max_rss_bytes_macos": 3054436352
+  },
+  "source_sha256": "851bf180bafc5dcddf63d1edbba66147055d2251b22bc096211a9b550f96e9cd"
+}

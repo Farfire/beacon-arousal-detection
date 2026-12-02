@@ -1,6 +1,12 @@
 # Beacon research findings
 
-**Latest review without a new research finding** — 2026-11-30T00:55:20.312Z · Resumption preflight: located the project at ~/Coding/Beacon Arousal Detection; duration-prior evaluation remains unrun. No new finding.
+**Latest review** — 2026-12-02 · Regularized temporal follow-up: calibration-only temperature scaling did not recover the BiTCN blend’s thresholded F1 or ranking AP; see [results](regularized_temporal/RESULTS.md).
+
+## Regularized BiTCN temperature scaling did not recover champion performance
+
+**Observed on 2 December 2026.** Under unchanged V1 and 60,000 sampled fit targets per fold, a width-32, dropout-0.35 BiTCN trained for seven epochs with unweighted BCE scored standalone pooled F1 **0.65382** (AP **0.67342**). Calibration-only temperature scaling used fitted temperatures **0.914, 0.968, and 1.083**; standalone thresholded F1 remained **0.65382** and AP was **0.67321**. Its fixed 0.5/0.5 blend with the matched local HGB/CatBoost champion reached pooled F1 **0.74037**, precision **0.69035**, recall **0.79820**, AP **0.83060**, compared with champion F1 **0.74729**, precision **0.82273**, recall **0.68452**, AP **0.84631**. The blend improved six of ten nights and fold 0, but regressed folds 1 and 2, especially night 1 (`-0.22428` F1); it was not promoted. All three V1 controls reproduced historical results exactly and the independent audit passed all **281,520** validation seconds and fit-sample hashes. Full predictions and score banks remain local and ignored. [Plan](regularized_temporal/PLAN.md) · [Results](regularized_temporal/RESULTS.md) · [Audit](regularized_temporal/audit.json) · [Experiment branch and code](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-12-02-regularized-temporal).
+
+**Next hypothesis, untested.** Test fit-night-standardized logit blending with fixed blend weight and calibration-only threshold selection, preregistering the exact standardization and blend. Do not select blend settings on outer validation nights or Kaggle scores.
 
 ## Micro-arousal duration and spectral changes
 

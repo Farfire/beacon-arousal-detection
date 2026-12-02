@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-01T00:38:45.225829+00:00",
+  "updated_at": "2026-12-02",
   "reference_branch": "main",
   "entries": [
     {
@@ -3513,6 +3513,90 @@
       "sources": "reports/temporal_multiscale/PLAN.md",
       "outcome": "complete_not_promoted",
       "next_step": "Test shorter-schedule regularized BiTCN/BiGRU with temperature-scaled or logit-space calibration to prevent probability saturation."
+    },
+    {
+      "name": "bitcn_regularized_raw",
+      "branch": "experiment/2026-12-02-regularized-temporal",
+      "commit": "e372753aa0dc24ae3cd526d388e7698a21beac12",
+      "result_file": "reports/regularized_temporal/bitcn_regularized_raw.json",
+      "pooled": {
+        "f1": 0.6538246442552663,
+        "precision": 0.6420551623138883,
+        "recall": 0.666033675148753,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "average_precision": 0.6734246799600015
+      },
+      "fold_f1": [
+        0.6153406656191972,
+        0.6109625668449198,
+        0.7190163934426229
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/regularized_temporal.py",
+      "config": "configs/cv.json",
+      "sources": "reports/regularized_temporal/PLAN.md",
+      "audit": "reports/regularized_temporal/audit.json",
+      "outcome": "complete_not_promoted",
+      "next_step": "No promotion; evaluate only as a control for calibration."
+    },
+    {
+      "name": "bitcn_regularized_temp",
+      "branch": "experiment/2026-12-02-regularized-temporal",
+      "commit": "e372753aa0dc24ae3cd526d388e7698a21beac12",
+      "result_file": "reports/regularized_temporal/bitcn_regularized_temp.json",
+      "pooled": {
+        "f1": 0.6538246442552663,
+        "precision": 0.6420551623138883,
+        "recall": 0.666033675148753,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "average_precision": 0.6732140630884231
+      },
+      "fold_f1": [
+        0.6153406656191972,
+        0.6109625668449198,
+        0.7190163934426229
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/regularized_temporal.py",
+      "config": "configs/cv.json",
+      "sources": "reports/regularized_temporal/PLAN.md",
+      "audit": "reports/regularized_temporal/audit.json",
+      "outcome": "complete_not_promoted",
+      "next_step": "Temperature scaling did not improve F1; no promotion."
+    },
+    {
+      "name": "blend_champ_regularized_temp",
+      "branch": "experiment/2026-12-02-regularized-temporal",
+      "commit": "e372753aa0dc24ae3cd526d388e7698a21beac12",
+      "result_file": "reports/regularized_temporal/blend_champ_regularized_temp.json",
+      "pooled": {
+        "f1": 0.7403710662282762,
+        "precision": 0.6903536625424286,
+        "recall": 0.7982023040891252,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "average_precision": 0.8306037495316926
+      },
+      "fold_f1": [
+        0.7591740102591082,
+        0.6737935247403788,
+        0.7525588952071487
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/regularized_temporal.py",
+      "config": "configs/cv.json",
+      "sources": "reports/regularized_temporal/PLAN.md",
+      "audit": "reports/regularized_temporal/audit.json",
+      "outcome": "complete_not_promoted",
+      "next_step": "No promotion; test preregistered fit-night-standardized logit blending if resumed."
     }
   ],
   "active_ideas": [
@@ -3569,7 +3653,8 @@
     "experiment/2026-11-26-channel-montage": "dbf3fd16915d0b504a638d7a07e33c3716c39767",
     "experiment/2026-11-27-research-recovery": "3b48d4bac00c227c517dc1130eda5b82add6c1eb",
     "experiment/2026-11-27-dino-adaptation": "c4ecba8173019c6cef52af15e23b95cc71158bfa",
-    "experiment/2026-12-01-temporal-multiscale": "4534bef154dc0a3650978fffdf1adbb69c99f514"
+    "experiment/2026-12-01-temporal-multiscale": "4534bef154dc0a3650978fffdf1adbb69c99f514",
+    "experiment/2026-12-02-regularized-temporal": "e372753aa0dc24ae3cd526d388e7698a21beac12"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -3975,6 +4060,36 @@
       },
       "decision": "No promotion; ZERO Kaggle submissions. Standalone BiTCN recovered +0.1766 F1 over prior causal Conv1D (0.6994 vs 0.5228) and all five tree+neural blends exceeded local champion AP (0.8463 -> up to 0.8518), but 25-epoch overfitting saturated probabilities and hurt thresholded F1 (primary 0.7353 vs 0.7473).",
       "next_hypothesis": "Preregister strongly regularized, shorter-schedule BiTCN/BiGRU (6-8 epochs, width 32, dropout 0.35, unweighted/label-smoothed BCE) with calibration-only temperature scaling or standardized logit-space blending."
+    },
+    {
+      "date": "2026-12-02",
+      "completed_at": "2026-12-02T01:16:44+01:00",
+      "branch": "experiment/2026-12-02-regularized-temporal",
+      "commit": "e372753aa0dc24ae3cd526d388e7698a21beac12",
+      "preregistration_commit": "3b7b902",
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "primary": "blend_champ_regularized_temp",
+      "result_count": 3,
+      "trained_fold_models": 6,
+      "matched_controls_reproduced_exact": 3,
+      "audit": "reports/regularized_temporal/audit.json",
+      "report": "reports/regularized_temporal/RESULTS.md",
+      "submissions": 0,
+      "best_unpromoted_candidate": {
+        "name": "blend_champ_regularized_temp",
+        "pooled_f1": 0.7403710662282762,
+        "average_precision": 0.8306037495316926
+      },
+      "live_verification_attempt": {
+        "status": "blocked",
+        "reason": "Browser access host unavailable; no Kaggle CLI; unauthenticated leaderboard HTTP 404 and submissions API HTTP 401 (Unauthenticated).",
+        "last_successful_verification": "2026-11-27",
+        "last_verified_public_f1": 0.745,
+        "values_are_historical": true
+      },
+      "decision": "No promotion; zero submissions. Temperature scaling did not recover the regularized BiTCN blend to local champion F1/AP; independent audit passed all 281520 validation seconds and sampled-fit hashes.",
+      "next_hypothesis": "Preregister fixed-weight logit blending with standardization fit on fit nights only and calibration-only cutoff selection."
     }
   ],
   "maintenance_runs": [
