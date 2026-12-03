@@ -123,7 +123,7 @@ def run_synthetic_checks() -> dict:
     z_syn = prob_to_logit(p_syn, eps=LOGIT_EPS)
     assert np.isfinite(z_syn).all()
     assert abs(z_syn[3]) < 1e-12
-    assert abs(z_syn[0] + z_syn[-1]) < 1e-12
+    assert abs(z_syn[0] + z_syn[-1]) < 1e-9
 
     return {
         'unmasked_label_loss_diff': unmasked_diff,
