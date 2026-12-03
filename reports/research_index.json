@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "reference_branch": "main",
   "entries": [
     {
@@ -3597,6 +3597,202 @@
       "audit": "reports/regularized_temporal/audit.json",
       "outcome": "complete_not_promoted",
       "next_step": "No promotion; test preregistered fit-night-standardized logit blending if resumed."
+    },
+    {
+      "name": "zlogit_hgb_catboost",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "result_file": "reports/logit_blend/zlogit_hgb_catboost.json",
+      "pooled": {
+        "f1": 0.7468196902654868,
+        "precision": 0.8226961157654227,
+        "recall": 0.6837574376503355,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6565,
+        "average_precision": 0.8376754587168123
+      },
+      "fold_f1": [
+        0.7236557589736197,
+        0.7595736281089617,
+        0.7725270324389267
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/logit_blend.py",
+      "config": "configs/cv.json",
+      "sources": "reports/logit_blend/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
+    },
+    {
+      "name": "bitcn_w64_e12_pw",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "result_file": "reports/logit_blend/bitcn_w64_e12_pw.json",
+      "pooled": {
+        "f1": 0.6576267026629035,
+        "precision": 0.6380521490653649,
+        "recall": 0.6784403088998607,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8399,
+        "average_precision": 0.7574105388917861
+      },
+      "fold_f1": [
+        0.6116057721829905,
+        0.6616915422885572,
+        0.701278928136419
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/logit_blend.py",
+      "config": "configs/cv.json",
+      "sources": "reports/logit_blend/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
+    },
+    {
+      "name": "bigru_h48_e12_pw",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "result_file": "reports/logit_blend/bigru_h48_e12_pw.json",
+      "pooled": {
+        "f1": 0.6419991549465806,
+        "precision": 0.6135209967697277,
+        "recall": 0.6732497784529687,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8668,
+        "average_precision": 0.731825333305408
+      },
+      "fold_f1": [
+        0.6241621200311769,
+        0.6536616565398146,
+        0.6530960854092527
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/logit_blend.py",
+      "config": "configs/cv.json",
+      "sources": "reports/logit_blend/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
+    },
+    {
+      "name": "prob_blend_champ_bitcn",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "result_file": "reports/logit_blend/prob_blend_champ_bitcn.json",
+      "pooled": {
+        "f1": 0.7304125359769748,
+        "precision": 0.7381075491209927,
+        "recall": 0.7228763134573997,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7736,
+        "average_precision": 0.8412069069985006
+      },
+      "fold_f1": [
+        0.7102908277404921,
+        0.6791666666666667,
+        0.7921139957056412
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/logit_blend.py",
+      "config": "configs/cv.json",
+      "sources": "reports/logit_blend/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
+    },
+    {
+      "name": "zlogit_blend_champ_bitcn",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "result_file": "reports/logit_blend/zlogit_blend_champ_bitcn.json",
+      "pooled": {
+        "f1": 0.6965174129353234,
+        "precision": 0.6845128957340179,
+        "recall": 0.7089505000632992,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8181,
+        "average_precision": 0.8345087328083527
+      },
+      "fold_f1": [
+        0.658695652173913,
+        0.6775165762507535,
+        0.7450173995571022
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/logit_blend.py",
+      "config": "configs/cv.json",
+      "sources": "reports/logit_blend/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
+    },
+    {
+      "name": "prob_blend_champ_bigru",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "result_file": "reports/logit_blend/prob_blend_champ_bigru.json",
+      "pooled": {
+        "f1": 0.7288078351908139,
+        "precision": 0.7812047494931943,
+        "recall": 0.6829978478288391,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6906,
+        "average_precision": 0.8505509284477781
+      },
+      "fold_f1": [
+        0.7080840619726952,
+        0.6853408029878618,
+        0.7829686575990538
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/logit_blend.py",
+      "config": "configs/cv.json",
+      "sources": "reports/logit_blend/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
+    },
+    {
+      "name": "zlogit_blend_champ_bigru",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "result_file": "reports/logit_blend/zlogit_blend_champ_bigru.json",
+      "pooled": {
+        "f1": 0.6956629338612881,
+        "precision": 0.6803000968054211,
+        "recall": 0.7117356627421193,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8264,
+        "average_precision": 0.8403792515298099
+      },
+      "fold_f1": [
+        0.6774143058381593,
+        0.6865765482552656,
+        0.7177309267404823
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/logit_blend.py",
+      "config": "configs/cv.json",
+      "sources": "reports/logit_blend/PLAN.md",
+      "outcome": "complete_not_promoted",
+      "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
     }
   ],
   "active_ideas": [
@@ -4090,6 +4286,42 @@
       },
       "decision": "No promotion; zero submissions. Temperature scaling did not recover the regularized BiTCN blend to local champion F1/AP; independent audit passed all 281520 validation seconds and sampled-fit hashes.",
       "next_hypothesis": "Preregister fixed-weight logit blending with standardization fit on fit nights only and calibration-only cutoff selection."
+    },
+    {
+      "date": "2026-12-03",
+      "completed_at": "2026-12-03T01:21:08.218942+01:00",
+      "branch": "experiment/2026-12-03-logit-blend",
+      "commit": "967a2e554fc36cea04b1c008a2d419db43c14fbf",
+      "preregistration_commit": "3b302e66a9e61410ed93f382992f7cf1d751fdcd",
+      "implementation_commit": "bdda4042a1a57018cece114676ea87c34de4f339",
+      "protocol_version": "cv_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "primary": "zlogit_blend_champ_bitcn",
+      "result_count": 7,
+      "trained_fold_models": 12,
+      "matched_controls_reproduced_exact": 3,
+      "audit": "reports/logit_blend/audit.json",
+      "report": "reports/logit_blend/RESULTS.md",
+      "submissions": 0,
+      "best_unpromoted_candidate": {
+        "name": "zlogit_hgb_catboost",
+        "pooled_f1": 0.746819949270897,
+        "average_precision": 0.8376750261987784
+      },
+      "best_average_precision_candidate": {
+        "name": "prob_blend_champ_bigru",
+        "pooled_f1": 0.7288078602620087,
+        "average_precision": 0.8505506865269896
+      },
+      "live_verification_attempt": {
+        "status": "blocked",
+        "reason": "Mac screen locked (CGSSessionScreenIsLocked=true); no Kaggle CLI; unauthenticated leaderboard HTTP 404 and submissions API HTTP 401.",
+        "last_successful_verification": "2026-11-27",
+        "last_verified_public_f1": 0.745,
+        "values_are_historical": true
+      },
+      "decision": "No promotion; zero submissions. Fit-night-standardized logit blending regressed every tested pair (including HGB+CatBoost) vs probability blending due to negative-tail vetoing and fit-vs-unseen dispersion shift. Independent audit passed all 281520 validation seconds, exact controls, blends, and synthetic checks.",
+      "next_hypothesis": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; preregister a second-stage temporal model or frozen-proposal candidate verifier on out-of-night fit-fold tree predictions, or recover frozen score banks for the sampled-label duration prior."
     }
   ],
   "maintenance_runs": [

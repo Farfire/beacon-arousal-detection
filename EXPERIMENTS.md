@@ -33,6 +33,7 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 | 27 | [Sampled-label duration prior](approaches/27_duration_prior/README.md) | 2026-11-28 | not run | not submitted | Awaiting frozen score banks |
 | 28 | [Bounded BiTCN and BiGRU on multiscale V1 features](approaches/28_temporal_multiscale/README.md) | 2026-12-01 | 0.7353 (blend_champ_bitcn502; AP 0.8518) | not submitted | Dropped (thresholded F1 below champion; AP improved) |
 | 29 | [Regularized BiTCN with calibration-only temperature scaling](approaches/29_regularized_temporal/README.md) | 2026-12-02 | 0.7404 (champion blend; AP 0.8306) | not submitted | Dropped (below champion F1 and AP) |
+| 30 | [Fit-night-standardized logit blending with moderate-schedule BiTCN/BiGRU](approaches/30_logit_blend/README.md) | 2026-12-03 | 0.6965 (primary z-logit BiTCN; prob BiGRU AP 0.8506) | not submitted | Dropped (regressed all pairs vs probability blending) |
 
 ## Extended research archive
 
@@ -48,3 +49,6 @@ The [extended research archive](https://github.com/Farfire/beacon-arousal-detect
 | External pretraining or externally recalibrated model | Direct transfer failed (approach 24); pretraining untested, rights unchecked | [24](approaches/24_external_pilot/README.md) |
 
 Rule: the Kaggle public score is never used to choose parameters. The authoritative machine-readable registry is [`reports/research_index.json`](reports/research_index.json).
+
+## Completion log
+- **2026-12-03 01:21** — Completed approach 30 (`experiment/2026-12-03-logit-blend`, commit `967a2e5`): fit-night-standardized logit blending with moderate-schedule BiTCN/BiGRU under unchanged V1. All 3 controls matched exact historical F1 (`0.7433`, `0.7417`, `0.7473`), independent audit passed (`reports/logit_blend/audit.json`), and standardized logit blending regressed every tested pair (primary `zlogit_blend_champ_bitcn` F1 `0.6965`, AP `0.8345` vs champion `0.7473`/`0.8463`; `prob_blend_champ_bigru` reached AP `0.8506` / F1 `0.7288`). Dropped; no promotion and zero Kaggle submissions (live Kaggle check blocked behind locked screen).

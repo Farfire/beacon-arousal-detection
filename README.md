@@ -6,7 +6,7 @@ Kaggle: [Beacon Biosignals Arousal Detection Challenge 2026](https://www.kaggle.
 
 ## Approach
 
-Gradient-boosted trees on per-second band-power and amplitude features, with whole-night normalisation, sleep stage and 5/15/30/60-second past and future context, then probability smoothing and a cutoff chosen on a calibration night. Later work adds temporal queues, a U-Net, and DINOv2 adapters on spectrograms. 29 approaches are logged, including many negative results.
+Gradient-boosted trees on per-second band-power and amplitude features, with whole-night normalisation, sleep stage and 5/15/30/60-second past and future context, then probability smoothing and a cutoff chosen on a calibration night. Later work adds temporal queues, a U-Net, and DINOv2 adapters on spectrograms. 30 approaches are logged, including many negative results.
 
 Evaluation rules: whole nights are never split, fitting uses fit nights only, cutoffs use calibration nights only, and pooled F1 is computed over all validated seconds (never an average of fold scores). Local scores reuse the same 10 nights for model selection, so they are development scores, not unbiased test estimates.
 
@@ -22,6 +22,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | **0.74500** | kept, public champion |
 | [29 Regularized BiTCN + temperature scaling](approaches/29_regularized_temporal/README.md) | 0.7404 | not submitted | dropped, below champion |
+| [30 Fit-night-standardized logit blending](approaches/30_logit_blend/README.md) | 0.6965 | not submitted | dropped, below probability blends |
 | [02 Stage + context HGB](approaches/02_references_supervised/README.md) | 0.5801 | 0.60577 | superseded |
 | [01 Random Forest, 72 features](approaches/01_baseline_rf72/README.md) | n/a | 0.16500 | superseded |
 | [27 Sampled-label duration prior](approaches/27_duration_prior/README.md) | not run | not submitted | awaiting frozen score banks |

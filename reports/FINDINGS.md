@@ -1,6 +1,14 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-02 · Regularized temporal follow-up: calibration-only temperature scaling did not recover the BiTCN blend’s thresholded F1 or ranking AP; see [results](regularized_temporal/RESULTS.md).
+**Latest review** — 2026-12-03 · Fit-night-standardized logit blending: regressed every tested pair (including HGB+CatBoost) vs probability blending; see [results](logit_blend/RESULTS.md).
+
+## Fit-night-standardized logit blending regressed every tested pair
+
+**Observed on 3 December 2026.** Under unchanged V1 (`configs/cv.json`, 60,000 sampled fit targets per fold, 2 CPU threads), fit-night-standardized equal-weight logit blending (`0.5 * z_tilde_A + 0.5 * z_tilde_B`, with mean and std computed strictly on fit nights) regressed every tested pair compared to raw probability blending. All three V1 controls reproduced exact historical pooled F1 (`0.74330`, `0.74166`, `0.74729`, AP `0.84631`). On the tree pair alone, `zlogit_hgb_catboost` dropped to F1 **0.74682** and AP **0.83768** (`-0.00864` AP). With 12-epoch class-weighted neural models (dropout 0.25, `pos_weight=neg/pos`), standalone `bitcn_w64_e12_pw` scored F1 **0.65763** (AP **0.75741**) and `bigru_h48_e12_pw` scored F1 **0.64200** (AP **0.73183**). Prespecified primary `zlogit_blend_champ_bitcn` scored F1 **0.69652** (AP **0.83451**, 3/10 nights improved, severe regressions on nights 6 `-0.2768`, 1 `-0.1565`, 8 `-0.1153`) versus matched `prob_blend_champ_bitcn` F1 **0.73041** (AP **0.84121**). Similarly, `zlogit_blend_champ_bigru` scored F1 **0.69566** (AP **0.84038**) versus `prob_blend_champ_bigru` F1 **0.72881** and **AP 0.85055** (`+0.00424` vs champion). Independent audit passed all **281,520** validation seconds, exact controls, blend reconstructions (`<=1e-12`), and synthetic checks. [Plan](logit_blend/PLAN.md) · [Results](logit_blend/RESULTS.md) · [Audit](logit_blend/audit.json) · [Experiment branch and code](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-12-03-logit-blend).
+
+**Failure mechanism.** Two factors combined: (1) under ~2.8% positive prevalence, logit space is dominated by the deep negative tail (`mu ≈ -6` to `-9`), so averaging logits acts like a geometric product rule where a confident negative logit from either model vetoes a positive detection (hurting even HGB+CatBoost AP); (2) neural models have wider logit dispersion in-sample on fit nights than on unseen nights (e.g., fold 1 BiTCN fit `std=3.73` vs calibration `2.20`), so fit-night z-scoring compresses unseen-night neural logits unevenly across folds.
+
+**Next hypothesis, untested.** Pause further 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion. Test a second-stage temporal model or frozen-proposal candidate verifier trained strictly on out-of-night fit-fold tree predictions (avoiding in-sample dispersion shift), or recover the missing continuous score banks for the preregistered sampled-label duration prior.
 
 ## Regularized BiTCN temperature scaling did not recover champion performance
 
