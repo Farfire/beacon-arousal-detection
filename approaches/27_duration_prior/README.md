@@ -4,6 +4,8 @@
 **Result:** pooled development F1 not run · **Kaggle public F1:** not submitted
 **Status:** Preregistered, awaiting frozen score banks
 
+**2026-12-04 scheduled preflight:** Still not run. The available archived queue/U-Net decoder CSVs contain binary decisions, while this plan requires the frozen DINO/temporal continuous scores before hysteresis; the required score banks were not found in the active checkout or retained extended-research artifacts. No substitute was evaluated and no model was trained. Kaggle CLI is absent and unauthenticated leaderboard/submission endpoints returned HTTP 404, so current score, submission history, quota, and reset remain unverified. Resume only after recovering the exact score banks with provenance and authenticated live Kaggle access.
+
 ## What is planned
 Test whether a smooth duration penalty suppresses implausible long alerts on the frozen DINO/temporal blend.
 

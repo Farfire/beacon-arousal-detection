@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-03 · Fit-night-standardized logit blending: regressed every tested pair (including HGB+CatBoost) vs probability blending; see [results](logit_blend/RESULTS.md).
+**Latest review** — 2026-12-04 01:04 CET · Scheduled research preflight; no new finding because required continuous score banks and live Kaggle state were unavailable. See [progress log](../logs/PROGRESS.md#2026-12-04--scheduled-research-preflight) and [approach 27](../approaches/27_duration_prior/README.md).
 
 ## Fit-night-standardized logit blending regressed every tested pair
 
