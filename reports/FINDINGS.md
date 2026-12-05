@@ -1,6 +1,13 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-04 01:04 CET · Scheduled research preflight; no new finding because required continuous score banks and live Kaggle state were unavailable. See [progress log](../logs/PROGRESS.md#2026-12-04--scheduled-research-preflight) and [approach 27](../approaches/27_duration_prior/README.md).
+**Latest review** — 2026-12-05 01:04 CET · MESA arousal-model compatibility review; see [progress log](../logs/PROGRESS.md#2026-12-05--mesa-model-compatibility-preflight).
+
+
+## MESA arousal model requires an unavailable nasal-pressure channel
+
+**Observed on 5 December 2026.** The [authors’ MIT-licensed repository](https://github.com/UEF-SmartSleepLab/slf-arousalscoring/tree/a9ef7e36368b6e030dadb49c4471c8857c490fcc) and its [MESA configuration](https://github.com/UEF-SmartSleepLab/slf-arousalscoring/blob/a9ef7e36368b6e030dadb49c4471c8857c490fcc/config_files/tensorflow_MESA_arousals.yml) specify C4-M1 EEG, chin EMG, and nasal pressure at 64 Hz, with arousal labels at one-second resolution. Beacon documents eight EEG, two EOG, chin EMG and ECG at 250 Hz, without nasal pressure ([README](../README.md)). The three-input configuration therefore cannot be applied as-is. The repository code license does not establish pretrained-weight or MESA-data rights; model availability, training overlap and any alternative EEG-only checkpoint remain unverified. No model or dataset was downloaded, no channel substituted, and no predictive comparison was performed.
+
+**Untested hypothesis.** A separately trained EEG/EMG-only model with compatible arousal annotations could provide complementary predictions, but would need verified data rights, channel mapping, subject independence and a preregistered calibration protocol before evaluation. The [associated paper](https://doi.org/10.1093/sleep/zsag191) motivates this review; it does not establish performance on Beacon.
 
 ## Fit-night-standardized logit blending regressed every tested pair
 

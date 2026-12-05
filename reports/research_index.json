@@ -3793,6 +3793,16 @@
       "sources": "reports/logit_blend/PLAN.md",
       "outcome": "complete_not_promoted",
       "next_step": "Pause 50/50 score-level blending of standalone 502-feature BiTCN/BiGRU with the V1 tree champion; test a second-stage temporal model or frozen-proposal verifier on out-of-night fit-fold tree predictions."
+    },
+    {
+      "name": "mesa_arousal_model_compatibility_2026_12_05",
+      "status": "compatibility_review_no_evaluation",
+      "source": "https://github.com/UEF-SmartSleepLab/slf-arousalscoring/tree/a9ef7e36368b6e030dadb49c4471c8857c490fcc",
+      "source_license": "MIT for code; weights and dataset rights unverified",
+      "access_date": "2026-12-05",
+      "outcome": "Published MESA configuration requires nasal pressure absent from Beacon; no download or evaluation",
+      "next_step": "Check for independently trained EEG/EMG-only alternative and verify rights, label compatibility and cohort independence",
+      "report": "reports/FINDINGS.md#mesa-arousal-model-requires-an-unavailable-nasal-pressure-channel"
     }
   ],
   "active_ideas": [

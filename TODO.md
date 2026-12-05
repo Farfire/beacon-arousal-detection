@@ -53,3 +53,5 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 
 - [ ] Recover the frozen pre-decoder score banks and saved LoRA and band-only control predictions listed in the [November 30 artifact audit](logs/PROGRESS.md#2026-11-30--duration-prior-provenance-audit). Verify provenance and exact no-prior replay on all three controls before running the preregistered duration penalty. The surviving temporal control has binary decisions only.
 - [ ] Before resuming a scored campaign, recover continuous pre-hysteresis DINO/temporal score banks with provenance and establish authenticated live Kaggle access for current leaderboard, submission history, quota and reset verification (2026-12-04 preflight; no candidate evaluated).
+
+- [ ] 2026-12-05 01:04 CET: Investigate an EEG/EMG-only alternative to the [MESA three-input model](reports/FINDINGS.md#mesa-arousal-model-requires-an-unavailable-nasal-pressure-channel); the published configuration requires nasal pressure absent from Beacon. Verify weights/data rights and cohort independence before downloads.
