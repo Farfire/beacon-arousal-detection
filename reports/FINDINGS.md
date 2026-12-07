@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-05 01:04 CET · MESA arousal-model compatibility review; see [progress log](../logs/PROGRESS.md#2026-12-05--mesa-model-compatibility-preflight).
+**Latest review** — 2026-12-07 01:05 CET · frozen-score-bank and Kaggle access preflight; no new finding. See [progress log](../logs/PROGRESS.md#2026-12-07--scheduled-research-preflight).
 
 
 ## MESA arousal model requires an unavailable nasal-pressure channel
