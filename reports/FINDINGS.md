@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-09 01:09 CET · frozen-score-bank and Kaggle access preflight; no new finding. See [progress log](../logs/PROGRESS.md#2026-12-09--scheduled-research-preflight).
+**Latest review** — 2026-12-09 12:48 CET · public-visibility audit; no new finding.
 
 
 ## MESA arousal model requires an unavailable nasal-pressure channel
