@@ -57,3 +57,5 @@ Rule: the Kaggle public score is never used to choose parameters. The authoritat
 
 - 2026-12-05 01:04 CET: Reviewed the MESA arousal model; required nasal pressure is absent from Beacon, so no model was evaluated. [Finding](reports/FINDINGS.md#mesa-arousal-model-requires-an-unavailable-nasal-pressure-channel).
 - **2026-12-07 01:05 CET** — Scheduled preflight rechecked retained artifacts and Kaggle access. The preregistered duration-prior inputs and matching controls remain missing; CUA browser host/native Chrome bridge and web leaderboard access were unavailable, so current score/history/quota/reset could not be verified. No training, scored evaluation, promotion or submission; [progress](logs/PROGRESS.md#2026-12-07--scheduled-research-preflight).
+
+- **2026-12-09 01:09 CET** — Scheduled preflight found the preregistered duration-prior replay still blocked by missing continuous score banks and matching controls. Kaggle leaderboard, account history and quota could not be verified through CUA or the web tool. No training, scored evaluation, promotion or submission; [progress](logs/PROGRESS.md#2026-12-09--scheduled-research-preflight).
