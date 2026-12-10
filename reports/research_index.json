@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-09T01:09:11+01:00",
+  "updated_at": "2026-12-10T01:06:00+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3813,7 +3813,7 @@
       "plan": "reports/duration_prior/PLAN.md",
       "owner": "daily automation",
       "status": "preregistered",
-      "last_artifact_audit": "logs/PROGRESS.md#2026-12-09--scheduled-research-preflight",
+      "last_artifact_audit": "logs/PROGRESS.md#2026-12-10--scheduled-research-preflight",
       "replay_blocker": "Required continuous dino_robust_lora_logits_*.npz and dino_past_numeric_logits_*.npz inputs and matching band-only controls remain absent; surviving queue/U-Net export contains binary decisions."
     }
   ],
@@ -3978,8 +3978,8 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-12-09T01:09:11+01:00",
-    "verification_scope": "Live Chrome at campaign start circa 00:03 Europe/Paris before scheduled continuation",
+    "checked_at": "2026-12-10T01:06:00+01:00",
+    "verification_scope": "Scheduled run attempt on 2026-12-10; no authenticated Kaggle browser state was available",
     "best_public_f1": 0.745,
     "latest_public_f1": 0.65459,
     "rank": 16,
@@ -3990,7 +3990,7 @@
     "quota_notice_is_at_check_not_current_permission": true,
     "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard",
     "status": "blocked",
-    "reason": "CUA browser host unavailable; native Chrome bridge returned cgWindowNotFound; official Kaggle leaderboard URL inaccessible via web tool. Current score, history, quota and reset are unverified.",
+    "reason": "CUA browser host unavailable; native Chrome bridge returned cgWindowNotFound; web tool could not access the official leaderboard. Agent Chrome CDP responded but contained only about:blank, with no authenticated Kaggle state. Current score, history, quota and reset are unverified.",
     "last_successful_verification": "2026-11-27",
     "values_are_historical": true
   },
@@ -4357,6 +4357,28 @@
         "values_are_historical": true
       },
       "decision": "No candidate evaluation, promotion or upload. The preregistered duration-prior replay remains blocked by missing continuous score banks and matching controls.",
+      "next_hypothesis": "Recover the exact score banks and controls, then restore authenticated Kaggle access before any scored campaign or submission."
+    },
+    {
+      "date": "2026-12-10",
+      "completed_at": "2026-12-10T01:06:00+01:00",
+      "status": "preflight_blocked",
+      "branch": null,
+      "commit": null,
+      "protocol_version": "cv_v1 (no evaluation performed)",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "trained_fold_models": 0,
+      "matched_controls_reproduced_exact": 0,
+      "submissions": 0,
+      "report": "logs/PROGRESS.md#2026-12-10--scheduled-research-preflight",
+      "live_verification_attempt": {
+        "status": "blocked",
+        "reason": "CUA browser host unavailable; native Chrome bridge returned cgWindowNotFound; web tool could not access the official leaderboard. Agent Chrome CDP responded but contained only about:blank, with no authenticated Kaggle state.",
+        "last_successful_verification": "2026-11-27",
+        "last_verified_public_f1": 0.745,
+        "values_are_historical": true
+      },
+      "decision": "No candidate evaluation, promotion or upload. The preregistered duration-prior replay remains blocked by missing continuous score banks and matching controls. Restored repository visibility to private.",
       "next_hypothesis": "Recover the exact score banks and controls, then restore authenticated Kaggle access before any scored campaign or submission."
     }
   ],
