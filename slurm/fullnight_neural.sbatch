@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage: sbatch -J NAME slurm/fullnight_neural.sbatch GRID "PROTO:FOLD ..." [NORM]
 #SBATCH -p prod10
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:nvidia_a100_1g.10gb:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=14G
 #SBATCH --time=10:00:00
