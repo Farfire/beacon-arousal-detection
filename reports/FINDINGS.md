@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-10 01:06 CET · scheduled research preflight; no new scientific finding.
+**Latest review** — 2026-12-11 01:05 CET · scheduled research preflight; no new scientific finding. Duration-prior score banks remain absent; CUA, native Chrome, and web access could not verify Kaggle.
 
 
 ## MESA arousal model requires an unavailable nasal-pressure channel
