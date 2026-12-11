@@ -18,7 +18,7 @@ from sklearn.metrics import average_precision_score
 from fullnight_common import neural_inputs, load_y, load_protocol, v1_fit_sample, NIGHTS, NORMS
 
 torch.set_num_threads(2)
-DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
+DEV = 'cuda' if torch.cuda.is_available() else ('mps' if torch.backends.mps.is_available() and os.environ.get('BEACON_CPU') != '1' else 'cpu')
 CHECKPOINTS = (4, 8, 16, 32)
 TOKENS_PER_BATCH = 16384
 
@@ -88,6 +88,7 @@ class UNet(nn.Module):  # 4 down-samplings (x16), skip connections
 
 
 MODELS = dict(gru=BiGRU, tcn=TCN, unet=UNet)
+RUN_MODELS = os.environ.get('BEACON_MODELS', 'gru,tcn,unet').split(',')  # restrict a process to some models
 
 
 @torch.no_grad()
@@ -153,14 +154,17 @@ def train_one(spec, x, y, mask, fold, out):
 
 
 def grid(name, norm):
+    if name.startswith('one:'):  # one:model,norm,L,pw,dropout,seed
+        m, n, L, pw, d, sd = name[4:].split(',')
+        return [dict(norm=n, model=m, L=int(L), pos_weight=pw, dropout=float(d), weight_decay=1e-2, seed=int(sd))]
     base = dict(L=1024, pos_weight='sqrt', dropout=.2, weight_decay=1e-2)
     if name == 'smoke':
         return [dict(base, norm='robust', model=m, seed=0) for m in MODELS]
     if name == 'norm':
-        return [dict(base, norm=n, model=m, seed=s) for n in NORMS for m in MODELS for s in (0, 1)]
+        return [dict(base, norm=n, model=m, seed=s) for n in NORMS for m in RUN_MODELS for s in (0, 1)]
     if name == 'arch':
         return [dict(base, norm=norm, model=m, L=L, pos_weight=pw, dropout=d, seed=s)
-                for m in MODELS for L in (256, 2048) for pw in ('none', 'sqrt') for d in (.1, .3) for s in (0, 1)]
+                for m in RUN_MODELS for L in (256, 2048) for pw in ('none', 'sqrt') for d in (.1, .3) for s in (0, 1)]
     raise ValueError(name)
 
 
@@ -188,7 +192,7 @@ def main():
                    optimizer='AdamW lr 1e-3 OneCycle (10% warm-up), grad-clip 1.0', tokens_per_batch=TOKENS_PER_BATCH,
                    inference='overlapping windows of length L, stride L/2, central half kept; edge-replicated padding',
                    versions=dict(python=platform.python_version(), torch=torch.__version__, numpy=np.__version__,
-                                 cuda=torch.version.cuda, device=torch.cuda.get_device_name() if DEV == 'cuda' else 'cpu'),
+                                 cuda=torch.version.cuda, device=torch.cuda.get_device_name() if DEV == 'cuda' else DEV + ' ' + platform.machine()),
                    source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
         (out / f"{spec['name']}.json").write_text(json.dumps(res, indent=1))
         print(spec['name'], res['runtime_seconds'], res['checkpoints'][-1]['cal_ap'], flush=True)
