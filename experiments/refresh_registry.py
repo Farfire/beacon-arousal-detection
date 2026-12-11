@@ -30,12 +30,10 @@ def main():
    if previous and previous['branch']!=branch:continue
    protocol=d.get('protocol',d.get('cv_config',{}))
    entry={'name':key,'branch':branch,'commit':commit,'result_file':name,'pooled':d['pooled'],'fold_f1':[f['f1'] for f in d['folds']],'protocol_sha256':hashlib.sha256(json.dumps(protocol,sort_keys=True).encode()).hexdigest(),'protocol_version':d.get('params',{}).get('protocol_version',protocol.get('protocol_version','cv_v1')),'status':'complete'}
-   existing[key]=entry;snapshots[key]=d
+   existing[key]={**(previous or {}),**entry};snapshots[key]=d
  index['entries']=sorted(existing.values(),key=lambda d:d['pooled']['f1'],reverse=True)
  index['updated_at']=datetime.now(ZoneInfo('Europe/Paris')).isoformat();index['branch_commits']=commits
- versions=sorted(set(e.get('protocol_version','cv_v1') for e in index['entries']))
- index['champions_by_protocol']={v:next(e for e in index['entries'] if e.get('protocol_version','cv_v1')==v) for v in versions}
- index['local_champion']=index['champions_by_protocol'].get('cv_v1',index['entries'][0])
+ # Champion promotion is a separate explicit decision; preserve approved snapshots.
  index['active_ideas']=[{'branch':b,'status':'running_until_committed_results'} for _,b,_ in trees if b.startswith('experiment/') and not any(e['branch']==b for e in index['entries'])]
  oldpath.write_text(json.dumps(index,indent=2)+'\n')
  pd.DataFrame([{'name':e['name'],'branch':e['branch'],'commit':e['commit'],'f1':e['pooled']['f1'],'precision':e['pooled']['precision'],'recall':e['pooled']['recall'],'seconds':e['pooled']['seconds'],'protocol_version':e.get('protocol_version','cv_v1'),'result_file':e['result_file']} for e in index['entries']]).to_csv(ROOT/'reports/research_comparison.csv',index=False)

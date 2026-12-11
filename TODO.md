@@ -33,7 +33,7 @@ New Kaggle uploads are not used to choose parameters; local validation drives se
 - [ ] Resolve independent labelled-night provenance and arousal labels; DOD-O/RobustSleepNet overlap remains uncertain and PhysioNet2018 labels differ. No external downloads before compatibility gate.
 - [x] Spatial EEG median/spread under unchangedV1: nine fits/six configs, best .749846 with two folds regressing; no promotion, ZERO uploads.
 - [x] Implement/test registry preservation on isolated branch experiment/2026-11-21-registry-preservation (57033d7), preserving approvals and decisions.
-- [ ] Review/integrate registry preservation branch; main executable still unsafe for promotion handling, do not invoke before integration.
+- [x] Review/integrate registry preservation branch (`a593b56`, `57033d7`): integrated into `main` with passing regression test (`tests/test_registry_preservation.py`).
 - [x] Montage-aware five-mastoid-derivation pooling under unchangedV1: nine fits/six results, best fixedblend .750189198; gain too small/below prior leads, no promotion, ZERO uploads.
 - [ ] Auditcompatible localpretrainedencoder rights/channels/sourceoverlap before anydownload/fine-tuning.
 
