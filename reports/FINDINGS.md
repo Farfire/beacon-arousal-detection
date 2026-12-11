@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-11 18:07 CET · friend’s neural ensemble and overnight experiment preflight; no new finding.
+**Latest review** — 2026-12-11 18:10 CET · public-repo rules, MIT license, GitHub protections, and link fixes; no new finding.
 
 
 ## MESA arousal model requires an unavailable nasal-pressure channel
