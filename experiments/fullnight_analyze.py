@@ -98,16 +98,22 @@ def main():
                         continue
                     ch = {f['fold']: select(f, {f'{c}@e{e}': bank[f['fold']][c][e] for c in pool for e in bank[f['fold']][c]}) for f in folds}
                     add(f'selected_{m}_{norm}', ch); sel[(m, norm)] = ch
-            # 3) ensembles of the selected (norm=any) models, then tree + neural blends
-            if all((m, 'any') in sel for m in ('gru', 'tcn', 'unet')):
-                parts = {f['fold']: [sel[(m, 'any')][f['fold']][0] for m in ('gru', 'tcn', 'unet')] for f in folds}
+            # 3) ensembles of the selected models (pool 'any' = original code; pool = stage B normalization = primary)
+            nc = res / 'norm_choice.json'
+            for pool in ['any'] + ([json.loads(nc.read_text())['chosen']] if nc.exists() else []):
+                if not all((m, pool) in sel for m in ('gru', 'tcn', 'unet')):
+                    continue
+                sfx = '' if pool == 'any' else f'_{pool}'
+                parts = {f['fold']: [sel[(m, pool)][f['fold']][0] for m in ('gru', 'tcn', 'unet')] for f in folds}
                 eq = {f['fold']: blend(parts[f['fold']], W3['equal']) for f in folds}
-                add('neural_ens_equal', {f['fold']: (eq[f['fold']], cal_score(f, eq[f['fold']])[0], 'equal') for f in folds})
-                wsel = {f['fold']: select(f, {k: blend(parts[f['fold']], w) for k, w in W3.items()}) for f in folds}
-                add('neural_ens_weighted', wsel)
+                add('neural_ens_equal' + sfx, {f['fold']: (eq[f['fold']], cal_score(f, eq[f['fold']])[0], 'equal') for f in folds})
+                add('neural_ens_weighted' + sfx, {f['fold']: select(f, {k: blend(parts[f['fold']], w) for k, w in W3.items()}) for f in folds})
                 tn = {f['fold']: blend([tree['champion'][f['fold']], eq[f['fold']]], (.5, .5)) for f in folds}
-                add('champion_plus_neural_equal', {f['fold']: (tn[f['fold']], cal_score(f, tn[f['fold']])[0], 'tree .5') for f in folds})
-                add('champion_plus_neural_weighted', {f['fold']: select(f, {f'tree {w}': blend([tree['champion'][f['fold']], eq[f['fold']]], (w, 1 - w)) for w in TREE_W}) for f in folds})
+                add('champion_plus_neural_equal' + sfx, {f['fold']: (tn[f['fold']], cal_score(f, tn[f['fold']])[0], 'tree .5') for f in folds})
+                add('champion_plus_neural_weighted' + sfx, {f['fold']: select(f, {f'tree {w}': blend([tree['champion'][f['fold']], eq[f['fold']]], (w, 1 - w)) for w in TREE_W}) for f in folds})
+                for m in ('gru', 'tcn', 'unet'):  # tree + single neural model, for the "does each model add value" comparison
+                    tm = {f['fold']: blend([tree['champion'][f['fold']], sel[(m, pool)][f['fold']][0]], (.5, .5)) for f in folds}
+                    add(f'champion_plus_{m}{sfx}', {f['fold']: (tm[f['fold']], cal_score(f, tm[f['fold']])[0], 'tree .5') for f in folds})
         summary[proto] = dict(protocol_sha256=sha, folds_with_neural=complete, results=results)
     (outd / 'summary.json').write_text(json.dumps(summary, indent=1))
     for proto, s in summary.items():

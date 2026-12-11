@@ -1,0 +1,38 @@
+{
+ "rule": "max mean calibration F1 over 10 LONO folds x 3 models (stage A config, epoch chosen on calibration)",
+ "table": {
+  "fitscaler": {
+   "mean_cal_f1": 0.7585387020434655,
+   "per_model": {
+    "gru": 0.7622389542277277,
+    "tcn": 0.7573645869185796,
+    "unet": 0.7560125649840895
+   }
+  },
+  "robust": {
+   "mean_cal_f1": 0.7581501662129163,
+   "per_model": {
+    "gru": 0.7563334379792308,
+    "tcn": 0.7631163847492705,
+    "unet": 0.755000675910248
+   }
+  },
+  "zscore": {
+   "mean_cal_f1": 0.7719946340755317,
+   "per_model": {
+    "gru": 0.7656240020726439,
+    "tcn": 0.7851541929635626,
+    "unet": 0.7652057071903888
+   }
+  },
+  "rankgauss": {
+   "mean_cal_f1": 0.7739987202628422,
+   "per_model": {
+    "gru": 0.7662057553775252,
+    "tcn": 0.7842668215585487,
+    "unet": 0.7715235838524526
+   }
+  }
+ },
+ "chosen": "rankgauss"
+}

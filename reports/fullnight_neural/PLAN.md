@@ -50,3 +50,9 @@ BiGRU (2 layers, hidden 64), temporal CNN (dilated residual, width 64, dilations
 ## Reporting and decision rule
 
 Pooled, fold and per-night F1/precision/recall/AP, thresholds, choices, runtimes, versions and seeds; per-second predictions saved locally (git-ignored). Saturation (share of probabilities > 0.99 / < 0.01 on fit, calibration and held-out nights) and fit vs calibration loss at each checkpoint. A candidate counts as an improvement only if it beats the matched champion on pooled F1 under **both** protocols and on most nights. All scores are exploratory development scores. Kaggle: no submission unless that rule holds and RULES.md quota checks pass.
+
+## Addendum 2026-12-11 21:40 CET (after stage A held-out scores, before any stage B score)
+
+Stage A held-out scores were viewed before this addendum, so it is not blind. Stage B rule result: `rankgauss` ([norm_choice.json](norm_choice.json) computed from calibration nights only: mean calibration F1 rankgauss 0.7740, zscore 0.7720, fitscaler 0.7585, robust 0.7582).
+
+Final primary candidate, fixed now: `champion_plus_neural_equal` built from the **rankgauss pool** (stage A L1024 config + the 16 stage B configs; per fold, per model, configuration and epoch chosen on calibration F1), equal-weight neural average, then 0.5/0.5 with the tree champion, threshold on calibration nights. The `any`-normalization pool from the original analysis code is reported alongside as a secondary result. Observed in stage A: choosing normalization per fold on calibration F1 (`any`) was worse on held-out nights than any fixed per-night normalization, which suggests that calibration-F1 selection over many candidates overfits the 1–2 calibration nights.
