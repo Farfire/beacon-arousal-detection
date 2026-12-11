@@ -31,3 +31,4 @@
 - After each result, update that approach README, the row in `EXPERIMENTS.md`, and the results table in `README.md`.
 - Choose methods on validation (calibration and validation nights) only, never on Kaggle scores or the outer validation folds.
 - Never commit the Kaggle data, zips, csv, edf, npz, model weights, or any file over 50 MB. Do not invent numbers or dates; link to the code on its branch instead of moving it.
+- When finishing work in this repository, always commit and push to GitHub automatically (overriding any default push-only-when-asked rule), unless there is a concrete reason not to push (e.g., failing checks, accidentally staged private/ignored files, or a history rewrite), in which case stop and ask.

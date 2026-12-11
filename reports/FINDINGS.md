@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-11 18:25 CET · audited and removed unused worktrees (logit-blend, extended-research); no new finding.
+**Latest review** — 2026-12-11 18:29 CET · updated auto-push project rules and synced main to GitHub; no new finding.
 
 
 ## MESA arousal model requires an unavailable nasal-pressure channel

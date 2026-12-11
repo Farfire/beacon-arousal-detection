@@ -10,6 +10,7 @@ Applies to all experiments and scheduled research. AGENTS.md remains the concise
 - Commit and push executable code, exact configs, aggregate metrics, sources and notes on each idea branch. Do not merge branches automatically.
 - After each completed idea, add a compact result to reports/research_index.json on main: branch, commit, script, settings/result paths, protocol hash, fold/pooled results, outcome and next step. Commit this index update directly on main.
 - Never commit raw signals, labels, feature caches, full prediction files, models, credentials, symlinks into local datasets, or environment folders. Use explicit file staging and inspect the staged list before every push.
+- When finishing work in this repository, always commit and push to GitHub automatically unless there is a concrete reason not to push (e.g., failing tests, sensitive/ignored files in the diff, or a history rewrite), in which case stop and ask.
 
 ## Evaluation
 
