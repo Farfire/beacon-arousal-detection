@@ -69,8 +69,11 @@ def neural_inputs(method, fit_nights):
 def calibrate(y, score):
     """Shared 201-quantile grid, >= rule, max F1 (project convention)."""
     cands = np.unique(np.quantile(score, np.linspace(0, 1, 201)))
-    f = [f1_score(y, score >= t, zero_division=0) for t in cands]
-    return float(cands[int(np.argmax(f))]), float(max(f))
+    order = np.argsort(score, kind='stable'); s = score[order]; cpos = np.concatenate([[0], np.cumsum(y[order])])
+    first = np.searchsorted(s, cands, side='left')  # seconds with score >= t are s[first:]
+    pp = len(s) - first; tp = cpos[-1] - cpos[first]; denom = pp + cpos[-1]
+    f = np.where(denom > 0, 2 * tp / np.maximum(denom, 1), 0.0)  # identical to sklearn f1 with zero_division=0
+    return float(cands[int(np.argmax(f))]), float(f.max())
 
 
 def metrics(y, pred, score=None):
