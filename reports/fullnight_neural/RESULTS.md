@@ -1,0 +1,66 @@
+# Approach 31 results: full-night neural ensemble (2026-12-11/12)
+
+All scores are **exploratory development scores** on the 10 labelled nights, reused across many earlier approaches. They are not hidden-test estimates and are not comparable with Kaggle F1 or the friend's reported 0.86 (unknown metric and test set). [Plan and addendum](PLAN.md) · [Full metrics](summary.json) · [Event analysis LONO](events_lono.json) / [V1](events_v1.json) · Code: `experiments/fullnight_*.py` on this branch.
+
+## Primary result (preregistered in the plan addendum before stage B scores)
+
+`champion_plus_neural_equal_rankgauss`: 0.5 × tree champion + 0.5 × equal average of BiGRU, temporal CNN and 1D U-Net; each neural model's configuration and epoch chosen per fold on calibration F1 among rank-Gauss configurations; threshold on calibration nights (201-quantile grid, `>=`).
+
+| Protocol | Model | F1 | Precision | Recall | AP | Nights improved | Fold thresholds |
+|---|---|---|---|---|---|---|---|
+| V1 | Matched tree champion | 0.7473 | 0.8227 | 0.6845 | 0.8463 | – | 0.614 / 0.577 / 0.563 |
+| V1 | Neural ensemble alone | 0.7505 | 0.8109 | 0.6986 | 0.8422 | – | 0.729 / 0.510 / 0.485 |
+| V1 | **Primary** | **0.7684** | 0.8547 | 0.6979 | **0.8821** | 6/10 | 0.664 / 0.504 / 0.515 |
+| LONO | Matched tree champion | 0.7509 | 0.7493 | 0.7525 | 0.8284 | – | 0.42–0.62 |
+| LONO | Neural ensemble alone | 0.7887 | 0.7796 | 0.7979 | 0.8748 | – | 0.31–0.81 |
+| LONO | **Primary** | **0.7852** | 0.7658 | 0.8055 | **0.8867** | 7/10 | 0.29–0.71 |
+
+V1 matched control reproduces the historical champion exactly (0.747288, AP 0.846310). Per-night F1 change, primary minus champion, nights 0–9: V1 `+.014 −.022 +.077 +.091 −.025 +.022 −.012 +.010 +.020 −.029`; LONO `+.043 −.041 +.086 −.038 +.077 +.029 +.044 +.036 +.016 −.024`. Pooled F1 is computed over all validated seconds (V1 281,520; LONO the same seconds, each night once).
+
+Secondary (not preregistered as primary): the original any-normalization pool `champion_plus_neural_equal` scored V1 0.7599 / LONO **0.7967**; weighted variants were not better than equal weights (V1 0.7653, LONO 0.7838 for the rank-Gauss pool).
+
+## Stage A: normalization (fixed config L=1024, pos_weight √(neg/pos), dropout 0.2, 2 seeds)
+
+| Normalization | Held-out signals used | LONO F1 TCN / GRU / U-Net | V1 F1 TCN / GRU / U-Net | Mean calibration F1 (rule) |
+|---|---|---|---|---|
+| fitscaler | none | 0.732 / 0.691 / 0.700 | 0.633 / 0.681 / 0.647 | 0.7585 |
+| robust (median/IQR) | whole night, label-free | 0.762 / 0.712 / 0.748 | 0.732 / 0.586 / 0.679 | 0.7582 |
+| zscore | whole night, label-free | 0.768 / 0.753 / 0.752 | 0.727 / 0.691 / 0.701 | 0.7720 |
+| rankgauss | whole night, label-free | 0.769 / 0.758 / 0.751 | 0.724 / 0.686 / 0.704 | **0.7740** (chosen) |
+
+Per-night label-free normalization clearly beats a scaler fitted on training nights. Choosing normalization per fold by calibration F1 was worse than any fixed per-night choice (e.g. LONO U-Net 0.727): selection over many candidates overfits 1–2 calibration nights.
+
+## Stage B: context, imbalance, regularization (rank-Gauss, 16 configs × 3 models × 2 seeds × 13 folds)
+
+Best configs by mean LONO calibration F1 (no held-out labels): BiGRU L=256 √-weight dropout 0.1 (0.773), TCN L=256 √-weight dropout 0.1 (0.792), U-Net L=2048 √-weight dropout 0.1 (0.777). √(neg/pos) class weighting and dropout 0.1 were preferred over unweighted BCE and dropout 0.3; context length mattered less than in approach 28. Calibration-selected single models stayed below the ensembles (LONO TCN 0.767, U-Net 0.767, GRU 0.766; V1 0.728 / 0.715 / 0.682).
+
+**Saturation and overfitting (LONO, rank-Gauss, mean over runs):** share of calibration probabilities > 0.99 at epoch 32 was 0.4% (GRU), 1.2% (TCN), 0.0% (U-Net), against near-0/1 saturation in approach 28. Fit vs calibration BCE at epoch 32: GRU 0.025 vs 0.041, TCN 0.018 vs 0.045, U-Net 0.029 vs 0.052; calibration AP still rose from epoch 16 to 32, so the 32-epoch schedule is not obviously too long.
+
+## Event-level errors (annotated event detected if any second is predicted positive)
+
+| Protocol | Model | Events detected | Missed ≤5 s events | False alarms (segments / seconds) |
+|---|---|---|---|---|
+| LONO | Tree champion | 736/868 | 76/190 | 247 / 1,268 |
+| LONO | Primary | 750/868 | 79/190 | 214 / 1,058 |
+| V1 | Tree champion | 703/868 | 96/190 | 170 / 737 |
+| V1 | Primary | 706/868 | 101/190 | 125 / 534 |
+
+The gain comes mostly from fewer false alarms and better coverage of detected events (LONO mean coverage 0.708 → 0.759), not from recovering short events: ≤5 s events remain the main miss.
+
+## Final fit and submission candidate (not uploaded)
+
+Fit nights 0–7, calibration nights 8–9, no refit; neural configs from [final_configs.json](final_configs.json), 5 seeds each, epoch 32 chosen on calibration for all three. Threshold 0.586; calibration F1 0.844 (calibration nights, not held-out). 145,260 rows, 3,784 predicted positive seconds (2.6%). SHA-256 `625359aa7be4a3eeb538efe49e736d10860749c4fe827e34da0ea36c32aa6e31`. [Manifest](final_manifest.json). The CSV stays local and git-ignored. No Kaggle upload: no Kaggle credentials or working browser access in this session, so live quota and reset could not be checked (RULES.md).
+
+## Protocol notes, runtimes and versions
+
+- Neural V1 runs use contiguous sequences with loss only on the exact V1 60,000 sampled fit seconds; LONO neural runs use every fit second while trees keep 60,000. Part of the LONO neural gain may come from that difference.
+- Inference covers every second of each held-out night (windows of length L, stride L/2, central half kept).
+- Compute: HubIA had all 11 GPU slices occupied with multi-hour queues, so with the user's permission everything ran on the MacBook (M1 Pro): TCN/U-Net on MPS (~30 s/run), BiGRU on CPU with 2 threads (~5 min/run; MPS GRU took > 20 min/run). Trees ~70 s/fold, 2 threads. 936 neural runs total (312 stage A, 624 stage B). Data were staged to HubIA HOME (checksummed) but no HubIA job ran.
+- Versions: Python 3.10.11, torch 2.14.1, numpy 2.2.6, scikit-learn 1.7.2, catboost 1.2.10, scipy 1.13.1. Seeds: trees 42+fold; neural 1000×(42+fold)+{0,1}; final 42000+{0..4}.
+
+## Failures and unfinished
+
+- Not done: blending the strongest neural model with the approach 22/23 temporal/U-Net pipeline (its score banks are missing, see FINDINGS 30 Nov).
+- First launch of the TCN/U-Net process passed all folds as one argument (zsh word-splitting) and ran only `v1` fold 9 → IndexError; relaunched, no results affected.
+- The orchestrating agent session ended around 00:30 CET; the grid itself finished at 01:31, but analysis, final fit and records waited until 09:30.
+- 0.86 was not reached or measured on any protocol.

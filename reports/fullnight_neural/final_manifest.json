@@ -1,0 +1,64 @@
+{
+ "candidate": "champion_plus_neural_equal_rankgauss (final fit)",
+ "fold": {
+  "fold": 0,
+  "fit": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "calibration": [
+   8,
+   9
+  ],
+  "validation": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "refit_after_calibration": false,
+ "threshold": 0.5859500393282271,
+ "calibration": {
+  "f1": 0.8444048149799376,
+  "precision": 0.8350970017636684,
+  "recall": 0.8539224526600541,
+  "seconds": 56670,
+  "positive_seconds": 1109,
+  "predicted_positive_seconds": 1134,
+  "average_precision": 0.9306798210609426
+ },
+ "neural": {
+  "gru": {
+   "config": "gru_rankgauss_L256_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8105216228265716
+  },
+  "tcn": {
+   "config": "tcn_rankgauss_L256_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8319215336602764
+  },
+  "unet": {
+   "config": "unet_rankgauss_L2048_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8131966116807846
+  }
+ },
+ "rows": 145260,
+ "predicted_positive_seconds": 3784,
+ "predicted_positive_rate": 0.026049841663224563,
+ "submission_sha256": "625359aa7be4a3eeb538efe49e736d10860749c4fe827e34da0ea36c32aa6e31",
+ "created": "2026-12-12 09:45 CET",
+ "note": "Calibration metrics are not held-out performance. Kaggle upload requires RULES.md checks."
+}
