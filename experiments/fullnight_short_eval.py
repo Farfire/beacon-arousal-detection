@@ -102,7 +102,30 @@ def main():
             result[proto]["variants"][name] = summary
             predictions.to_csv(args.output / f"{proto}_{name}.csv.gz", index=False)
             print(proto, name, summary["pooled"], summary["events"], flush=True)
-    (args.output / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
+    if args.trained:
+        lono = result["lono"]["variants"]
+        weighted, control = lono["short_weight_2x"], lono["cuda_control"]
+        improved_nights = sum(
+            metrics["f1"] > control["per_night"][r]["f1"]
+            for r, metrics in weighted["per_night"].items()
+        )
+        checks = {
+            "higher_pooled_f1_than_both_references": all(
+                v["variants"]["short_weight_2x"]["pooled"]["f1"]
+                > max(v["variants"][name]["pooled"]["f1"] for name in ("candidate_c", "cuda_control"))
+                for v in result.values()
+            ),
+            "at_least_six_lono_nights_improved": improved_nights >= 6,
+            "fewer_lono_short_misses": weighted["events"]["short_missed"] < control["events"]["short_missed"],
+            "no_increase_in_lono_false_alarm_runs": (
+                weighted["events"]["false_alarm_runs"] <= control["events"]["false_alarm_runs"]
+            ),
+        }
+        result["decision"] = dict(consider_final_fit=all(checks.values()), improved_nights=improved_nights, checks=checks)
+    summary = args.output / "summary.json"
+    temporary = summary.with_suffix(".tmp")
+    temporary.write_text(json.dumps(result, indent=2) + "\n")
+    temporary.replace(summary)
 
 
 if __name__ == "__main__":
