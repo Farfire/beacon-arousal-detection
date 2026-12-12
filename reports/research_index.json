@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-11T01:05:00+01:00",
+  "updated_at": "2026-12-12T01:13:28+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3978,7 +3978,7 @@
     "hgb_multiscale_combined_smooth5"
   ],
   "live_verification": {
-    "checked_at": "2026-12-11T01:05:00+01:00",
+    "checked_at": "2026-12-12T01:13:28+01:00",
     "verification_scope": "Scheduled run attempt; authenticated Kaggle score, submission history, quota, and reset could not be verified",
     "best_public_f1": null,
     "latest_public_f1": null,
@@ -3990,8 +3990,9 @@
     "quota_notice_is_at_check_not_current_permission": true,
     "source": "https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026/leaderboard",
     "status": "blocked",
-    "reason": "CUA browser host unavailable; native Chrome accessibility timed out (-10005: timeoutReached); web reader could not access the official competition page. No authenticated Kaggle state was available.",
+    "reason": "kaggle CLI absent; CUA browser access host unavailable; native Chrome accessibility returned -10005: cgWindowNotFound; web reader could not access official leaderboard; direct official leaderboard request returned HTTP 404.",
     "last_successful_verification": "2026-11-27",
+    "last_verified_public_f1": 0.745,
     "values_are_historical": true
   },
   "daily_runs": [
@@ -4402,6 +4403,28 @@
       },
       "decision": "No candidate evaluation, promotion, or upload. Exact continuous duration-prior score banks and matching band-only controls remain absent. Kaggle state is unverified.",
       "next_hypothesis": "Recover the exact score banks and matching controls, then restore authenticated Kaggle access before any scored campaign or submission."
+    },
+    {
+      "date": "2026-12-12",
+      "completed_at": "2026-12-12T01:13:28+01:00",
+      "status": "preflight_blocked_existing_campaign",
+      "branch": null,
+      "commit": null,
+      "protocol_version": "cv_v1 (no evaluation performed)",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "trained_fold_models": 0,
+      "matched_controls_reproduced_exact": 0,
+      "submissions": 0,
+      "report": "logs/PROGRESS.md#2026-12-12--scheduled-research-preflight",
+      "live_verification_attempt": {
+        "status": "blocked",
+        "reason": "kaggle CLI absent; CUA browser access host unavailable; native Chrome accessibility returned -10005: cgWindowNotFound; web reader could not access official leaderboard; direct official leaderboard request returned HTTP 404.",
+        "last_successful_verification": "2026-11-27",
+        "last_verified_public_f1": 0.745,
+        "values_are_historical": true
+      },
+      "decision": "No new evaluation, promotion, or upload. Three pre-existing fullnight_neural LONO processes were still running on local macOS at 01:11 CET on branch experiment/2026-12-11-fullnight-neural, head 47d905d; this run did not overlap or modify that worktree. Repository visibility was restored to private and verified.",
+      "next_hypothesis": "Audit the existing full-night campaign after its processes finish; use HubIA DGX for future heavy compute. Recover the exact continuous duration-prior score banks and matching controls and restore authenticated Kaggle access before scored work or any submission."
     }
   ],
   "maintenance_runs": [
