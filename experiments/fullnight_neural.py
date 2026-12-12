@@ -108,6 +108,17 @@ def bce(y, p):
     return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
 
 
+def short_event_loss_weights(target, multiplier):
+    weights = np.ones(len(target), dtype=np.float32)
+    edges = np.diff(np.pad(target, 1))
+    starts = np.flatnonzero(edges == 1)
+    stops = np.flatnonzero(edges == -1)
+    for start, stop in zip(starts, stops):
+        if stop - start <= 5:
+            weights[start:stop] = multiplier
+    return weights
+
+
 def train_one(spec, x, y, mask, fold, out):
     torch.manual_seed(spec['seed']); rng = np.random.default_rng(spec['seed'])
     L, fit = spec['L'], fold['fit']
@@ -119,8 +130,9 @@ def train_one(spec, x, y, mask, fold, out):
     steps_per_epoch = max(1, tokens // (B * L)); total = steps_per_epoch * CHECKPOINTS[-1]
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=total, pct_start=.1)
     gx = {r: torch.from_numpy(x[r]).to(DEV) for r in fit}
+    short_weight = float(os.environ.get('BEACON_SHORT_WEIGHT', '1'))
     gy = {r: torch.from_numpy(y[r].astype(np.float32)).to(DEV) for r in fit}
-    gm = {r: torch.from_numpy(mask[r].astype(np.float32)).to(DEV) for r in fit}
+    gm = {r: torch.from_numpy(mask[r].astype(np.float32) * short_event_loss_weights(y[r], short_weight)).to(DEV) for r in fit}
     lens = np.array([len(y[r]) for r in fit]); prob = lens / lens.sum()
     lossf = nn.BCEWithLogitsLoss(pos_weight=torch.tensor(pw, device=DEV), reduction='none')
     log, preds, t0, step = [], {}, time.time(), 0
@@ -150,7 +162,7 @@ def train_one(spec, x, y, mask, fold, out):
                             sat_cal_gt99=float((cp > .99).mean()), sat_cal_lt01=float((cp < .01).mean()),
                             sat_heldout_gt99=float((vp > .99).mean()), mean_prob_cal=float(cp.mean()), elapsed=round(time.time() - t0, 1)))
     np.savez_compressed(out / f"{spec['name']}.npz", **{k: v.astype(np.float32) for k, v in preds.items()})
-    return dict(**spec, pos_weight_value=pw, batch_size=B, steps_per_epoch=steps_per_epoch, total_steps=total,
+    return dict(**spec, short_event_loss_weight=short_weight, pos_weight_value=pw, batch_size=B, steps_per_epoch=steps_per_epoch, total_steps=total,
                 params=sum(p.numel() for p in model.parameters()), checkpoints=log, runtime_seconds=round(time.time() - t0, 1))
 
 
