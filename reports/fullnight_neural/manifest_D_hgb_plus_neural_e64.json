@@ -1,0 +1,65 @@
+{
+ "candidate": "D_hgb_plus_neural_e64",
+ "trees": "trees:hgb",
+ "fold": {
+  "fold": 0,
+  "fit": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "calibration": [
+   8,
+   9
+  ],
+  "validation": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "refit_after_calibration": false,
+ "threshold": 0.5496143024051123,
+ "calibration": {
+  "f1": 0.8488631297369594,
+  "precision": 0.8395061728395061,
+  "recall": 0.8584310189359784,
+  "seconds": 56670,
+  "positive_seconds": 1109,
+  "predicted_positive_seconds": 1134,
+  "average_precision": 0.9315306363313376
+ },
+ "neural": {
+  "gru": {
+   "config": "gru_rankgauss_L256_pwsqrt_d0.1_E64",
+   "seeds": 2,
+   "epoch": 64,
+   "cal_f1": 0.8230049041462327
+  },
+  "tcn": {
+   "config": "tcn_rankgauss_L256_pwsqrt_d0.1_E64",
+   "seeds": 2,
+   "epoch": 48,
+   "cal_f1": 0.8390548372715114
+  },
+  "unet": {
+   "config": "unet_rankgauss_L2048_pwsqrt_d0.1_E64",
+   "seeds": 2,
+   "epoch": 48,
+   "cal_f1": 0.8167632634864022
+  }
+ },
+ "rows": 145260,
+ "predicted_positive_seconds": 3793,
+ "predicted_positive_rate": 0.02611179953187388,
+ "submission_sha256": "fd8319b4d34a4b4a8903bdc6d29d7864bcd329cc0e7209b0317451dc80de76df",
+ "created": "2026-12-12 12:44 CET",
+ "note": "Calibration metrics are not held-out performance."
+}

@@ -1,0 +1,65 @@
+{
+ "candidate": "C_neural_only",
+ "trees": null,
+ "fold": {
+  "fold": 0,
+  "fit": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "calibration": [
+   8,
+   9
+  ],
+  "validation": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "refit_after_calibration": false,
+ "threshold": 0.6215311503410358,
+ "calibration": {
+  "f1": 0.8238965670976371,
+  "precision": 0.8148148148148148,
+  "recall": 0.8331830477908025,
+  "seconds": 56670,
+  "positive_seconds": 1109,
+  "predicted_positive_seconds": 1134,
+  "average_precision": 0.9182713243726517
+ },
+ "neural": {
+  "gru": {
+   "config": "gru_rankgauss_L256_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8105216228265716
+  },
+  "tcn": {
+   "config": "tcn_rankgauss_L256_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8319215336602764
+  },
+  "unet": {
+   "config": "unet_rankgauss_L2048_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8131966116807846
+  }
+ },
+ "rows": 145260,
+ "predicted_positive_seconds": 3999,
+ "predicted_positive_rate": 0.027529946303180505,
+ "submission_sha256": "e47d2d63306f80de44a4a6c07fc2d4e488aedbaf6416946ea4b7dacca5dad8c1",
+ "created": "2026-12-12 12:44 CET",
+ "note": "Calibration metrics are not held-out performance."
+}
