@@ -122,7 +122,7 @@ def short_event_loss_weights(target, multiplier):
 def train_one(spec, x, y, mask, fold, out):
     torch.manual_seed(spec['seed']); rng = np.random.default_rng(spec['seed'])
     L, fit = spec['L'], fold['fit']
-    model = MODELS[spec['model']](126, spec['dropout']).to(DEV)
+    model = MODELS[spec['model']](x[fit[0]].shape[1], spec['dropout']).to(DEV)
     ym = np.concatenate([y[r][mask[r]] for r in fit]); neg, pos = (ym == 0).sum(), (ym == 1).sum()
     pw = {'none': 1.0, 'sqrt': float(np.sqrt(neg / pos)), 'full': float(neg / pos)}[spec['pos_weight']]
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=spec['weight_decay'])
