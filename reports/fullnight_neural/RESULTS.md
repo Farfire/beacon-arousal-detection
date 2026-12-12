@@ -83,3 +83,18 @@ Kaggle public F1 of the uploaded final-fit candidate: **0.72714** (public champi
 - **The exact uploaded recipe is weaker locally than the calibration-selected primary under V1** (0.7512 vs 0.7684) but similar under LONO (0.7830 vs 0.7852). Its Kaggle 0.727 sits between.
 - **More seeds and a longer schedule give no consistent gain.** Changes of ±0.02 V1 F1 between 2 and 5 seeds of the same configuration (neural-only 0.7516 → 0.7278) show that V1's single calibration night makes thresholded F1 noisy. Differences below ~0.02 are not reliable on these 10 nights.
 - Compute: MacBook (HubIA fully booked); 195 new neural runs plus 13 tree folds, 10:31–12:16 CET.
+
+## Kaggle candidate set, 12 December 2026 (prepared, upload by Fabian)
+
+Each CSV answers one generalization question. All use the same final fit (nights 0–7 fit, 8–9 calibration, no refit) and the same threshold rule. Local scores are exploratory (`experiments/fullnight_candidates.py`, fixed configs, calibration-only epochs and thresholds); manifests: `manifest_<name>.json`.
+
+| CSV | Question | V1 F1 | LONO F1 | SHA-256 (prefix) |
+|---|---|---|---|---|
+| A uploaded: HGB+CatBoost + neural | (reference, Kaggle 0.72714) | 0.7512 | 0.7830 | `625359aa7be4` |
+| **B** HGB + neural | Does dropping CatBoost generalize better? (HGB alone 0.745 vs HGB+CatBoost 0.655 on Kaggle) | 0.7656 | 0.7872 | `19879e1f7d5b` |
+| **C** neural only | Do the trees help on the test nights at all? | 0.7278 | 0.7870 | `e47d2d63306f` |
+| **D** HGB + 64-epoch neural (2 seeds) | Does longer neural training help on test? | 0.7710 | 0.7926 | `fd8319b4d34a` |
+| **F** HGB+CatBoost on all fit seconds + neural | Does more tree training data help on test? | 0.7754 | 0.7852 | `f7b9e1b311d6` |
+| E HGB alone (public champion recipe) | (reference, Kaggle 0.745) | 0.7433 | 0.7512 | – |
+
+Rule for reading the results: pick the final Kaggle selection by local LONO evidence plus public score together; public differences below ~0.02 are within noise and must not drive threshold or weight tuning.

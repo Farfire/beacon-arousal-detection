@@ -1,0 +1,65 @@
+{
+ "candidate": "B_hgb_plus_neural",
+ "trees": "trees:hgb",
+ "fold": {
+  "fold": 0,
+  "fit": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "calibration": [
+   8,
+   9
+  ],
+  "validation": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "refit_after_calibration": false,
+ "threshold": 0.5802365504314346,
+ "calibration": {
+  "f1": 0.8390548372715114,
+  "precision": 0.8298059964726632,
+  "recall": 0.848512173128945,
+  "seconds": 56670,
+  "positive_seconds": 1109,
+  "predicted_positive_seconds": 1134,
+  "average_precision": 0.9276438448776099
+ },
+ "neural": {
+  "gru": {
+   "config": "gru_rankgauss_L256_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8105216228265716
+  },
+  "tcn": {
+   "config": "tcn_rankgauss_L256_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8319215336602764
+  },
+  "unet": {
+   "config": "unet_rankgauss_L2048_pwsqrt_d0.1",
+   "seeds": 5,
+   "epoch": 32,
+   "cal_f1": 0.8131966116807846
+  }
+ },
+ "rows": 145260,
+ "predicted_positive_seconds": 3770,
+ "predicted_positive_rate": 0.025953462756436733,
+ "submission_sha256": "19879e1f7d5b238df71699baa1377dbda4abbcb2246933968455824f51811c05",
+ "created": "2026-12-12 12:44 CET",
+ "note": "Calibration metrics are not held-out performance."
+}
