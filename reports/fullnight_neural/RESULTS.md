@@ -64,3 +64,22 @@ Fit nights 0–7, calibration nights 8–9, no refit; neural configs from [final
 - First launch of the TCN/U-Net process passed all folds as one argument (zsh word-splitting) and ran only `v1` fold 9 → IndexError; relaunched, no results affected.
 - The orchestrating agent session ended around 00:30 CET; the grid itself finished at 01:31, but analysis, final fit and records waited until 09:30.
 - 0.86 was not reached or measured on any protocol.
+
+## Follow-up checks, 12 December 2026 (after the Kaggle upload)
+
+Kaggle public F1 of the uploaded final-fit candidate: **0.72714** (public champion HGB 0.745; tree ensemble from approach 10 0.65459). Follow-up runs reuse both protocols; configurations are the fixed ones in [final_configs.json](final_configs.json) (chosen from LONO calibration F1), epoch chosen per fold on calibration nights. [followup_summary.json](followup_summary.json) · script `experiments/fullnight_followup.py`.
+
+| Variant (tree + neural, 0.5/0.5 unless noted) | V1 F1 | V1 nights > champion | LONO F1 | LONO nights > champion |
+|---|---|---|---|---|
+| Matched tree champion (60,000 fit seconds) | 0.7473 | – | 0.7509 | – |
+| Tree champion on **all** fit seconds, alone | 0.7403 | 5/10 | 0.7509 | 5/10 |
+| Exact uploaded recipe: fixed configs, 5 seeds, 32 epochs | 0.7512 | 5/10 | 0.7830 | 7/10 |
+| Same, 2 seeds | 0.7506 | 6/10 | 0.7854 | 7/10 |
+| 64-epoch schedule, 2 seeds | 0.7535 | 6/10 | 0.7936 | 7/10 |
+| 5 seeds + all-fit-seconds trees | 0.7754 | 8/10 | 0.7852 | 8/10 |
+| Neural only, equal average, 5 seeds | 0.7278 | 5/10 | 0.7870 | 7/10 |
+
+- **Data budget is not the explanation for the LONO gain:** fitting the trees on every fit second leaves LONO F1 unchanged (0.7509) and lowers V1 (0.7403), consistent with approach 11.
+- **The exact uploaded recipe is weaker locally than the calibration-selected primary under V1** (0.7512 vs 0.7684) but similar under LONO (0.7830 vs 0.7852). Its Kaggle 0.727 sits between.
+- **More seeds and a longer schedule give no consistent gain.** Changes of ±0.02 V1 F1 between 2 and 5 seeds of the same configuration (neural-only 0.7516 → 0.7278) show that V1's single calibration night makes thresholded F1 noisy. Differences below ~0.02 are not reliable on these 10 nights.
+- Compute: MacBook (HubIA fully booked); 195 new neural runs plus 13 tree folds, 10:31–12:16 CET.
