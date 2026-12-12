@@ -4,7 +4,7 @@ Applies to all experiments and scheduled research. AGENTS.md remains the concise
 
 ## GitHub workflow
 
-- Repository: private Farfire/beacon-arousal-detection. Keep it private; never commit private values, credentials, raw data, or personal operational details.
+- Repository: public Farfire/beacon-arousal-detection. Fabian decided it stays public: never change its visibility or this rule. Never commit private values, credentials, raw data, or personal operational details.
 - main holds the stable reference implementation, shared evaluation, documentation and global research registry.
 - New substantial ideas use experiment/YYYY-MM-DD-short-name branches and isolated worktrees. Multiple parameter runs belong in one idea branch, not one branch per setting.
 - Commit and push executable code, exact configs, aggregate metrics, sources and notes on each idea branch. Do not merge branches automatically.

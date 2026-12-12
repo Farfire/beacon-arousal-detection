@@ -27,6 +27,8 @@
 
 ## Repository maintenance
 
+- The GitHub repository is public by Fabian's decision (2026-12-12). Never change its visibility or the visibility rules; keep private values, raw data and credentials out of it.
+
 - A new method gets a new folder `approaches/NN_<name>/README.md` (next number, chronological). Each README covers what was tested, the method, the validation protocol, the score, kept or dropped, and the scripts.
 - After each result, update that approach README, the row in `EXPERIMENTS.md`, and the results table in `README.md`.
 - Choose methods on validation (calibration and validation nights) only, never on Kaggle scores or the outer validation folds.
