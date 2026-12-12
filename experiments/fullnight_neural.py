@@ -19,7 +19,8 @@ from fullnight_common import neural_inputs, load_y, load_protocol, v1_fit_sample
 
 torch.set_num_threads(2)
 DEV = 'cuda' if torch.cuda.is_available() else ('mps' if torch.backends.mps.is_available() and os.environ.get('BEACON_CPU') != '1' else 'cpu')
-CHECKPOINTS = (4, 8, 16, 32)
+CHECKPOINTS = tuple(int(e) for e in os.environ.get('BEACON_EPOCHS', '4,8,16,32').split(','))  # last = schedule length
+SUFFIX = '' if CHECKPOINTS[-1] == 32 else f'_E{CHECKPOINTS[-1]}'
 TOKENS_PER_BATCH = 16384
 
 
@@ -155,8 +156,9 @@ def train_one(spec, x, y, mask, fold, out):
 
 def grid(name, norm):
     if name.startswith('one:'):  # one:model,norm,L,pw,dropout,seed
-        m, n, L, pw, d, sd = name[4:].split(',')
-        return [dict(norm=n, model=m, L=int(L), pos_weight=pw, dropout=float(d), weight_decay=1e-2, seed=int(sd))]
+        m, n, L, pw, d, sd = name[4:].split(',')  # sd may be a seed range like 2-4
+        a, b = (sd.split('-') + [sd])[:2]
+        return [dict(norm=n, model=m, L=int(L), pos_weight=pw, dropout=float(d), weight_decay=1e-2, seed=s) for s in range(int(a), int(b) + 1)]
     base = dict(L=1024, pos_weight='sqrt', dropout=.2, weight_decay=1e-2)
     if name == 'smoke':
         return [dict(base, norm='robust', model=m, seed=0) for m in MODELS]
@@ -181,7 +183,7 @@ def main():
             mask[r] = np.zeros(lengths[r], bool); mask[r][idx[(idx >= offs[i]) & (idx < offs[i + 1])] - offs[i]] = True
     cache = {}
     for spec in grid(gname, norm):
-        spec['name'] = '{model}_{norm}_L{L}_pw{pos_weight}_d{dropout}_s{seed}'.format(**spec)
+        spec['name'] = '{model}_{norm}_L{L}_pw{pos_weight}_d{dropout}'.format(**spec) + SUFFIX + '_s{seed}'.format(**spec)
         spec['seed'] = 1000 * (cfg['seed'] + fold['fold']) + spec['seed']
         if (out / f"{spec['name']}.json").exists():
             continue

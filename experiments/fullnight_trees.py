@@ -57,6 +57,8 @@ def main():
     x = {r: multiscale_combined(r) for r in NIGHTS}; y = {r: load_y(r) for r in NIGHTS}
     X = np.concatenate([x[r] for r in fold['fit']]); Y = np.concatenate([y[r] for r in fold['fit']])
     idx = v1_fit_sample(fold, seed, {r: len(y[r]) for r in NIGHTS})
+    if os.environ.get('BEACON_TREE_ALLFIT') == '1':  # follow-up: every fit second, to match the LONO neural data budget
+        idx = np.arange(len(Y))
     hgb = HistGradientBoostingClassifier(**HGB, random_state=seed); cat = CatBoostClassifier(**CAT, random_seed=seed)
     with threadpool_limits(limits=2):
         cat.fit(X[idx], Y[idx]); hgb.fit(X[idx], Y[idx])
