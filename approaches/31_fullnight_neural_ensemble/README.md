@@ -1,8 +1,8 @@
 # 31 · Full-night neural ensemble (BiGRU + temporal CNN + 1D U-Net) with the tree champion
 
 **Date:** 2026-12-11/12 · **Branch:** [`experiment/2026-12-11-fullnight-neural`](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-12-11-fullnight-neural)
-**Result:** primary `champion_plus_neural_equal_rankgauss` V1 F1 **0.7684** (matched champion 0.7473), LONO F1 **0.7852** (matched 0.7509) · **Kaggle public F1:** not submitted (candidate CSV prepared)
-**Status:** Exploratory; best matched V1 gain so far among feature-based approaches; not promoted until a live Kaggle check
+**Result:** primary `champion_plus_neural_equal_rankgauss` V1 F1 **0.7684** (matched champion 0.7473), LONO F1 **0.7852** (matched 0.7509) · **Kaggle public F1:** 0.72714 (uploaded 2026-12-12; public champion 0.745, matched tree ensemble 0.65459)
+**Status:** Exploratory; best matched local gain among feature-based approaches, but below the public champion on Kaggle
 
 ## What was tested
 A friend's recipe: second-by-second segmentation over whole nights, per-night normalized physiological features, GRU + CNN + U-Net probability averaging, an F1-maximizing threshold, and leave-one-night-out validation.

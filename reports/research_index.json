@@ -3837,7 +3837,7 @@
       "results": "reports/fullnight_neural/RESULTS.md",
       "metrics": "reports/fullnight_neural/summary.json",
       "outcome": "Beats matched tree champion under both protocols; gains from fewer false alarms; short events still missed",
-      "kaggle": "candidate prepared (sha256 625359aa7be4a3eeb538efe49e736d10860749c4fe827e34da0ea36c32aa6e31), not uploaded: no live Kaggle access",
+      "kaggle": "uploaded 2026-12-12 by Fabian: public F1 0.72714 (sha256 625359aa7be4a3eeb538efe49e736d10860749c4fe827e34da0ea36c32aa6e31); public champion remains 0.745",
       "next_step": "Single Kaggle upload after live quota check; short-event verifier; LONO trees on all fit seconds",
       "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out"
     }
