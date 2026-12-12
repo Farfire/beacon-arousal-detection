@@ -59,7 +59,7 @@ Final primary candidate, fixed now: `champion_plus_neural_equal` built from the 
 
 ## Short-arousal loss weighting, 12 December 2026
 
-Candidate C is the neural-only reference. Its exact local replay misses 85 of 190 annotated events lasting at most five seconds under leave-one-night-out (LONO). Short-event misses motivate a binary cross-entropy loss ablation. Event-level diagnostics complement the per-second competition metric, as in [Li et al.](https://doi.org/10.1093/sleep/zsag191). Their model uses different signals and labels.
+Candidate C is the neural-only reference. Its exact local replay misses 85 of 190 annotated events lasting at most five seconds under leave-one-night-out (LONO). Short-event misses motivate a binary cross-entropy loss ablation. Event-level diagnostics complement the per-second competition metric, as in [Pitkänen et al.](https://doi.org/10.1093/sleep/zsag191). Their model uses different signals and labels.
 
 Replace only TCN seeds 0 and 1 in C with fresh A100-trained pairs. Each pair uses the same seed, data, architecture, normalization and 32-epoch schedule. The treatment doubles loss weights on seconds belonging to annotated fit-night events of at most five seconds, applied on top of the original class weighting. The control uses the original weights. Keep the other three TCN seeds and all five GRU and U-Net seeds frozen. V1 retains its exact 60,000 supervised fit seconds. LONO uses all fit seconds. Checkpoints 4/8/16/32 and the final cutoff are selected on calibration nights, as for C.
 
