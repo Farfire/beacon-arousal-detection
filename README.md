@@ -18,7 +18,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [23 Queue + U-Net fusion](approaches/23_channel_montage/README.md) | 0.7841 | not submitted | exploratory |
 | [22 Temporal queue](approaches/22_temporal_queue/README.md) | 0.7763 | not submitted | exploratory |
 | [25 Nested search recovery](approaches/25_research_recovery/README.md) | 0.7738 | not submitted | exploratory |
-| [31 Full-night neural ensemble + tree champion](approaches/31_fullnight_neural_ensemble/README.md) | 0.7684 (LONO 0.7852) | not submitted | exploratory, matched gain |
+| [31 Full-night neural ensemble + tree champion](approaches/31_fullnight_neural_ensemble/README.md) | 0.7684 (LONO 0.7852) | 0.72714 | exploratory; below public champion |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | **0.74500** | kept, public champion |

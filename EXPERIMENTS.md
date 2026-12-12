@@ -34,7 +34,7 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 | 28 | [Bounded BiTCN and BiGRU on multiscale V1 features](approaches/28_temporal_multiscale/README.md) | 2026-12-01 | 0.7353 (blend_champ_bitcn502; AP 0.8518) | not submitted | Dropped (thresholded F1 below champion; AP improved) |
 | 29 | [Regularized BiTCN with calibration-only temperature scaling](approaches/29_regularized_temporal/README.md) | 2026-12-02 | 0.7404 (champion blend; AP 0.8306) | not submitted | Dropped (below champion F1 and AP) |
 | 30 | [Fit-night-standardized logit blending with moderate-schedule BiTCN/BiGRU](approaches/30_logit_blend/README.md) | 2026-12-03 | 0.6965 (primary z-logit BiTCN; prob BiGRU AP 0.8506) | not submitted | Dropped (regressed all pairs vs probability blending) |
-| 31 | [Full-night neural ensemble (BiGRU + TCN + U-Net) with the tree champion](approaches/31_fullnight_neural_ensemble/README.md) | 2026-12-12 | 0.7684 (V1; LONO 0.7852 vs matched 0.7509) | not submitted (candidate prepared) | Exploratory; beats matched champion under both protocols |
+| 31 | [Full-night neural ensemble (BiGRU + TCN + U-Net) with the tree champion](approaches/31_fullnight_neural_ensemble/README.md) | 2026-12-12 | 0.7684 (V1; LONO 0.7852 vs matched 0.7509) | 0.72714 | Exploratory; beats matched champion locally, below public champion 0.745 on Kaggle |
 
 ## Extended research archive
 
