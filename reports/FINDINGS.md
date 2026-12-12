@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** (2026-12-12 12:56 CET). Recorded the public candidate scores and reproduced the neural-only short-event baseline.
+**Latest review** (2026-12-12 19:20 CET). Completed the short-event loss ablation, matched neural schedule replay and individual-error audit.
 
 
 ## Full-night neural ensemble improves the matched tree champion under V1 and leave-one-night-out
@@ -22,6 +22,10 @@
 **Observed 12 December 2026.** Fabian's completed submissions show public F1 of C (neural only) **0.75953**, F (all-fit HGB + CatBoost blended with neural) **0.73846**, D (HGB + longer-schedule neural, two seeds) **0.73153**, B (HGB + the C neural models) **0.71986** and original A (HGB + CatBoost + the C neural models) **0.72714**. The standalone HGB reference scored **0.74500**. C improved by **0.01453** over standalone HGB. It also improved by **0.03967** and **0.03239** over B and A respectively, comparisons that reused C's neural scores and recalibrated each mixture on the same two calibration nights. Removing CatBoost from A to get B lowered public F1 by **0.00728**. This points to a problem with the tested tree blends and their calibration. The public scores alone cannot identify the cause, quantify uncertainty by night, or establish the private ranking. D changes training schedule and seed count together.
 
 C's whole-night development F1 was **0.72776** under V1 and **0.78703** under LONO, with 83/190 and 85/190 short events missed respectively. A miss means zero annotated seconds were detected. V1 ranked C last among the new variants, and LONO ranked D ahead of C. Keep both protocols for local testing and measure short-event misses alongside pooled F1 and false alarms. C is the public reference and standalone HGB is the backup. [Results](fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f) · [Preregistered paired TCN loss ablation](https://github.com/Farfire/beacon-arousal-detection/blob/72ba8aa/reports/fullnight_neural/PLAN.md#short-arousal-loss-weighting-12-december-2026).
+
+### Short-event weighting trades recall for false alarms
+
+**Observed 12 December 2026.** The paired A100 TCN ablation reduced LONO short misses from 90 to 82 and increased unmatched predicted runs from 174 to 179. V1 F1 declined (0.72745 to 0.72474), and LONO F1 improved (0.77989 to 0.78503) while staying below C (0.78703). The preregistered checks failed. In the neural-only replay, the longer schedule at fixed seeds also moved in opposite directions between protocols. C missed 85 of 190 short events versus 45 of 678 longer events. Forty-four short misses peaked below half of their own calibration cutoff. Many misses require better discrimination, and the 741 negative seconds inside predicted runs overlapping a real event motivate examining boundary error. Sensor noise remains a hypothesis. [Results](fullnight_neural/RESULTS.md#short-event-weighting-and-matched-neural-only-replays) · [Next test](https://github.com/Farfire/beacon-arousal-detection/blob/4256252/reports/fullnight_neural/PLAN.md#tcn-input-and-schedule-comparisons-12-december-2026).
 
 ## MESA arousal model requires an unavailable nasal-pressure channel
 

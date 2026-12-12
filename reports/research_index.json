@@ -3838,9 +3838,19 @@
       "metrics": "reports/fullnight_neural/summary.json",
       "outcome": "Beats matched tree champion under both protocols; gains from fewer false alarms; short events still missed",
       "kaggle": "Fabian\u2019s screenshot: C neural only 0.75953 (public reference), F 0.73846, D 0.73153, A 0.72714, B 0.71986. Standalone HGB 0.74500.",
-      "next_step": "Short-event weighted TCN with matched A100 control (Slurm 13606, experiment/2026-12-12-short-arousal-weighting, 24b87cf).",
+      "next_step": "Paired fresh TCN seeds, input reduction, spike suppression and longer schedule. Slurm 13617, experiment/2026-12-12-short-arousal-weighting, 4256252.",
       "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out",
-      "kaggle_candidate_results": "reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f"
+      "kaggle_candidate_results": "reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f",
+      "short_event_followup": {
+        "branch": "experiment/2026-12-12-short-arousal-weighting",
+        "trainer_commit": "24b87cf",
+        "evaluator_commit": "72ba8aa",
+        "job": 13606,
+        "metrics": "reports/fullnight_neural/short_event_summary.json",
+        "replay_metrics": "reports/fullnight_neural/neural_schedule_replay.json",
+        "outcome": "Short-event weighting failed the promotion checks. C remains the public reference.",
+        "report": "reports/fullnight_neural/RESULTS.md#short-event-weighting-and-matched-neural-only-replays"
+      }
     }
   ],
   "active_ideas": [

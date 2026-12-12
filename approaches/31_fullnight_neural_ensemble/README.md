@@ -16,6 +16,8 @@ Two protocols, reported separately: unchanged V1 (`configs/cv.json`; neural loss
 ## Score and decision
 Primary beats the matched champion under both protocols: V1 +0.021 pooled F1 (6/10 nights), LONO +0.034 (7/10 nights); AP 0.882 / 0.887 vs 0.846 / 0.828. Gains come from fewer false alarms; short (≤5 s) events are still missed. Details: [RESULTS](../../reports/fullnight_neural/RESULTS.md). Fabian uploaded the final-fit candidates (fit nights 0–7, calibration 8–9). C scored 0.75953, ahead of standalone HGB (0.74500) and all four tested tree blends. See the [public comparison](../../reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f).
 
+Paired A100 follow-up recovered short events at the cost of more false alarms. It failed the preregistered checks and was dropped. Fixed-seed 64-epoch neural-only replay improved V1 and reduced LONO F1. [Matched follow-ups](../../reports/fullnight_neural/RESULTS.md#short-event-weighting-and-matched-neural-only-replays).
+
 ## Scripts and results
 - `experiments/fullnight_common.py`, `fullnight_neural.py`, `fullnight_trees.py`, `fullnight_analyze.py`, `fullnight_events.py`, `fullnight_pick_norm.py`, `fullnight_final.py` (on branch)
 - [Plan](../../reports/fullnight_neural/PLAN.md) · [Results](../../reports/fullnight_neural/RESULTS.md) · [summary.json](../../reports/fullnight_neural/summary.json)
