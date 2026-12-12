@@ -18,6 +18,8 @@ Primary beats the matched champion under both protocols: V1 +0.021 pooled F1 (6/
 
 Paired A100 follow-up recovered short events at the cost of more false alarms. It failed the preregistered checks and was dropped. Fixed-seed 64-epoch neural-only replay improved V1 and reduced LONO F1. [Matched follow-ups](../../reports/fullnight_neural/RESULTS.md#short-event-weighting-and-matched-neural-only-replays).
 
+The standalone temporal CNN missed fewer short events (75 versus C's 85 under LONO) while producing 127 more false-alarm runs. The rule-based short-event gates preserved C's original detections and did not improve pooled F1. [Replay results](../../reports/fullnight_neural/RESULTS.md#individual-architectures-and-short-event-routing).
+
 ## Scripts and results
 - `experiments/fullnight_common.py`, `fullnight_neural.py`, `fullnight_trees.py`, `fullnight_analyze.py`, `fullnight_events.py`, `fullnight_pick_norm.py`, `fullnight_final.py` (on branch)
 - [Plan](../../reports/fullnight_neural/PLAN.md) · [Results](../../reports/fullnight_neural/RESULTS.md) · [summary.json](../../reports/fullnight_neural/summary.json)

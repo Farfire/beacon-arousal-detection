@@ -125,3 +125,17 @@ The exact C replay confirmed the saved pooled F1 under both protocols. Under LON
 **Individual errors.** Under LONO, C missed **85/190** short events versus **45/678** longer events. Of the 85 short misses, 11 peaked within 0.05 of their night-specific cutoff and 44 peaked below half the cutoff. Two illustrative event peaks were 0.512 against 0.520 and 0.087 against 0.730. C also overpredicted 741 negative seconds within runs that overlapped an annotated event, alongside 190 entirely unmatched predicted runs. This supports investigating score discrimination and event boundaries before changing a global cutoff. It does not identify sensor noise as the cause. Per-second scores and the example plot are local artifacts.
 
 **Next trial.** [Frozen paired input and training schedule plan](https://github.com/Farfire/beacon-arousal-detection/blob/4256252/reports/fullnight_neural/PLAN.md#tcn-input-and-schedule-comparisons-12-december-2026). HubIA Slurm 13617 accepted the 104-fit run. The separate Colab notebook could not allocate a T4 because the account was at its concurrent-session limit. No results or submissions from the new trial yet.
+
+## Individual architectures and short-event routing
+
+**Standalone replay.** For each model family, average the same five seeds used in C and select the checkpoint and cutoff on calibration nights. Match whole-night V1 and LONO splits. No model was retrained for this replay. The pooled F1 in V1 / LONO was BiGRU **0.68032 / 0.74568**, temporal CNN **0.72889 / 0.77329**, and 1D U-Net **0.71592 / 0.76392**. C scored **0.72776 / 0.78703**. The CNN caught ten additional short events in LONO (75 misses versus 85 for C) while producing 317 unmatched predicted runs versus 190 for C. No architecture-only candidate was promoted.
+
+**Duration-gated rescue.** Keep every baseline positive second and exclude any proposal touching an existing detection. Compare 3–5-second proposals from an ensemble cutoff at half the selected threshold, proposals from the union of single-family scores above half their respective cutoffs, and a fixed three-second window around a sufficiently strong CNN peak. Score each proposal by the average across its seconds of the median of the three per-family probabilities relative to their calibration cutoffs. The acceptance cutoff is chosen on calibration nights only and can reject all extra windows. The overlap ceiling among C's 85 short LONO misses was **24**, **24**, and **35** respectively, before false alarms or missed seconds were considered.
+
+- Ensemble proposals: LONO **0.78539**, 82 short misses, 204 false-alarm runs. V1 reproduced C.
+- Independent-family proposals: LONO **0.78337**, 80 short misses, 215 false-alarm runs. V1 reproduced C.
+- CNN peak proposals: LONO **0.78632**, 83 short misses, 204 false-alarm runs. V1 **0.72590**.
+
+None improved pooled F1. The audit verified that all original C positive seconds were retained. All figures are exploratory. [Full metrics](duration_gate_summary.json) · [Replay code](https://github.com/Farfire/beacon-arousal-detection/blob/9a39e95/experiments/fullnight_duration_gate.py).
+
+**Learned verifier pending.** Queued Slurm job 13619 to train a separate shallow decision tree on short arousals on the fit nights. It will rank the same fixed CNN proposals using local amplitude and band-power features. The ongoing neural input trial is job 13617. [Specialist plan](https://github.com/Farfire/beacon-arousal-detection/blob/9a39e95/reports/fullnight_neural/PLAN.md#short-event-specialist-12-december-2026).

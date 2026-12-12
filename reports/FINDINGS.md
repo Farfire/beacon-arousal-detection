@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** (2026-12-12 19:20 CET). Completed the short-event loss ablation, matched neural schedule replay and individual-error audit.
+**Latest review** (2026-12-12 19:29 CET). Evaluated the three neural architectures individually and replayed three short-event gates.
 
 
 ## Full-night neural ensemble improves the matched tree champion under V1 and leave-one-night-out
@@ -26,6 +26,10 @@ C's whole-night development F1 was **0.72776** under V1 and **0.78703** under LO
 ### Short-event weighting trades recall for false alarms
 
 **Observed 12 December 2026.** The paired A100 TCN ablation reduced LONO short misses from 90 to 82 and increased unmatched predicted runs from 174 to 179. V1 F1 declined (0.72745 to 0.72474), and LONO F1 improved (0.77989 to 0.78503) while staying below C (0.78703). The preregistered checks failed. In the neural-only replay, the longer schedule at fixed seeds also moved in opposite directions between protocols. C missed 85 of 190 short events versus 45 of 678 longer events. Forty-four short misses peaked below half of their own calibration cutoff. Many misses require better discrimination, and the 741 negative seconds inside predicted runs overlapping a real event motivate examining boundary error. Sensor noise remains a hypothesis. [Results](fullnight_neural/RESULTS.md#short-event-weighting-and-matched-neural-only-replays) · [Next test](https://github.com/Farfire/beacon-arousal-detection/blob/4256252/reports/fullnight_neural/PLAN.md#tcn-input-and-schedule-comparisons-12-december-2026).
+
+### Temporal CNN detects more short arousals while the ensemble retains better pooled F1
+
+**Observed 12 December 2026.** Under LONO the standalone CNN missed 75 short events (C missed 85), while its false-alarm runs increased from 190 to 317 and F1 fell from 0.78703 to 0.77329. BiGRU and U-Net also scored below C under LONO. Preserving C's existing detections and adding short windows selected using calibration-only neural agreement recovered up to five short events but failed to raise F1. CNN peak windows overlapped 35 of C's 85 misses before acceptance, making them suitable for a separate, fit-night-trained verifier while leaving many misses out of reach. [Results](fullnight_neural/RESULTS.md#individual-architectures-and-short-event-routing) · [Specialist plan](https://github.com/Farfire/beacon-arousal-detection/blob/9a39e95/reports/fullnight_neural/PLAN.md#short-event-specialist-12-december-2026).
 
 ## MESA arousal model requires an unavailable nasal-pressure channel
 
