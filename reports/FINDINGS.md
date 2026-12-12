@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-12 01:13 CET · scheduled preflight found the existing full-night neural campaign still running, restored GitHub visibility to private, and could not verify Kaggle; no new scientific finding.
+**Latest review** (2026-12-12 12:56 CET). Recorded the public candidate scores and reproduced the neural-only short-event baseline.
 
 
 ## Full-night neural ensemble improves the matched tree champion under V1 and leave-one-night-out
@@ -16,6 +16,12 @@
 **Kaggle result, 12 December 2026.** Fabian uploaded the final-fit candidate (SHA-256 `625359aa…`): public F1 **0.72714**. That is below the public champion `hgb_multiscale_combined_smooth5` (**0.745**) but well above the tree-only HGB + CatBoost ensemble that is this approach's matched local baseline (**0.65459**, approach 10). So the neural blend recovered most of the local-to-Kaggle drop of the tree ensemble, but its local gains (+0.021 V1, +0.034 LONO) did not carry over to a public gain over the HGB-only champion. The public score uses only part of the hidden test nights and one upload, so the gap is uncertain. Do not tune on it. [Submission log](../logs/submissions.jsonl).
 
 **Follow-up checks, 12 December 2026.** (1) Fitting the trees on every fit second left LONO F1 unchanged (0.7509) and lowered V1 (0.7403), so the LONO neural gain is not a training-data-budget artifact. (2) The exact uploaded recipe scored V1 0.7512 / LONO 0.7830 locally, below the calibration-selected primary under V1. (3) Five seeds instead of two and a 64-epoch schedule gave no consistent gain; the same configuration moved by up to 0.02 V1 F1 between seed sets, so V1 differences below about 0.02 are noise from its single calibration night. **Practical rule:** treat local gains under 0.02 as unproven, and prefer LONO (two calibration nights, ten held-out nights) for decisions. [Follow-up results](fullnight_neural/RESULTS.md#follow-up-checks-12-december-2026-after-the-kaggle-upload).
+
+### Neural-only candidate C leads the public submissions
+
+**Observed 12 December 2026.** Fabian's completed submissions show public F1 of C (neural only) **0.75953**, F (all-fit HGB + CatBoost blended with neural) **0.73846**, D (HGB + longer-schedule neural, two seeds) **0.73153**, B (HGB + the C neural models) **0.71986** and original A (HGB + CatBoost + the C neural models) **0.72714**. The standalone HGB reference scored **0.74500**. C improved by **0.01453** over standalone HGB. It also improved by **0.03967** and **0.03239** over B and A respectively, comparisons that reused C's neural scores and recalibrated each mixture on the same two calibration nights. Removing CatBoost from A to get B lowered public F1 by **0.00728**. This points to a problem with the tested tree blends and their calibration. The public scores alone cannot identify the cause, quantify uncertainty by night, or establish the private ranking. D changes training schedule and seed count together.
+
+C's whole-night development F1 was **0.72776** under V1 and **0.78703** under LONO, with 83/190 and 85/190 short events missed respectively. A miss means zero annotated seconds were detected. V1 ranked C last among the new variants, and LONO ranked D ahead of C. Keep both protocols for local testing and measure short-event misses alongside pooled F1 and false alarms. C is the public reference and standalone HGB is the backup. [Results](fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f) · [Preregistered paired TCN loss ablation](https://github.com/Farfire/beacon-arousal-detection/blob/72ba8aa/reports/fullnight_neural/PLAN.md#short-arousal-loss-weighting-12-december-2026).
 
 ## MESA arousal model requires an unavailable nasal-pressure channel
 

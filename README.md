@@ -2,7 +2,7 @@
 
 Kaggle: [Beacon Biosignals Arousal Detection Challenge 2026](https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026). Label every second of a full-night sleep recording as arousal (a brief shift towards wakefulness) or not. Data: 15 nights of 12-channel polysomnography at 250 Hz (8 EEG, 2 EOG, chin EMG, ECG) with expert sleep stages; 10 nights are labelled, 5 are the hidden test. Score: F1 of the arousal class over all seconds. Arousals are about 3% of seconds, so predicting "no arousal" scores 0.
 
-**Best verified Kaggle public F1: 0.74500** (multiscale HGB, rank 6 when submitted, rank 15 on 2026-11-25). Best local development F1: **0.7987** (not submitted).
+**Best observed Kaggle public F1: 0.75953** (neural-only candidate C, 12 December 2026). Best local development F1: **0.7987** (not submitted).
 
 ## Approach
 
@@ -18,10 +18,10 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [23 Queue + U-Net fusion](approaches/23_channel_montage/README.md) | 0.7841 | not submitted | exploratory |
 | [22 Temporal queue](approaches/22_temporal_queue/README.md) | 0.7763 | not submitted | exploratory |
 | [25 Nested search recovery](approaches/25_research_recovery/README.md) | 0.7738 | not submitted | exploratory |
-| [31 Full-night neural ensemble + tree champion](approaches/31_fullnight_neural_ensemble/README.md) | 0.7684 (LONO 0.7852) | 0.72714 | exploratory; below public champion |
+| [31 Full-night neural ensemble + tree champion](approaches/31_fullnight_neural_ensemble/README.md) | C: 0.72776 (LONO 0.78703) | **0.75953** | C is the public reference |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
-| [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | **0.74500** | kept, public champion |
+| [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |
 | [29 Regularized BiTCN + temperature scaling](approaches/29_regularized_temporal/README.md) | 0.7404 | not submitted | dropped, below champion |
 | [30 Fit-night-standardized logit blending](approaches/30_logit_blend/README.md) | 0.6965 | not submitted | dropped, below probability blends |
 | [02 Stage + context HGB](approaches/02_references_supervised/README.md) | 0.5801 | 0.60577 | superseded |

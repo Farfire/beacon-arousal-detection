@@ -98,3 +98,20 @@ Each CSV answers one generalization question. All use the same final fit (nights
 | E HGB alone (public champion recipe) | (reference, Kaggle 0.745) | 0.7433 | 0.7512 | – |
 
 Rule for reading the results: pick the final Kaggle selection by local LONO evidence plus public score together; public differences below ~0.02 are within noise and must not drive threshold or weight tuning.
+
+## Public Kaggle results for candidates B, C, D and F
+
+Fabian's screenshot shows four completed manual submissions. The public scores and local replay below refer to separate evaluations.
+
+| Candidate | Public F1 | V1 F1 | LONO F1 | Predicted positive seconds across all test nights |
+|---|---:|---:|---:|---:|
+| C, neural only | **0.75953** | 0.72776 | 0.78703 | 3,999 |
+| Standalone multiscale HGB | 0.74500 | 0.74330 | 0.75124 | |
+| F, neural + all-fit HGB/CatBoost | 0.73846 | 0.77538 | 0.78525 | 3,756 |
+| D, two-seed longer-schedule neural + HGB | 0.73153 | 0.77097 | 0.79261 | 3,793 |
+| A, neural + HGB/CatBoost | 0.72714 | 0.75120 | 0.78305 | 3,784 |
+| B, neural + HGB | 0.71986 | 0.76557 | 0.78723 | 3,770 |
+
+C averages five seeds per architecture and gives equal weight to the BiGRU, dilated temporal convolutional network and 1D U-Net. All three used the epoch-32 checkpoint for the submitted file. Fit nights were 0–7, with checkpoint and cutoff selection on nights 8–9. A, B and F reused C's neural score bank, with a separate calibration cutoff per recipe. D also changed seed count, so B vs D cannot isolate training duration. The positive counts are over all five test nights and cannot establish precision or recall on the public subset. Rank, private scores, submission timestamps and quota were not verified in the screenshot.
+
+The exact C replay confirmed the saved pooled F1 under both protocols. Under LONO it missed 85 of 190 annotated events of at most five seconds and produced 190 predicted runs with no overlap with an annotated event. Under V1 it missed 83 of 190 and produced 253 such runs. This motivates the [paired TCN loss ablation](https://github.com/Farfire/beacon-arousal-detection/blob/72ba8aa/reports/fullnight_neural/PLAN.md#short-arousal-loss-weighting-12-december-2026). C and standalone HGB are the public references. Public F1 was not used for any cutoff or weight fitting.

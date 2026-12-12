@@ -3837,9 +3837,10 @@
       "results": "reports/fullnight_neural/RESULTS.md",
       "metrics": "reports/fullnight_neural/summary.json",
       "outcome": "Beats matched tree champion under both protocols; gains from fewer false alarms; short events still missed",
-      "kaggle": "uploaded 2026-12-12 by Fabian: public F1 0.72714 (sha256 625359aa7be4a3eeb538efe49e736d10860749c4fe827e34da0ea36c32aa6e31); public champion remains 0.745",
-      "next_step": "Single Kaggle upload after live quota check; short-event verifier; LONO trees on all fit seconds",
-      "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out"
+      "kaggle": "Fabian\u2019s screenshot: C neural only 0.75953 (public reference), F 0.73846, D 0.73153, A 0.72714, B 0.71986. Standalone HGB 0.74500.",
+      "next_step": "Short-event weighted TCN with matched A100 control (Slurm 13606, experiment/2026-12-12-short-arousal-weighting, 24b87cf).",
+      "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out",
+      "kaggle_candidate_results": "reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f"
     }
   ],
   "active_ideas": [
@@ -3855,20 +3856,23 @@
     }
   ],
   "public_champion": {
-    "verified_at": "2026-11-15T10:46:27.939223+01:00",
+    "observed_at": "2026-12-12T12:56:21+01:00",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
-    "filename": "submission_multiscale_7433.csv",
-    "sha256": "e34d30dcaf02db0a5c535bce9287b6e273a3a0b64588e8cbe59f430b76479085",
-    "model": "hgb_multiscale_combined_smooth5",
-    "local_development_f1": 0.7432950191570882,
-    "public_f1": 0.745,
-    "rank_at_check": 6,
-    "team_display_name": "FARFIRE",
-    "status": "Success",
-    "quota_before_submit": 5,
-    "quota_reset_notice": "in14hours as displayed",
-    "branch": "experiment/2026-11-14-multiscale",
-    "commit": "8b6f547"
+    "filename": "submission_C_neural_only.csv",
+    "sha256": "e47d2d63306f80de44a4a6c07fc2d4e488aedbaf6416946ea4b7dacca5dad8c1",
+    "model": "C_neural_only",
+    "local_development_f1": {
+      "v1": 0.7277645816838216,
+      "lono_v1": 0.7870305870432525
+    },
+    "public_f1": 0.75953,
+    "status": "Complete",
+    "uploaded_by": "Fabian (manual upload)",
+    "source": "User-provided Kaggle submissions screenshot",
+    "quota_before_submit": null,
+    "quota_reset_notice": null,
+    "branch": "experiment/2026-12-11-fullnight-neural",
+    "commit": "b5af0ef"
   },
   "note": "Main indexes branch results without merging experiment code. Local F1 and public F1 use different data.",
   "branch_commits": {
@@ -3994,21 +3998,23 @@
     }
   },
   "latest_submission": {
-    "verified_at": "2026-11-15T11:01:45.357722+01:00",
+    "observed_at": "2026-12-12T12:56:21+01:00",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
-    "filename": "submission_ensemble_7473.csv",
-    "sha256": "0c563eec34baf7c9fc3efe8c4d48b7b956c67ff10739bcbbf81c3e9060935c2f",
-    "model": "normalized_catboost_hgb_equalweight",
-    "local_development_f1": 0.7472876788058876,
-    "public_f1": 0.65459,
-    "best_public_f1_after_submit": 0.745,
-    "rank_at_check": 6,
-    "team_display_name": "FARFIRE",
-    "status": "Success",
-    "quota_before_submit": 4,
-    "quota_reset_notice": "in14hours as displayed",
-    "branch": "experiment/2026-11-15-normalized-catboost",
-    "commit": "0c5f3cc5ad8f02c42e18b34a35b8bfee14a1399d"
+    "filename": "submission_F_allfit_champion_plus_neural.csv",
+    "sha256": "f7b9e1b311d6964444f6c0936bb1f2e7d8b30ad90d71a60fdd819dfef61f36d0",
+    "model": "F_allfit_champion_plus_neural",
+    "local_development_f1": {
+      "v1": 0.7753826929084661,
+      "lono_v1": 0.7852494577006508
+    },
+    "public_f1": 0.73846,
+    "status": "Complete",
+    "uploaded_by": "Fabian (manual upload)",
+    "source": "User-provided Kaggle submissions screenshot",
+    "quota_before_submit": null,
+    "quota_reset_notice": null,
+    "branch": "experiment/2026-12-11-fullnight-neural",
+    "commit": "b5af0ef"
   },
   "validation_references": [
     "normalized_catboost_hgb_equalweight",

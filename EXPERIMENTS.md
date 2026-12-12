@@ -8,7 +8,7 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 | 02 | [Reference scores and supervised models (HGB, Random Forest, sleep stage and context)](approaches/02_references_supervised/README.md) | 2026-11-14 | 0.5801 (hgb_enriched_stage_context) | 0.60577 | Dropped (superseded by multiscale) |
 | 03 | [Wavelet and spectral context features](approaches/03_wavelet_context/README.md) | 2026-11-14 | 0.5427 (hgb_combined_smooth5_context) | not submitted | Dropped |
 | 04 | [Anomaly detection: autoencoder and DBSCAN](approaches/04_anomaly_autoencoder_dbscan/README.md) | 2026-11-14 | 0.2310 (best: DBSCAN, context PCA8, q70) | not submitted | Dropped (negative result) |
-| 05 | [Multiscale offline context HGB (public champion)](approaches/05_multiscale_hgb/README.md) | 2026-11-14 | 0.7433 (hgb_multiscale_combined_smooth5) | 0.74500 | Kept: best verified Kaggle score |
+| 05 | [Multiscale offline context HGB (public champion)](approaches/05_multiscale_hgb/README.md) | 2026-11-14 | 0.7433 (hgb_multiscale_combined_smooth5) | 0.74500 | Kept: standalone tree backup |
 | 06 | [CatBoost on 72 features and context](approaches/06_catboost/README.md) | 2026-11-14 | 0.6098 (catboost_offline_d6) | not submitted | Dropped |
 | 07 | [Causal temporal Conv1D network](approaches/07_temporal_conv1d/README.md) | 2026-11-14 | 0.5228 (conv46_causal31_e12) | not submitted | Dropped (negative result) |
 | 08 | [Haar wavelet and spectral additions to the multiscale model](approaches/08_wavelet_multiscale/README.md) | 2026-11-15 | 0.7279 (hgb_haar_context_smooth5) | not submitted | Dropped (below champion 0.7433) |
@@ -34,7 +34,7 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 | 28 | [Bounded BiTCN and BiGRU on multiscale V1 features](approaches/28_temporal_multiscale/README.md) | 2026-12-01 | 0.7353 (blend_champ_bitcn502; AP 0.8518) | not submitted | Dropped (thresholded F1 below champion; AP improved) |
 | 29 | [Regularized BiTCN with calibration-only temperature scaling](approaches/29_regularized_temporal/README.md) | 2026-12-02 | 0.7404 (champion blend; AP 0.8306) | not submitted | Dropped (below champion F1 and AP) |
 | 30 | [Fit-night-standardized logit blending with moderate-schedule BiTCN/BiGRU](approaches/30_logit_blend/README.md) | 2026-12-03 | 0.6965 (primary z-logit BiTCN; prob BiGRU AP 0.8506) | not submitted | Dropped (regressed all pairs vs probability blending) |
-| 31 | [Full-night neural ensemble (BiGRU + TCN + U-Net) with the tree champion](approaches/31_fullnight_neural_ensemble/README.md) | 2026-12-12 | 0.7684 (V1; LONO 0.7852 vs matched 0.7509) | 0.72714 | Exploratory; beats matched champion locally, below public champion 0.745 on Kaggle |
+| 31 | [Full-night neural ensemble (BiGRU + TCN + U-Net) with the tree champion](approaches/31_fullnight_neural_ensemble/README.md) | 2026-12-12 | C: 0.72776 (LONO 0.78703) | 0.75953 | C is the public reference. Short-event loss ablation queued |
 
 ## Extended research archive
 
@@ -76,3 +76,5 @@ Rule: the Kaggle public score is never used to choose parameters. The authoritat
 - **2026-12-12 10:45 CET** — Approach 31 final-fit candidate uploaded by Fabian: Kaggle public F1 **0.72714** (public champion 0.745; matched tree ensemble 0.65459). Follow-up tests (5-seed exact recipe, 64-epoch schedule, all-fit-seconds trees) running on the Mac; HubIA fully booked.
 - **2026-12-12 12:25 CET** — Approach 31 follow-up complete (195 neural runs + 13 tree folds, Mac): all-fit-seconds trees do not explain the LONO gain (tree LONO 0.7509 unchanged); exact uploaded recipe V1 0.7512 / LONO 0.7830; 5 seeds and 64 epochs gave no consistent gain; V1 seed-to-seed noise up to 0.02 F1. [Results](reports/fullnight_neural/RESULTS.md).
 - **2026-12-12 12:50 CET** — Built 4 Kaggle candidate CSVs for approach 31 (B HGB+neural, C neural only, D HGB+64-epoch neural, F all-fit-seconds trees+neural), each testing one generalization question; local LONO 0.785–0.793. Files in git-ignored `artifacts/kaggle_candidates_2026-12-12/`; table in [RESULTS](reports/fullnight_neural/RESULTS.md#kaggle-candidate-set-12-december-2026-prepared-upload-by-fabian).
+
+- **2026-12-12 12:56 CET**. Recorded Fabian’s public candidate scores (C 0.75953, F 0.73846, D 0.73153, B 0.71986). Reproduced C’s development scores and found 85/190 short-event misses under LONO. Queued HubIA Slurm job 13606 (prod10 A100, commit `24b87cf`, 52 paired fits). [Public results](reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f) · [Frozen plan](https://github.com/Farfire/beacon-arousal-detection/blob/72ba8aa/reports/fullnight_neural/PLAN.md#short-arousal-loss-weighting-12-december-2026).
