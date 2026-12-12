@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-12T01:13:28+01:00",
+  "updated_at": "2026-12-12T10:05:00+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3803,6 +3803,43 @@
       "outcome": "Published MESA configuration requires nasal pressure absent from Beacon; no download or evaluation",
       "next_step": "Check for independently trained EEG/EMG-only alternative and verify rights, label compatibility and cohort independence",
       "report": "reports/FINDINGS.md#mesa-arousal-model-requires-an-unavailable-nasal-pressure-channel"
+    },
+    {
+      "name": "fullnight_neural_ensemble_2026_12_11",
+      "branch": "experiment/2026-12-11-fullnight-neural",
+      "commit": "cb75444",
+      "scripts": [
+        "experiments/fullnight_neural.py",
+        "experiments/fullnight_trees.py",
+        "experiments/fullnight_analyze.py",
+        "experiments/fullnight_final.py"
+      ],
+      "protocols": {
+        "cv_v1": "configs/cv.json",
+        "lono_v1": "configs/lono_v1.json"
+      },
+      "status": "complete_exploratory",
+      "primary": "champion_plus_neural_equal_rankgauss",
+      "pooled": {
+        "v1": {
+          "f1": 0.7684,
+          "average_precision": 0.8821,
+          "nights_improved": "6/10",
+          "matched_champion_f1": 0.7473
+        },
+        "lono_v1": {
+          "f1": 0.7852,
+          "average_precision": 0.8867,
+          "nights_improved": "7/10",
+          "matched_champion_f1": 0.7509
+        }
+      },
+      "results": "reports/fullnight_neural/RESULTS.md",
+      "metrics": "reports/fullnight_neural/summary.json",
+      "outcome": "Beats matched tree champion under both protocols; gains from fewer false alarms; short events still missed",
+      "kaggle": "candidate prepared (sha256 625359aa7be4a3eeb538efe49e736d10860749c4fe827e34da0ea36c32aa6e31), not uploaded: no live Kaggle access",
+      "next_step": "Single Kaggle upload after live quota check; short-event verifier; LONO trees on all fit seconds",
+      "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out"
     }
   ],
   "active_ideas": [

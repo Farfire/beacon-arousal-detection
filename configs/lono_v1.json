@@ -1,0 +1,198 @@
+{
+ "protocol_version": "lono_v1",
+ "seed": 42,
+ "max_fit_seconds": 60000,
+ "folds": [
+  {
+   "fold": 0,
+   "fit": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "calibration": [
+    1,
+    2
+   ],
+   "validation": [
+    0
+   ]
+  },
+  {
+   "fold": 1,
+   "fit": [
+    0,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "calibration": [
+    2,
+    3
+   ],
+   "validation": [
+    1
+   ]
+  },
+  {
+   "fold": 2,
+   "fit": [
+    0,
+    1,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "calibration": [
+    3,
+    4
+   ],
+   "validation": [
+    2
+   ]
+  },
+  {
+   "fold": 3,
+   "fit": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    9
+   ],
+   "calibration": [
+    4,
+    5
+   ],
+   "validation": [
+    3
+   ]
+  },
+  {
+   "fold": 4,
+   "fit": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9
+   ],
+   "calibration": [
+    5,
+    6
+   ],
+   "validation": [
+    4
+   ]
+  },
+  {
+   "fold": 5,
+   "fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    9
+   ],
+   "calibration": [
+    6,
+    7
+   ],
+   "validation": [
+    5
+   ]
+  },
+  {
+   "fold": 6,
+   "fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    9
+   ],
+   "calibration": [
+    7,
+    8
+   ],
+   "validation": [
+    6
+   ]
+  },
+  {
+   "fold": 7,
+   "fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "calibration": [
+    8,
+    9
+   ],
+   "validation": [
+    7
+   ]
+  },
+  {
+   "fold": 8,
+   "fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "calibration": [
+    9,
+    0
+   ],
+   "validation": [
+    8
+   ]
+  },
+  {
+   "fold": 9,
+   "fit": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "calibration": [
+    0,
+    1
+   ],
+   "validation": [
+    9
+   ]
+  }
+ ],
+ "notes": "Leave-one-night-out: each labelled night is held out exactly once for evaluation. The other 9 nights split deterministically into 7 fit nights and 2 calibration nights (the next two night ids, modulo 10). Fitting uses fit nights only; model selection, ensemble weights and thresholds use calibration nights only; the held-out night is never used for any choice. Tree models use a uniform 60,000-second fit sample (seed 42+fold) as in V1; neural models train on contiguous fit-night sequences with loss over every fit second. Separate protocol from configs/cv.json; scores are not comparable with V1 or Kaggle."
+}

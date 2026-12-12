@@ -1,0 +1,8 @@
+{
+ "rule": "per model, rankgauss config with highest mean calibration F1 (best epoch per fold) over 10 LONO folds; no held-out labels",
+ "chosen": {
+  "gru": "gru_rankgauss_L256_pwsqrt_d0.1",
+  "tcn": "tcn_rankgauss_L256_pwsqrt_d0.1",
+  "unet": "unet_rankgauss_L2048_pwsqrt_d0.1"
+ }
+}
