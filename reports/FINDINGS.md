@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** (2026-12-13 10:08 CET). Completed the paired TCN input/schedule ablation and the learned short-event verifier; neither produced a reliable F1 improvement over candidate C. The final-fit candidate remains unbuilt because no DGX slice could start immediately and Colab computer access failed.
+**Latest review** (2026-12-13 10:12 CET). Completed the paired TCN input/schedule ablation and the learned short-event verifier; neither produced a reliable F1 improvement over candidate C. The final-fit candidate remains unbuilt because prod10, prod40 and prod80 could not start a job immediately, and Colab computer access failed.
 
 ## Follow-up TCN inputs, denoising and short-event specialist do not beat candidate C
 
