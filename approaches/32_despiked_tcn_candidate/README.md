@@ -26,4 +26,4 @@ The variant is effectively tied with C on pooled F1, not a local F1 win. It slig
 - Training: `experiments/fullnight_despiked_candidate.py train`, launched by `experiments/fullnight_despiked_final.sbatch`.
 - Candidate assembly: `experiments/fullnight_despiked_candidate.py submit`.
 - CV summary and per-night predictions are kept in the ignored local `artifacts/neural-input-trial/evaluation/` folder.
-- Final-fit candidate and Kaggle result: pending.
+- Final-fit candidate not generated: prod10 and prod40 had no immediately schedulable GPU, and Colab browser control failed (`cgWindowNotFound`; browser host unavailable). No Kaggle upload was made; candidate C remains the public best at 0.75953.
