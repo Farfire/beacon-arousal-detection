@@ -1,6 +1,10 @@
 # Beacon research findings
 
-**Latest review** — 2026-12-11 18:29 CET · updated auto-push project rules and synced main to GitHub; no new finding.
+**Latest review** — 2026-12-13 19:00 CET · completed approach 32 final fit and CSV assembly; isolated-spike TCN is locally tied with candidate C and not promoted.
+
+## Isolated-spike suppression did not improve the neural-only candidate
+
+**Observed on 13 December 2026.** The paired development evaluation for approach 32 was effectively tied with candidate C: V1 F1 **0.72912 vs 0.72776**, LONO F1 **0.78690 vs 0.78703**. Two final-fit despiked TCN seeds (5, 6) completed on a Colab T4 at commit `eb4a7fb`; the final neural ensemble calibration F1 was **0.82300**, versus **0.82390** for C. That calibration score is not held-out performance. The generated 145,260-row CSV changes 70 seconds (38 positive additions, 32 removals) and remains unsubmitted under the daily cap. No gain is established; Kaggle candidate C remains the public best at **0.75953**. [Approach 32](../approaches/32_despiked_tcn_candidate/README.md) · [CSV manifest](fullnight_neural/cache/despiked_tcn_candidate/manifest_despiked_tcn.json).
 
 
 ## MESA arousal model requires an unavailable nasal-pressure channel

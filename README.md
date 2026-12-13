@@ -2,11 +2,11 @@
 
 Kaggle: [Beacon Biosignals Arousal Detection Challenge 2026](https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026). Label every second of a full-night sleep recording as arousal (a brief shift towards wakefulness) or not. Data: 15 nights of 12-channel polysomnography at 250 Hz (8 EEG, 2 EOG, chin EMG, ECG) with expert sleep stages; 10 nights are labelled, 5 are the hidden test. Score: F1 of the arousal class over all seconds. Arousals are about 3% of seconds, so predicting "no arousal" scores 0.
 
-**Best verified Kaggle public F1: 0.74500** (multiscale HGB, rank 6 when submitted, rank 15 on 2026-11-25). Best local development F1: **0.7987** (not submitted).
+**Best verified Kaggle public F1: 0.75953** (approach 31 neural-only candidate C; submitted 2026-12-12). The multiscale HGB score of **0.74500** remains the backup. Best local development F1: **0.7987** (not submitted).
 
 ## Approach
 
-Gradient-boosted trees on per-second band-power and amplitude features, with whole-night normalisation, sleep stage and 5/15/30/60-second past and future context, then probability smoothing and a cutoff chosen on a calibration night. Later work adds temporal queues, a U-Net, and DINOv2 adapters on spectrograms. 30 approaches are logged, including many negative results.
+Gradient-boosted trees on per-second band-power and amplitude features, with whole-night normalisation, sleep stage and 5/15/30/60-second past and future context, then probability smoothing and a cutoff chosen on a calibration night. Later work adds temporal queues, a U-Net, and DINOv2 adapters on spectrograms. 32 approaches are logged, including many negative results.
 
 Evaluation rules: whole nights are never split, fitting uses fit nights only, cutoffs use calibration nights only, and pooled F1 is computed over all validated seconds (never an average of fold scores). Local scores reuse the same 10 nights for model selection, so they are development scores, not unbiased test estimates.
 
@@ -15,6 +15,8 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | Approach | Dev F1 | Kaggle public | Status |
 |---|---|---|---|
 | [26 DINOv2 LoRA adapters](approaches/26_dino_adaptation/README.md) | 0.7987 | not submitted | exploratory best |
+| [31 Full-night neural ensemble](approaches/31_fullnight_neural_ensemble/README.md) | 0.7684 | **0.75953** (C neural-only) | exploratory; current public best |
+| [32 Isolated-spike suppression for TCN](approaches/32_despiked_tcn_candidate/README.md) | 0.7291 V1; 0.7869 LONO | not submitted | local tie; CSV prepared |
 | [23 Queue + U-Net fusion](approaches/23_channel_montage/README.md) | 0.7841 | not submitted | exploratory |
 | [22 Temporal queue](approaches/22_temporal_queue/README.md) | 0.7763 | not submitted | exploratory |
 | [25 Nested search recovery](approaches/25_research_recovery/README.md) | 0.7738 | not submitted | exploratory |
