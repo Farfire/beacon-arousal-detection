@@ -138,4 +138,20 @@ The exact C replay confirmed the saved pooled F1 under both protocols. Under LON
 
 None improved pooled F1. The audit verified that all original C positive seconds were retained. All figures are exploratory. [Full metrics](duration_gate_summary.json) · [Replay code](https://github.com/Farfire/beacon-arousal-detection/blob/9a39e95/experiments/fullnight_duration_gate.py).
 
-**Learned verifier pending.** Queued Slurm job 13619 to train a separate shallow decision tree on short arousals on the fit nights. It will rank the same fixed CNN proposals using local amplitude and band-power features. The ongoing neural input trial is job 13617. [Specialist plan](https://github.com/Farfire/beacon-arousal-detection/blob/9a39e95/reports/fullnight_neural/PLAN.md#short-event-specialist-12-december-2026).
+**Learned short-event verifier.** HubIA job 13619 completed all 13 folds. The depth-five CART verifier used 174 local/context features and scored the same fixed three-second CNN peak proposals as the earlier gate. LONO F1 was **0.78392**, below C's **0.78703**; it left C's 85/190 short misses unchanged and increased unmatched false-alarm runs from **190 to 214**. V1 reproduced C exactly. The specialist was not promoted; its fold outputs remain in the local git-ignored cache. [Code and plan](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-12-12-short-arousal-weighting).
+
+## TCN input and schedule comparison, 13 December 2026
+
+HubIA job 13617 completed **104 paired fits** (two seeds, four treatments, 13 V1/LONO folds; prod10 A100, 24:55). Every candidate adds two fresh TCN seeds to C's existing five TCN seeds, with GRU and U-Net frozen. The treatment conditions were unchanged 126 inputs, 90 retained inputs, isolated amplitude-spike suppression, and a 64-epoch schedule. Results are exploratory development scores; per-night variation and the previously measured seed noise matter more than small pooled differences.
+
+| Added TCN condition | V1 F1 | LONO F1 | V1 short misses | LONO short misses | V1 false-alarm runs | LONO false-alarm runs |
+|---|---:|---:|---:|---:|---:|---:|
+| C reference | 0.72776 | 0.78703 | 83/190 | 85/190 | 253 | 190 |
+| Fresh seeds, unchanged inputs | 0.72921 | 0.78720 | 80/190 | 86/190 | 247 | 183 |
+| 90 inputs | 0.72618 | **0.79204** | 85/190 | 81/190 | 239 | 199 |
+| Isolated-spike suppression | **0.72912** | 0.78690 | 80/190 | 85/190 | 247 | **185** |
+| 64 epochs | 0.72810 | 0.78235 | 83/190 | 91/190 | 260 | 165 |
+
+None shows a clear gain over C on both protocols. Fewer inputs raised LONO F1 by 0.00501 but lowered V1 and improved only three of ten LONO nights. The spike rule is nearly tied on pooled F1, reduced false-alarm runs slightly, and did not improve LONO short-event recall. The longer schedule underperformed C on LONO. The standalone fresh TCN conditions were also weaker than the ensemble on LONO. Per-night predictions and the machine-readable summary remain in the local git-ignored experiment cache. [Approach 32](https://github.com/Farfire/beacon-arousal-detection/blob/c6c8f3d/approaches/32_despiked_tcn_candidate/README.md) · [Training and replay code](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-12-13-despiked-tcn-candidate).
+
+**Final-fit status.** A two-seed despiked candidate builder is committed, but no final model or CSV was generated: prod10 and prod40 had no immediately schedulable GPU, and Colab could not be controlled (`cgWindowNotFound`; browser access host unavailable). No Kaggle upload was made. Candidate C remains the public best at **0.75953**.

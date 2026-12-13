@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-12T10:05:00+01:00",
+  "updated_at": "2026-12-13T10:08:00+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3838,7 +3838,7 @@
       "metrics": "reports/fullnight_neural/summary.json",
       "outcome": "Beats matched tree champion under both protocols; gains from fewer false alarms; short events still missed",
       "kaggle": "Fabian\u2019s screenshot: C neural only 0.75953 (public reference), F 0.73846, D 0.73153, A 0.72714, B 0.71986. Standalone HGB 0.74500.",
-      "next_step": "Paired fresh TCN seeds, input reduction, spike suppression and longer schedule. Slurm 13617, experiment/2026-12-12-short-arousal-weighting, 4256252. Short-event decision-tree specialist Slurm 13619 queued.",
+      "next_step": "Completed paired TCN input/schedule ablation and short-tree verifier. No candidate clearly improved both protocols; see results. Final-fit test awaits GPU or Colab access.",
       "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out",
       "kaggle_candidate_results": "reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f",
       "short_event_followup": {
@@ -3854,9 +3854,78 @@
       "duration_gate_followup": {
         "commit": "9a39e95",
         "metrics": "reports/fullnight_neural/duration_gate_summary.json",
-        "outcome": "C retained. No standalone architecture or duration gate improved both protocols.",
-        "report": "reports/fullnight_neural/RESULTS.md#individual-architectures-and-short-event-routing"
+        "outcome": "C retained. Standalone architecture models, three duration gates, and the learned short-event CART verifier did not improve both protocols; the specialist scored LONO F1 0.78392 vs C 0.78703 and increased false-alarm runs.",
+        "report": "reports/fullnight_neural/RESULTS.md#learned-short-event-verifier",
+        "specialist_job": 13619
+      },
+      "input_schedule_followup": {
+        "branch": "experiment/2026-12-12-short-arousal-weighting",
+        "trainer_commit": "65ec3d6",
+        "monitor_commit": "4256252",
+        "replay_commit": "9a39e95",
+        "job": 13617,
+        "fits": 104,
+        "gpu": "prod10 A100",
+        "elapsed": "00:24:55",
+        "reference_f1": {
+          "v1": 0.7277645817,
+          "lono_v1": 0.787030587
+        },
+        "ensembles": {
+          "control": {
+            "v1": 0.7292133351,
+            "lono_v1": 0.7871951604
+          },
+          "reduced_90_inputs": {
+            "v1": 0.7261849365,
+            "lono_v1": 0.7920411579
+          },
+          "despike": {
+            "v1": 0.7291172596,
+            "lono_v1": 0.7868976378
+          },
+          "64_epochs": {
+            "v1": 0.7280996638,
+            "lono_v1": 0.7823510467
+          }
+        },
+        "outcome": "No reliable improvement over candidate C on both protocols; all small differences are exploratory.",
+        "report": "reports/fullnight_neural/RESULTS.md#tcn-input-and-schedule-comparison-13-december-2026"
       }
+    },
+    {
+      "name": "despiked_tcn_candidate_2026_12_13",
+      "branch": "experiment/2026-12-13-despiked-tcn-candidate",
+      "commit": "c6c8f3d",
+      "scripts": [
+        "experiments/fullnight_despiked_candidate.py",
+        "experiments/fullnight_despiked_final.sbatch"
+      ],
+      "protocols": {
+        "cv_v1": "configs/cv.json",
+        "lono_v1": "configs/lono_v1.json"
+      },
+      "status": "development_screen_complete_final_fit_blocked",
+      "candidate": "C neural ensemble plus two despiked TCN seeds (5:2 within TCN; equal architecture weights)",
+      "pooled": {
+        "v1": {
+          "f1": 0.7291172596,
+          "reference_c_f1": 0.7277645817,
+          "short_missed": 80,
+          "false_alarm_runs": 247
+        },
+        "lono_v1": {
+          "f1": 0.7868976378,
+          "reference_c_f1": 0.787030587,
+          "short_missed": 85,
+          "false_alarm_runs": 185
+        }
+      },
+      "outcome": "Exploratory; no reliable F1 gain. Final-fit CSV not generated because no DGX GPU slice was immediately schedulable and Colab UI access failed.",
+      "result_file": "reports/fullnight_neural/RESULTS.md#tcn-input-and-schedule-comparison-13-december-2026",
+      "report": "reports/fullnight_neural/RESULTS.md#tcn-input-and-schedule-comparison-13-december-2026",
+      "next_step": "Run final fit when DGX or Colab compute can be controlled, validate CSV format and Kaggle daily quota, then use the user-authorized exploratory upload.",
+      "approach_readme": "https://github.com/Farfire/beacon-arousal-detection/blob/c6c8f3d/approaches/32_despiked_tcn_candidate/README.md"
     }
   ],
   "active_ideas": [

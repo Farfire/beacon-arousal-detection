@@ -1,6 +1,12 @@
 # Beacon research findings
 
-**Latest review** (2026-12-12 19:29 CET). Evaluated the three neural architectures individually and replayed three short-event gates.
+**Latest review** (2026-12-13 10:08 CET). Completed the paired TCN input/schedule ablation and the learned short-event verifier; neither produced a reliable F1 improvement over candidate C. The final-fit candidate remains unbuilt because no DGX slice could start immediately and Colab computer access failed.
+
+## Follow-up TCN inputs, denoising and short-event specialist do not beat candidate C
+
+**Observed 13 December 2026.** The 104-fit HubIA TCN ablation tested the original 126 inputs, a 90-input subset, isolated amplitude-spike suppression, and a 64-epoch schedule, always adding two fresh TCN seeds to candidate C's five-seed TCN. The 90-input ensemble reached LONO F1 0.79204, higher by 0.00501, but V1 fell to 0.72618, lower by 0.00158, and only 3/10 LONO nights improved. Isolated-spike suppression produced V1/LONO F1 0.72912/0.78690 versus C's 0.72776/0.78703, with 80/190 and 85/190 short misses and slightly fewer false-alarm runs (247/185 vs 253/190). The longer schedule underperformed C on LONO (0.78235). These small differences do not establish an improvement.
+
+The short-event CART verifier also did not help: LONO F1 0.78392, 85/190 short misses, and 214 unmatched false-alarm runs, versus C at 0.78703, 85/190 and 190. The standalone GRU, TCN and U-Net remain below the equal-architecture neural ensemble under LONO, so the existing probability average remains the best local neural recipe. No new Kaggle score was recorded; candidate C remains the public best at 0.75953. A final-fit despiked candidate was not generated because no DGX GPU slice could start immediately and Colab's computer bridge failed. [Paired results and limits](fullnight_neural/RESULTS.md#tcn-input-and-schedule-comparison-13-december-2026) · [Approach 32](https://github.com/Farfire/beacon-arousal-detection/blob/c6c8f3d/approaches/32_despiked_tcn_candidate/README.md).
 
 
 ## Full-night neural ensemble improves the matched tree champion under V1 and leave-one-night-out
