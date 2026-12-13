@@ -14,7 +14,7 @@ import pandas as pd
 
 import fullnight_final as final
 import fullnight_neural as neural
-from fullnight_common import NIGHTS, RAW, calibrate, load_enriched, load_y, metrics, normalize_night
+from fullnight_common import RAW, calibrate, load_enriched, load_y, metrics, normalize_night
 
 
 SEEDS = (5, 6)
@@ -40,7 +40,8 @@ def train(out):
     if len(CHANNEL_AMPLITUDE_COLUMNS) != 48:
         raise AssertionError("Expected four amplitude columns per channel")
     neural.CHECKPOINTS = (4, 8, 16, 32)
-    inputs = {r: despike(normalize_night(load_enriched(r), "rankgauss")) for r in NIGHTS}
+    input_nights = final.FOLD["fit"] + final.FOLD["calibration"] + final.FOLD["validation"]
+    inputs = {r: despike(normalize_night(load_enriched(r), "rankgauss")) for r in input_nights}
     labels = {r: load_y(r) for r in final.FOLD["fit"] + final.FOLD["calibration"]}
     mask = {r: np.ones(len(labels[r]), dtype=bool) for r in final.FOLD["fit"]}
     out.mkdir(parents=True, exist_ok=True)
