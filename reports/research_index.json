@@ -3896,7 +3896,7 @@
     {
       "name": "despiked_tcn_candidate_2026_12_13",
       "branch": "experiment/2026-12-13-despiked-tcn-candidate",
-      "commit": "c6c8f3d",
+      "commit": "2c2d502",
       "scripts": [
         "experiments/fullnight_despiked_candidate.py",
         "experiments/fullnight_despiked_final.sbatch"
@@ -3925,7 +3925,7 @@
       "result_file": "reports/fullnight_neural/RESULTS.md#tcn-input-and-schedule-comparison-13-december-2026",
       "report": "reports/fullnight_neural/RESULTS.md#tcn-input-and-schedule-comparison-13-december-2026",
       "next_step": "Run final fit when DGX or Colab compute can be controlled, validate CSV format and Kaggle daily quota, then use the user-authorized exploratory upload.",
-      "approach_readme": "https://github.com/Farfire/beacon-arousal-detection/blob/c6c8f3d/approaches/32_despiked_tcn_candidate/README.md"
+      "approach_readme": "https://github.com/Farfire/beacon-arousal-detection/blob/2c2d502/approaches/32_despiked_tcn_candidate/README.md"
     }
   ],
   "active_ideas": [
