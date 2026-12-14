@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-13T10:08:00+01:00",
+  "updated_at": "2026-12-14T01:15:00+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -2783,7 +2783,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_raw",
@@ -2811,7 +2811,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_context",
@@ -2839,7 +2839,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_blend",
@@ -2867,7 +2867,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "small_gain_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_raw_blend",
@@ -2895,7 +2895,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_context_blend",
@@ -2923,7 +2923,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "past30_context_centered",
@@ -3837,7 +3837,7 @@
       "results": "reports/fullnight_neural/RESULTS.md",
       "metrics": "reports/fullnight_neural/summary.json",
       "outcome": "Beats matched tree champion under both protocols; gains from fewer false alarms; short events still missed",
-      "kaggle": "Fabian’s screenshot: C neural only 0.75953 (public reference), F 0.73846, D 0.73153, A 0.72714, B 0.71986. Standalone HGB 0.74500.",
+      "kaggle": "Fabian\u2019s screenshot: C neural only 0.75953 (public reference), F 0.73846, D 0.73153, A 0.72714, B 0.71986. Standalone HGB 0.74500.",
       "next_step": "Completed paired TCN input/schedule ablation and short-tree verifier. No candidate clearly improved both protocols; see results. Final-fit test awaits GPU or Colab access.",
       "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out",
       "kaggle_candidate_results": "reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f",
@@ -3929,6 +3929,69 @@
       "final_fit_csv": "artifacts/kaggle_candidates_2026-12-13/submission_G_despiked_TCN.csv",
       "final_fit_sha256": "7533fd96be164aaf79a13ba5dbc3ed348ae75466cc98c77d7bb1d9d3f94b4cc5",
       "final_fit_completed": "2026-12-13 19:05 CET"
+    },
+    {
+      "name": "approach33_v1_C_hysteresis_aasm",
+      "branch": "experiment/2026-12-14-neural-decoding",
+      "commit": "9243fe5638a4bb7b93d8dafe6fd4959aa85ccfca",
+      "result_file": "reports/neural_decoding/summary.json",
+      "pooled": {
+        "f1": 0.7533345857599099,
+        "precision": 0.7453531598513011,
+        "recall": 0.761488796050133,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8070,
+        "average_precision": 0.8518215187873053
+      },
+      "fold_f1": [
+        0.7460605215451123,
+        0.6635041113219481,
+        0.8129879347054648
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/neural_decoding.py",
+      "config": "configs/cv.json",
+      "sources": "reports/neural_decoding/PLAN.md",
+      "outcome": "exploratory_complete_not_promoted",
+      "next_step": "Preregister post-threshold Wake masking (non-Wake calibration grid) and BCE+Soft-Dice neural training on HubIA DGX."
+    },
+    {
+      "name": "approach33_lono_C_hysteresis_aasm",
+      "branch": "experiment/2026-12-14-neural-decoding",
+      "commit": "9243fe5638a4bb7b93d8dafe6fd4959aa85ccfca",
+      "result_file": "reports/neural_decoding/summary.json",
+      "pooled": {
+        "f1": 0.7883512097779996,
+        "precision": 0.7768219245422145,
+        "recall": 0.8002278769464489,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8137,
+        "average_precision": 0.8782990125771937
+      },
+      "fold_f1": [
+        0.8302370275464446,
+        0.8102710413694721,
+        0.7838724800750118,
+        0.7290427257977286,
+        0.6367432150313153,
+        0.8538713195201745,
+        0.7722323049001815,
+        0.7753705815279361,
+        0.8179775280898877,
+        0.7750865051903114
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/neural_decoding.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/neural_decoding/PLAN.md",
+      "outcome": "exploratory_complete_not_promoted",
+      "next_step": "Preregister post-threshold Wake masking (non-Wake calibration grid) and BCE+Soft-Dice neural training on HubIA DGX."
     }
   ],
   "active_ideas": [
@@ -4226,7 +4289,7 @@
       "report": "reports/mastoid_pooling/RESULTS.md",
       "submissions": 0,
       "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best fixed mastoid/CatBoost blend pooled F1 .750189198, +.002901520 over local champion: all three fold gains +.004288922/+.002714791/+.000918812 and8of10 nights improve, but night1 -.004881912/night8 -.002434740. Gain remains small and below prior unpromoted4s blend .754249201 and contrast blend .755843670. Normalized standalone .748467947/context .749262941 each regress on fold2; raw .725401189, rawblend .730115655 and contextblend .738631203 have large fold1 losses. Montage restriction improves the previously weak normalized blend .730632552 to .750189198 but does not establish robust champion improvement. Calibration thirds show substantial cutoff variability and are descriptive, not independent nights. Champions unchanged; no settings/cutoffs tuned after validation.",
-      "next_hypothesis": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_hypothesis": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "date": "2026-11-23",
@@ -4246,7 +4309,7 @@
       "report": "reports/spectral_slope/RESULTS.md",
       "script": "experiments/spectral_slope_audit.py",
       "submissions": 0,
-      "decision": "Compatibility gate failed in all2560 sampled EEG block/channel pairs: median35–45/25–30Hz power ratio0.000402702447. Stop30–45Hz classifier ablation before fitting; acquisition response unknown. Zero models, no predictive score, no promotion, ZERO submissions.",
+      "decision": "Compatibility gate failed in all2560 sampled EEG block/channel pairs: median35\u201345/25\u201330Hz power ratio0.000402702447. Stop30\u201345Hz classifier ablation before fitting; acquisition response unknown. Zero models, no predictive score, no promotion, ZERO submissions.",
       "next_hypothesis": "Establish original DOD acquisition/resampling/filter response before high-frequency slope modeling. Any lower-band aperiodic method needs primary-method review and a separate preregistration; do not tune interval on these diagnostics. Independent labelled arousal-night provenance unresolved."
     },
     {
@@ -4267,7 +4330,7 @@
       "report": "reports/acquisition_provenance/RESULTS.md",
       "script": "experiments/acquisition_provenance.py",
       "submissions": 0,
-      "decision": "Metadata names match author DOD-O config, six positions differ; correct permutation [0,1,2,3,5,4,6,7,10,11,8,9] recorded for future verification, not applied to models. DOD-O acquisition SomnoHD250Hz distinct from DOD-H Siesta; author0.4–18Hz/100Hz benchmark processing does not establish competition NPY transfer function. High-frequency gate stays closed; no fitted models, scores, promotion or upload.",
+      "decision": "Metadata names match author DOD-O config, six positions differ; correct permutation [0,1,2,3,5,4,6,7,10,11,8,9] recorded for future verification, not applied to models. DOD-O acquisition SomnoHD250Hz distinct from DOD-H Siesta; author0.4\u201318Hz/100Hz benchmark processing does not establish competition NPY transfer function. High-frequency gate stays closed; no fitted models, scores, promotion or upload.",
       "live_verification_attempt": {
         "checked_at": "2026-11-24T09:05:54.510274+01:00",
         "status": "blocked",
@@ -4556,6 +4619,33 @@
       },
       "decision": "No new evaluation, promotion, or upload. Three pre-existing fullnight_neural LONO processes were still running on local macOS at 01:11 CET on branch experiment/2026-12-11-fullnight-neural, head 47d905d; this run did not overlap or modify that worktree. Repository visibility was restored to private and verified.",
       "next_hypothesis": "Audit the existing full-night campaign after its processes finish; use HubIA DGX for future heavy compute. Recover the exact continuous duration-prior score banks and matching controls and restore authenticated Kaggle access before scored work or any submission."
+    },
+    {
+      "date": "2026-12-14",
+      "completed_at": "2026-12-14T01:15:00+01:00",
+      "status": "complete_not_promoted",
+      "branch": "experiment/2026-12-14-neural-decoding",
+      "commit": "9243fe5638a4bb7b93d8dafe6fd4959aa85ccfca",
+      "protocol_version": "cv_v1 + lono_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "trained_fold_models": 0,
+      "matched_controls_reproduced_exact": 2,
+      "submissions": 0,
+      "report": "reports/neural_decoding/RESULTS.md",
+      "primary_candidate": {
+        "name": "C_hysteresis_aasm",
+        "v1_pooled_f1": 0.7533345857599099,
+        "lono_pooled_f1": 0.7883512097779996
+      },
+      "live_verification_attempt": {
+        "status": "blocked",
+        "reason": "kaggle CLI absent; ~/.kaggle/ absent; unauthenticated leaderboard HTTP 404 and submissions API HTTP 401; no authenticated browser access.",
+        "last_known_public_best": 0.75953,
+        "last_known_public_best_source": "Candidate C manual upload screenshot on 2026-12-12",
+        "values_are_historical": true
+      },
+      "decision": "No promotion; zero submissions. Primary C_hysteresis_aasm improved V1 (+0.02557, 8/10 nights) and cut false-alarm runs 26-29%, but LONO rose only +0.00132 (6/10 nights, failing >=7/10 gate) due to short-event misses (85->102) and overlap tail expansion. Wake masking lifted AP +0.0055 on both protocols and 8/10 LONO nights, but pre-grid zeroing coarsened the 201-quantile grid on night 3. Independent audit passed (max_metric_diff=0.00e+00).",
+      "next_hypothesis": "Preregister post-threshold Wake masking (non-Wake calibration grid) on frozen Candidate C scores, and BCE+Soft-Dice neural training on enriched_v1 via HubIA DGX."
     }
   ],
   "maintenance_runs": [

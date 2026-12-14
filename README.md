@@ -20,6 +20,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [25 Nested search recovery](approaches/25_research_recovery/README.md) | 0.7738 | not submitted | exploratory |
 | [31 Full-night neural ensemble + tree champion](approaches/31_fullnight_neural_ensemble/README.md) | C: 0.72776 (LONO 0.78703) | **0.75953** | C retained after standalone and duration-gate tests |
 | [32 Isolated-spike suppression for TCN ensemble](https://github.com/Farfire/beacon-arousal-detection/blob/2c2d502/approaches/32_despiked_tcn_candidate/README.md) | 0.72912 V1 / 0.78690 LONO | not uploaded | Exploratory; no reliable F1 gain; final-fit CSV blocked |
+| [33 Structured decoding on Candidate C](approaches/33_neural_structured_decoding/README.md) | 0.75333 V1 / 0.78835 LONO | not submitted | Dropped (LONO +0.0013, 6/10 nights; wake AP +0.0055) |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |

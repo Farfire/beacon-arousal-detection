@@ -1,0 +1,4892 @@
+{
+  "created_at": "2026-12-14T01:06:34+0100",
+  "script": "experiments/neural_decoding.py",
+  "source_sha256": "1ff19da021efa75920492da81940abf541c291c66e1ef802deb36b6898988e30",
+  "plan_sha256": "d46ca1cce0abf24aaf5dea2d1f805f4c7ab7aaa265e20b54001261711da0e12e",
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.7.2"
+  },
+  "alphas": [
+    1.0,
+    0.85,
+    0.75,
+    0.65
+  ],
+  "protocols": {
+    "v1": {
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "results": {
+        "C_pointwise": {
+          "name": "C_pointwise",
+          "combination": "prob",
+          "preprocess": "none",
+          "decoder_mode": "pointwise",
+          "pooled": {
+            "f1": 0.7277645816838216,
+            "precision": 0.7599559046437921,
+            "recall": 0.698189644258767,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7257,
+            "average_precision": 0.8518215187873053
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.7166573842366516,
+                "cal_f1": 0.8403908794788274
+              },
+              "f1": 0.6954260364081383,
+              "precision": 0.8718833908707326,
+              "recall": 0.5783715012722647,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 2607,
+              "average_precision": 0.8385198968341697
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.133735117117563,
+                "cal_f1": 0.7513661202185792
+              },
+              "f1": 0.6576187538556446,
+              "precision": 0.533,
+              "recall": 0.8582930756843801,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 2000,
+              "average_precision": 0.8108660880285083
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.4979854380587713,
+                "cal_f1": 0.7541528239202658
+              },
+              "f1": 0.8093732564627115,
+              "precision": 0.8211320754716981,
+              "recall": 0.7979464613127979,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2650,
+              "average_precision": 0.891799268714429
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7065052950075643,
+              "precision": 0.904162633107454,
+              "recall": 0.5797641216635631,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1033,
+              "average_precision": 0.881505581518032
+            },
+            "1": {
+              "f1": 0.6227795193312434,
+              "precision": 0.45565749235474007,
+              "recall": 0.9834983498349835,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 654,
+              "average_precision": 0.9153410519681207
+            },
+            "2": {
+              "f1": 0.7424975798644724,
+              "precision": 0.7631840796019901,
+              "recall": 0.7229029217719133,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1005,
+              "average_precision": 0.8196550322615592
+            },
+            "3": {
+              "f1": 0.7477906186267845,
+              "precision": 0.7523939808481532,
+              "recall": 0.7432432432432432,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 731,
+              "average_precision": 0.8160071607362671
+            },
+            "4": {
+              "f1": 0.6414746543778802,
+              "precision": 0.5809682804674458,
+              "recall": 0.7160493827160493,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 599,
+              "average_precision": 0.7150571451561266
+            },
+            "5": {
+              "f1": 0.8436018957345972,
+              "precision": 0.9024081115335868,
+              "recall": 0.7919911012235817,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 789,
+              "average_precision": 0.9260652075030671
+            },
+            "6": {
+              "f1": 0.6432,
+              "precision": 0.945141065830721,
+              "recall": 0.4874696847210994,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 638,
+              "average_precision": 0.8560809863452384
+            },
+            "7": {
+              "f1": 0.7,
+              "precision": 0.5622489959839357,
+              "recall": 0.9271523178807947,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 747,
+              "average_precision": 0.875415713721955
+            },
+            "8": {
+              "f1": 0.8589032655576093,
+              "precision": 0.8142523364485982,
+              "recall": 0.9087353324641461,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 856,
+              "average_precision": 0.9433505811588612
+            },
+            "9": {
+              "f1": 0.680073126142596,
+              "precision": 0.9073170731707317,
+              "recall": 0.543859649122807,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 205,
+              "average_precision": 0.790860785825031
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 709,
+            "event_recall": 0.8168202764976958,
+            "mean_second_coverage": 0.651205946372676,
+            "short_missed": "83/190",
+            "long_missed": "76/678",
+            "false_alarm_runs": 253,
+            "false_alarm_seconds": 1102,
+            "false_alarm_wake_runs": 13,
+            "overlap_overpredicted_seconds": 640
+          },
+          "nights_improved_vs_control": 0,
+          "nights_regressed_vs_control": 0
+        },
+        "C_wake_mask": {
+          "name": "C_wake_mask",
+          "combination": "prob",
+          "preprocess": "wake",
+          "decoder_mode": "pointwise",
+          "pooled": {
+            "f1": 0.7344880217665406,
+            "precision": 0.7718270571827057,
+            "recall": 0.7005950120268388,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7170,
+            "average_precision": 0.8575572261007087
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.7111233996848244,
+                "cal_f1": 0.8416938110749186
+              },
+              "f1": 0.6993284493284493,
+              "precision": 0.8737604881769642,
+              "recall": 0.5829516539440204,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 2622,
+              "average_precision": 0.8428457982574178
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.13080334364669363,
+                "cal_f1": 0.7540983606557377
+              },
+              "f1": 0.6736111111111112,
+              "precision": 0.5539979231568016,
+              "recall": 0.8590982286634461,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 1926,
+              "average_precision": 0.8169908243294743
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.4979854380587713,
+                "cal_f1": 0.7541528239202658
+              },
+              "f1": 0.8136100205645915,
+              "precision": 0.8299008390541571,
+              "recall": 0.7979464613127979,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2622,
+              "average_precision": 0.8987089224120504
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7131549189596683,
+              "precision": 0.9078694817658349,
+              "recall": 0.5872129112352577,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1042,
+              "average_precision": 0.8851782140756418
+            },
+            "1": {
+              "f1": 0.6340425531914894,
+              "precision": 0.46781789638932497,
+              "recall": 0.9834983498349835,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 637,
+              "average_precision": 0.9164636976732242
+            },
+            "2": {
+              "f1": 0.7424975798644724,
+              "precision": 0.7631840796019901,
+              "recall": 0.7229029217719133,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1005,
+              "average_precision": 0.820082839650996
+            },
+            "3": {
+              "f1": 0.7474610697359513,
+              "precision": 0.7489823609226595,
+              "recall": 0.745945945945946,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 737,
+              "average_precision": 0.8173962890722559
+            },
+            "4": {
+              "f1": 0.6480446927374302,
+              "precision": 0.5918367346938775,
+              "recall": 0.7160493827160493,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 588,
+              "average_precision": 0.7203388922405547
+            },
+            "5": {
+              "f1": 0.8578313253012049,
+              "precision": 0.9356110381077529,
+              "recall": 0.7919911012235817,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 761,
+              "average_precision": 0.9545664021489
+            },
+            "6": {
+              "f1": 0.6474666666666666,
+              "precision": 0.95141065830721,
+              "recall": 0.49070331447049315,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 638,
+              "average_precision": 0.8631361688160545
+            },
+            "7": {
+              "f1": 0.729636048526863,
+              "precision": 0.6005706134094151,
+              "recall": 0.9293598233995585,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 701,
+              "average_precision": 0.8838114640449625
+            },
+            "8": {
+              "f1": 0.8589032655576093,
+              "precision": 0.8142523364485982,
+              "recall": 0.9087353324641461,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 856,
+              "average_precision": 0.944346645788834
+            },
+            "9": {
+              "f1": 0.680073126142596,
+              "precision": 0.9073170731707317,
+              "recall": 0.543859649122807,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 205,
+              "average_precision": 0.803023033506827
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 709,
+            "event_recall": 0.8168202764976958,
+            "mean_second_coverage": 0.6532874813891189,
+            "short_missed": "83/190",
+            "long_missed": "76/678",
+            "false_alarm_runs": 242,
+            "false_alarm_seconds": 1049,
+            "false_alarm_wake_runs": 0,
+            "overlap_overpredicted_seconds": 587
+          },
+          "nights_improved_vs_control": 6,
+          "nights_regressed_vs_control": 1
+        },
+        "C_smooth3": {
+          "name": "C_smooth3",
+          "combination": "prob",
+          "preprocess": "smooth3",
+          "decoder_mode": "pointwise",
+          "pooled": {
+            "f1": 0.7324408098661215,
+            "precision": 0.764454845814978,
+            "recall": 0.7030003797949107,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7264,
+            "average_precision": 0.8521779225133177
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.6745850716200055,
+                "cal_f1": 0.8390879478827361
+              },
+              "f1": 0.7043967746843146,
+              "precision": 0.8758986000756716,
+              "recall": 0.589058524173028,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 2643,
+              "average_precision": 0.8398387252428201
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.15852511327325614,
+                "cal_f1": 0.7431693989071039
+              },
+              "f1": 0.6573295985060691,
+              "precision": 0.5357686453576864,
+              "recall": 0.8502415458937198,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 1971,
+              "average_precision": 0.810225483303127
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.48403006847947705,
+                "cal_f1": 0.7541528239202658
+              },
+              "f1": 0.8116049841919286,
+              "precision": 0.8233962264150944,
+              "recall": 0.8001466813348002,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2650,
+              "average_precision": 0.889899604412693
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7247023809523809,
+              "precision": 0.904363974001857,
+              "recall": 0.6045934202358784,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1077,
+              "average_precision": 0.8839255154564803
+            },
+            "1": {
+              "f1": 0.6267087276550999,
+              "precision": 0.45987654320987653,
+              "recall": 0.9834983498349835,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 648,
+              "average_precision": 0.9058516177024153
+            },
+            "2": {
+              "f1": 0.7411364740165128,
+              "precision": 0.7645290581162325,
+              "recall": 0.7191328934967012,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 998,
+              "average_precision": 0.8174642951608214
+            },
+            "3": {
+              "f1": 0.7515316541865215,
+              "precision": 0.757201646090535,
+              "recall": 0.745945945945946,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 729,
+              "average_precision": 0.8159137301980096
+            },
+            "4": {
+              "f1": 0.6377079482439926,
+              "precision": 0.5788590604026845,
+              "recall": 0.7098765432098766,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 596,
+              "average_precision": 0.7133538738422786
+            },
+            "5": {
+              "f1": 0.8490566037735849,
+              "precision": 0.903387703889586,
+              "recall": 0.8008898776418243,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 797,
+              "average_precision": 0.9247125079407558
+            },
+            "6": {
+              "f1": 0.6435432230522946,
+              "precision": 0.9466248037676609,
+              "recall": 0.4874696847210994,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 637,
+              "average_precision": 0.8555878590272105
+            },
+            "7": {
+              "f1": 0.7,
+              "precision": 0.5680880330123796,
+              "recall": 0.9116997792494481,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 727,
+              "average_precision": 0.8777208891073334
+            },
+            "8": {
+              "f1": 0.8618988902589396,
+              "precision": 0.8175438596491228,
+              "recall": 0.9113428943937418,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 855,
+              "average_precision": 0.9433617392757566
+            },
+            "9": {
+              "f1": 0.6863468634686347,
+              "precision": 0.93,
+              "recall": 0.543859649122807,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 200,
+              "average_precision": 0.7958194728696351
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 701,
+            "event_recall": 0.8076036866359447,
+            "mean_second_coverage": 0.6526701648718028,
+            "short_missed": "91/190",
+            "long_missed": "76/678",
+            "false_alarm_runs": 191,
+            "false_alarm_seconds": 1011,
+            "false_alarm_wake_runs": 9,
+            "overlap_overpredicted_seconds": 700
+          },
+          "nights_improved_vs_control": 7,
+          "nights_regressed_vs_control": 2
+        },
+        "C_aasm_morph": {
+          "name": "C_aasm_morph",
+          "combination": "prob",
+          "preprocess": "none",
+          "decoder_mode": "aasm_morph",
+          "pooled": {
+            "f1": 0.7275749717401423,
+            "precision": 0.7662464985994398,
+            "recall": 0.6926193189011267,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7140,
+            "average_precision": 0.8518215187873053
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.7166573842366516,
+                "cal_f1": 0.8365068942875903
+              },
+              "f1": 0.6952249347458929,
+              "precision": 0.8765001935733643,
+              "recall": 0.5760814249363868,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 2583,
+              "average_precision": 0.8385198968341697
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.133735117117563,
+                "cal_f1": 0.7615062761506276
+              },
+              "f1": 0.6606136505948653,
+              "precision": 0.5404713114754098,
+              "recall": 0.8494363929146538,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 1952,
+              "average_precision": 0.8108660880285083
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.4979854380587713,
+                "cal_f1": 0.7529411764705882
+              },
+              "f1": 0.8072018004501126,
+              "precision": 0.8261036468330134,
+              "recall": 0.7891455812247892,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2605,
+              "average_precision": 0.891799268714429
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7073540561031084,
+              "precision": 0.9084712755598832,
+              "recall": 0.5791433891992551,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1027,
+              "average_precision": 0.881505581518032
+            },
+            "1": {
+              "f1": 0.6326963906581741,
+              "precision": 0.46635367762128327,
+              "recall": 0.9834983498349835,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 639,
+              "average_precision": 0.9153410519681207
+            },
+            "2": {
+              "f1": 0.7407045009784736,
+              "precision": 0.7700915564598169,
+              "recall": 0.7134778510838832,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 983,
+              "average_precision": 0.8196550322615592
+            },
+            "3": {
+              "f1": 0.7488021902806297,
+              "precision": 0.7586685159500693,
+              "recall": 0.7391891891891892,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 721,
+              "average_precision": 0.8160071607362671
+            },
+            "4": {
+              "f1": 0.628731343283582,
+              "precision": 0.5750853242320819,
+              "recall": 0.6934156378600823,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 586,
+              "average_precision": 0.7150571451561266
+            },
+            "5": {
+              "f1": 0.8433591423466349,
+              "precision": 0.9076923076923077,
+              "recall": 0.7875417130144605,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 780,
+              "average_precision": 0.9260652075030671
+            },
+            "6": {
+              "f1": 0.6420545746388443,
+              "precision": 0.9493670886075949,
+              "recall": 0.4850444624090542,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 632,
+              "average_precision": 0.8560809863452384
+            },
+            "7": {
+              "f1": 0.711864406779661,
+              "precision": 0.5777166437414031,
+              "recall": 0.9271523178807947,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 727,
+              "average_precision": 0.875415713721955
+            },
+            "8": {
+              "f1": 0.8539465506525793,
+              "precision": 0.815914489311164,
+              "recall": 0.8956975228161669,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 842,
+              "average_precision": 0.9433505811588612
+            },
+            "9": {
+              "f1": 0.6752293577981652,
+              "precision": 0.9064039408866995,
+              "recall": 0.5380116959064327,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 203,
+              "average_precision": 0.790860785825031
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 667,
+            "event_recall": 0.7684331797235023,
+            "mean_second_coverage": 0.6404458279338345,
+            "short_missed": "104/190",
+            "long_missed": "97/678",
+            "false_alarm_runs": 170,
+            "false_alarm_seconds": 1018,
+            "false_alarm_wake_runs": 6,
+            "overlap_overpredicted_seconds": 651
+          },
+          "nights_improved_vs_control": 4,
+          "nights_regressed_vs_control": 6
+        },
+        "C_hysteresis_aasm": {
+          "name": "C_hysteresis_aasm",
+          "combination": "prob",
+          "preprocess": "none",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.7533345857599099,
+            "precision": 0.7453531598513011,
+            "recall": 0.761488796050133,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 8070,
+            "average_precision": 0.8518215187873053
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7166573842366516,
+                "alpha": 0.75,
+                "cal_f1": 0.8369304556354916
+              },
+              "f1": 0.7460605215451123,
+              "precision": 0.8253625424251774,
+              "recall": 0.6806615776081425,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 3241,
+              "average_precision": 0.8385198968341697
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.133735117117563,
+                "alpha": 1.0,
+                "cal_f1": 0.7597765363128491
+              },
+              "f1": 0.6635041113219481,
+              "precision": 0.5463541666666667,
+              "recall": 0.8446054750402576,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 1920,
+              "average_precision": 0.8108660880285083
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.4979854380587713,
+                "alpha": 0.75,
+                "cal_f1": 0.7751937984496124
+              },
+              "f1": 0.8129879347054648,
+              "precision": 0.78755586112066,
+              "recall": 0.8401173450678401,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2909,
+              "average_precision": 0.891799268714429
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7734882131875641,
+              "precision": 0.8601823708206687,
+              "recall": 0.7026691495965239,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1316,
+              "average_precision": 0.881505581518032
+            },
+            "1": {
+              "f1": 0.6381156316916489,
+              "precision": 0.4722662440570523,
+              "recall": 0.9834983498349835,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 631,
+              "average_precision": 0.9153410519681207
+            },
+            "2": {
+              "f1": 0.7526291723822588,
+              "precision": 0.7309058614564832,
+              "recall": 0.7756833176248822,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1126,
+              "average_precision": 0.8196550322615592
+            },
+            "3": {
+              "f1": 0.7530562347188264,
+              "precision": 0.6875,
+              "recall": 0.8324324324324325,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 896,
+              "average_precision": 0.8160071607362671
+            },
+            "4": {
+              "f1": 0.6364494806421152,
+              "precision": 0.5881326352530541,
+              "recall": 0.6934156378600823,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 573,
+              "average_precision": 0.7150571451561266
+            },
+            "5": {
+              "f1": 0.8495981630309989,
+              "precision": 0.8778173190984578,
+              "recall": 0.8231368186874305,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 843,
+              "average_precision": 0.9260652075030671
+            },
+            "6": {
+              "f1": 0.706286836935167,
+              "precision": 0.899874843554443,
+              "recall": 0.5812449474535166,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 799,
+              "average_precision": 0.8560809863452384
+            },
+            "7": {
+              "f1": 0.7082976903336184,
+              "precision": 0.5782122905027933,
+              "recall": 0.9139072847682119,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 716,
+              "average_precision": 0.875415713721955
+            },
+            "8": {
+              "f1": 0.8529584065612185,
+              "precision": 0.774468085106383,
+              "recall": 0.9491525423728814,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 940,
+              "average_precision": 0.9433505811588612
+            },
+            "9": {
+              "f1": 0.7272727272727273,
+              "precision": 0.9043478260869565,
+              "recall": 0.6081871345029239,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 230,
+              "average_precision": 0.790860785825031
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 699,
+            "event_recall": 0.8052995391705069,
+            "mean_second_coverage": 0.7141105448634232,
+            "short_missed": "93/190",
+            "long_missed": "76/678",
+            "false_alarm_runs": 187,
+            "false_alarm_seconds": 1181,
+            "false_alarm_wake_runs": 9,
+            "overlap_overpredicted_seconds": 874
+          },
+          "nights_improved_vs_control": 8,
+          "nights_regressed_vs_control": 2
+        },
+        "C_smooth3_hysteresis": {
+          "name": "C_smooth3_hysteresis",
+          "combination": "prob",
+          "preprocess": "smooth3",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.7603521356374308,
+            "precision": 0.7840236686390533,
+            "recall": 0.7380681098873275,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7436,
+            "average_precision": 0.8521779225133177
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.6745850716200055,
+                "alpha": 0.85,
+                "cal_f1": 0.8445532435740514
+              },
+              "f1": 0.7383297644539615,
+              "precision": 0.8409756097560975,
+              "recall": 0.6580152671755726,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 3075,
+              "average_precision": 0.8398387252428201
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.3940080996426807,
+                "alpha": 0.65,
+                "cal_f1": 0.76103500761035
+              },
+              "f1": 0.7151079136690648,
+              "precision": 0.64629388816645,
+              "recall": 0.8003220611916264,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 1538,
+              "average_precision": 0.810225483303127
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.48403006847947705,
+                "alpha": 0.85,
+                "cal_f1": 0.7779527559055118
+              },
+              "f1": 0.8108108108108109,
+              "precision": 0.7970244420828906,
+              "recall": 0.8250825082508251,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2823,
+              "average_precision": 0.889899604412693
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7616055846422338,
+              "precision": 0.8700159489633174,
+              "recall": 0.6772191185599007,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1254,
+              "average_precision": 0.8839255154564803
+            },
+            "1": {
+              "f1": 0.7484035759897829,
+              "precision": 0.6104166666666667,
+              "recall": 0.966996699669967,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 480,
+              "average_precision": 0.9058516177024153
+            },
+            "2": {
+              "f1": 0.7469654528478058,
+              "precision": 0.7400555041628122,
+              "recall": 0.7540056550424128,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1081,
+              "average_precision": 0.8174642951608214
+            },
+            "3": {
+              "f1": 0.7544303797468355,
+              "precision": 0.7095238095238096,
+              "recall": 0.8054054054054054,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 840,
+              "average_precision": 0.8159137301980096
+            },
+            "4": {
+              "f1": 0.6581196581196581,
+              "precision": 0.6844444444444444,
+              "recall": 0.6337448559670782,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 450,
+              "average_precision": 0.7133538738422786
+            },
+            "5": {
+              "f1": 0.8498550724637681,
+              "precision": 0.887409200968523,
+              "recall": 0.8153503893214683,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 826,
+              "average_precision": 0.9247125079407558
+            },
+            "6": {
+              "f1": 0.692501258178158,
+              "precision": 0.9173333333333333,
+              "recall": 0.5561843168957155,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 750,
+              "average_precision": 0.8555878590272105
+            },
+            "7": {
+              "f1": 0.7408105560791706,
+              "precision": 0.6463815789473685,
+              "recall": 0.8675496688741722,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 608,
+              "average_precision": 0.8777208891073334
+            },
+            "8": {
+              "f1": 0.8520499108734403,
+              "precision": 0.7827510917030568,
+              "recall": 0.9348109517601043,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 916,
+              "average_precision": 0.9433617392757566
+            },
+            "9": {
+              "f1": 0.7364746945898778,
+              "precision": 0.9134199134199135,
+              "recall": 0.6169590643274854,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 231,
+              "average_precision": 0.7958194728696351
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 686,
+            "event_recall": 0.7903225806451613,
+            "mean_second_coverage": 0.6861159483917755,
+            "short_missed": "100/190",
+            "long_missed": "82/678",
+            "false_alarm_runs": 127,
+            "false_alarm_seconds": 829,
+            "false_alarm_wake_runs": 6,
+            "overlap_overpredicted_seconds": 777
+          },
+          "nights_improved_vs_control": 9,
+          "nights_regressed_vs_control": 1
+        },
+        "C_wake_hysteresis": {
+          "name": "C_wake_hysteresis",
+          "combination": "prob",
+          "preprocess": "wake",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.7601261829652997,
+            "precision": 0.757640548358697,
+            "recall": 0.7626281807823775,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7951,
+            "average_precision": 0.8575572261007087
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7111233996848244,
+                "alpha": 0.75,
+                "cal_f1": 0.8409638554216867
+              },
+              "f1": 0.7491274605612174,
+              "precision": 0.8298793690071141,
+              "recall": 0.6826972010178117,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 3233,
+              "average_precision": 0.8428457982574178
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.13080334364669363,
+                "alpha": 1.0,
+                "cal_f1": 0.7615062761506276
+              },
+              "f1": 0.6787330316742082,
+              "precision": 0.5669546436285097,
+              "recall": 0.8454106280193237,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 1852,
+              "average_precision": 0.8169908243294743
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.4979854380587713,
+                "alpha": 0.75,
+                "cal_f1": 0.7763975155279503
+              },
+              "f1": 0.8192383336313249,
+              "precision": 0.7993719469644103,
+              "recall": 0.8401173450678401,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2866,
+              "average_precision": 0.8987089224120504
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7767521367521367,
+              "precision": 0.8645357686453576,
+              "recall": 0.7051520794537555,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1314,
+              "average_precision": 0.8851782140756418
+            },
+            "1": {
+              "f1": 0.6499454743729552,
+              "precision": 0.48534201954397393,
+              "recall": 0.9834983498349835,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 614,
+              "average_precision": 0.9164636976732242
+            },
+            "2": {
+              "f1": 0.7529734675205856,
+              "precision": 0.7315555555555555,
+              "recall": 0.7756833176248822,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1125,
+              "average_precision": 0.820082839650996
+            },
+            "3": {
+              "f1": 0.7550397067806964,
+              "precision": 0.6889632107023411,
+              "recall": 0.8351351351351352,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 897,
+              "average_precision": 0.8173962890722559
+            },
+            "4": {
+              "f1": 0.6425166825548141,
+              "precision": 0.5985790408525755,
+              "recall": 0.6934156378600823,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 563,
+              "average_precision": 0.7203388922405547
+            },
+            "5": {
+              "f1": 0.8695652173913043,
+              "precision": 0.9215442092154421,
+              "recall": 0.8231368186874305,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 803,
+              "average_precision": 0.9545664021489
+            },
+            "6": {
+              "f1": 0.7100591715976331,
+              "precision": 0.9102402022756005,
+              "recall": 0.582053354890865,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 791,
+              "average_precision": 0.8631361688160545
+            },
+            "7": {
+              "f1": 0.7358156028368794,
+              "precision": 0.6148148148148148,
+              "recall": 0.9161147902869757,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 675,
+              "average_precision": 0.8838114640449625
+            },
+            "8": {
+              "f1": 0.853958944281525,
+              "precision": 0.7761194029850746,
+              "recall": 0.9491525423728814,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 938,
+              "average_precision": 0.944346645788834
+            },
+            "9": {
+              "f1": 0.7294938917975567,
+              "precision": 0.9047619047619048,
+              "recall": 0.6111111111111112,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 231,
+              "average_precision": 0.803023033506827
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 699,
+            "event_recall": 0.8052995391705069,
+            "mean_second_coverage": 0.7151663838656908,
+            "short_missed": "93/190",
+            "long_missed": "76/678",
+            "false_alarm_runs": 180,
+            "false_alarm_seconds": 1123,
+            "false_alarm_wake_runs": 0,
+            "overlap_overpredicted_seconds": 804
+          },
+          "nights_improved_vs_control": 9,
+          "nights_regressed_vs_control": 1
+        },
+        "C_logit_hysteresis": {
+          "name": "C_logit_hysteresis",
+          "combination": "logit",
+          "preprocess": "none",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.7478996904807024,
+            "precision": 0.7463439233484619,
+            "recall": 0.7494619572097734,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7932,
+            "average_precision": 0.8523559194369675
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                8
+              ],
+              "validation_nights": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7542980216090296,
+                "alpha": 0.85,
+                "cal_f1": 0.8413878562577447
+              },
+              "f1": 0.7362086258776329,
+              "precision": 0.8425713348638898,
+              "recall": 0.6536895674300255,
+              "seconds": 102510,
+              "positive_seconds": 3930,
+              "predicted_positive_seconds": 3049,
+              "average_precision": 0.8397883567940584
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                1,
+                4,
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.08645357230601648,
+                "alpha": 1.0,
+                "cal_f1": 0.7600554785020804
+              },
+              "f1": 0.6607650964274423,
+              "precision": 0.5439875065070275,
+              "recall": 0.8413848631239935,
+              "seconds": 84150,
+              "positive_seconds": 1242,
+              "predicted_positive_seconds": 1921,
+              "average_precision": 0.8114377694701351
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                9
+              ],
+              "validation_nights": [
+                2,
+                5,
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5012810489766419,
+                "alpha": 0.65,
+                "cal_f1": 0.7741935483870968
+              },
+              "f1": 0.8106872912638425,
+              "precision": 0.7785280216070223,
+              "recall": 0.8456178951228456,
+              "seconds": 94860,
+              "positive_seconds": 2727,
+              "predicted_positive_seconds": 2962,
+              "average_precision": 0.8926476194839669
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7579908675799086,
+              "precision": 0.8729773462783171,
+              "recall": 0.6697703289882061,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1236,
+              "average_precision": 0.882554723128651
+            },
+            "1": {
+              "f1": 0.6375266524520256,
+              "precision": 0.47086614173228347,
+              "recall": 0.9867986798679867,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 635,
+              "average_precision": 0.9174684519991213
+            },
+            "2": {
+              "f1": 0.7531760435571688,
+              "precision": 0.726159230096238,
+              "recall": 0.7822808671065034,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1143,
+              "average_precision": 0.8193185356612951
+            },
+            "3": {
+              "f1": 0.7556675062972292,
+              "precision": 0.7075471698113207,
+              "recall": 0.8108108108108109,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 848,
+              "average_precision": 0.8197595523642349
+            },
+            "4": {
+              "f1": 0.64,
+              "precision": 0.5957446808510638,
+              "recall": 0.691358024691358,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 564,
+              "average_precision": 0.7169779059113196
+            },
+            "5": {
+              "f1": 0.8498293515358362,
+              "precision": 0.869615832363213,
+              "recall": 0.8309232480533927,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 859,
+              "average_precision": 0.9283530119989495
+            },
+            "6": {
+              "f1": 0.6923076923076923,
+              "precision": 0.925575101488498,
+              "recall": 0.5529506871463218,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 739,
+              "average_precision": 0.8476668185855295
+            },
+            "7": {
+              "f1": 0.6978723404255319,
+              "precision": 0.5678670360110804,
+              "recall": 0.9050772626931567,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 722,
+              "average_precision": 0.8746514585272597
+            },
+            "8": {
+              "f1": 0.8442385639837869,
+              "precision": 0.759375,
+              "recall": 0.9504563233376793,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 960,
+              "average_precision": 0.9451374556129645
+            },
+            "9": {
+              "f1": 0.7253521126760564,
+              "precision": 0.911504424778761,
+              "recall": 0.6023391812865497,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 226,
+              "average_precision": 0.8089256987851489
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 699,
+            "event_recall": 0.8052995391705069,
+            "mean_second_coverage": 0.7027166531462732,
+            "short_missed": "94/190",
+            "long_missed": "75/678",
+            "false_alarm_runs": 187,
+            "false_alarm_seconds": 1177,
+            "false_alarm_wake_runs": 11,
+            "overlap_overpredicted_seconds": 835
+          },
+          "nights_improved_vs_control": 7,
+          "nights_regressed_vs_control": 3
+        }
+      }
+    },
+    "lono": {
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "results": {
+        "C_pointwise": {
+          "name": "C_pointwise",
+          "combination": "prob",
+          "preprocess": "none",
+          "decoder_mode": "pointwise",
+          "pooled": {
+            "f1": 0.7870305870432525,
+            "precision": 0.7873796249366447,
+            "recall": 0.7866818584630966,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7892,
+            "average_precision": 0.8782990125771937
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.7295937105019885,
+                "cal_f1": 0.8015355086372361
+              },
+              "f1": 0.802945301542777,
+              "precision": 0.9226430298146656,
+              "recall": 0.7107386716325264,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1241,
+              "average_precision": 0.928283852599995
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.6683767352004812,
+                "cal_f1": 0.7775412453432677
+              },
+              "f1": 0.8067700987306065,
+              "precision": 0.7044334975369458,
+              "recall": 0.9438943894389439,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 406,
+              "average_precision": 0.9089349182867548
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5199275441467764,
+                "cal_f1": 0.7432703897147449
+              },
+              "f1": 0.7859103385178408,
+              "precision": 0.7635555555555555,
+              "recall": 0.8096135721017907,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1125,
+              "average_precision": 0.869278386633443
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.421484974523386,
+                "cal_f1": 0.7765625
+              },
+              "f1": 0.7530085959885386,
+              "precision": 0.6537313432835821,
+              "recall": 0.8878378378378379,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1005,
+              "average_precision": 0.8774939327207565
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.2142924047075209,
+                "cal_f1": 0.7835926449787836
+              },
+              "f1": 0.6312625250501002,
+              "precision": 0.615234375,
+              "recall": 0.6481481481481481,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 512,
+              "average_precision": 0.6730379067653295
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.3586602897825646,
+                "cal_f1": 0.777122641509434
+              },
+              "f1": 0.8438155136268344,
+              "precision": 0.7978196233894945,
+              "recall": 0.8954393770856507,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1009,
+              "average_precision": 0.9385401727284794
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5736625986794651,
+                "cal_f1": 0.8337691445648113
+              },
+              "f1": 0.7713771377137714,
+              "precision": 0.8700507614213198,
+              "recall": 0.692805173807599,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 985,
+              "average_precision": 0.8742945613212587
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.6364841024080914,
+                "cal_f1": 0.8194382523406153
+              },
+              "f1": 0.7911602209944751,
+              "precision": 0.7920353982300885,
+              "recall": 0.7902869757174393,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 452,
+              "average_precision": 0.9022415870296099
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5764277014633002,
+                "cal_f1": 0.8161073825503355
+              },
+              "f1": 0.8398576512455516,
+              "precision": 0.7704026115342764,
+              "recall": 0.9230769230769231,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 919,
+              "average_precision": 0.9442012484333602
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.6511668937653303,
+                "cal_f1": 0.8280961182994455
+              },
+              "f1": 0.7724137931034483,
+              "precision": 0.9411764705882353,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 238,
+              "average_precision": 0.8653524328404155
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.802945301542777,
+              "precision": 0.9226430298146656,
+              "recall": 0.7107386716325264,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1241,
+              "average_precision": 0.9282838525999954
+            },
+            "1": {
+              "f1": 0.8067700987306065,
+              "precision": 0.7044334975369458,
+              "recall": 0.9438943894389439,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 406,
+              "average_precision": 0.9089349182867549
+            },
+            "2": {
+              "f1": 0.7859103385178408,
+              "precision": 0.7635555555555555,
+              "recall": 0.8096135721017907,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1125,
+              "average_precision": 0.8692783866334429
+            },
+            "3": {
+              "f1": 0.7530085959885386,
+              "precision": 0.6537313432835821,
+              "recall": 0.8878378378378379,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1005,
+              "average_precision": 0.8774939327207564
+            },
+            "4": {
+              "f1": 0.6312625250501002,
+              "precision": 0.615234375,
+              "recall": 0.6481481481481481,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 512,
+              "average_precision": 0.6730379067653296
+            },
+            "5": {
+              "f1": 0.8438155136268344,
+              "precision": 0.7978196233894945,
+              "recall": 0.8954393770856507,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1009,
+              "average_precision": 0.9385401727284794
+            },
+            "6": {
+              "f1": 0.7713771377137714,
+              "precision": 0.8700507614213198,
+              "recall": 0.692805173807599,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 985,
+              "average_precision": 0.8742945613212586
+            },
+            "7": {
+              "f1": 0.7911602209944751,
+              "precision": 0.7920353982300885,
+              "recall": 0.7902869757174393,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 452,
+              "average_precision": 0.90224158702961
+            },
+            "8": {
+              "f1": 0.8398576512455516,
+              "precision": 0.7704026115342764,
+              "recall": 0.9230769230769231,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 919,
+              "average_precision": 0.9442012484333602
+            },
+            "9": {
+              "f1": 0.7724137931034483,
+              "precision": 0.9411764705882353,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 238,
+              "average_precision": 0.8653524328404157
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 738,
+            "event_recall": 0.8502304147465438,
+            "mean_second_coverage": 0.7335711513057303,
+            "short_missed": "85/190",
+            "long_missed": "45/678",
+            "false_alarm_runs": 190,
+            "false_alarm_seconds": 937,
+            "false_alarm_wake_runs": 15,
+            "overlap_overpredicted_seconds": 741
+          },
+          "nights_improved_vs_control": 0,
+          "nights_regressed_vs_control": 0
+        },
+        "C_wake_mask": {
+          "name": "C_wake_mask",
+          "combination": "prob",
+          "preprocess": "wake",
+          "decoder_mode": "pointwise",
+          "pooled": {
+            "f1": 0.7807725748354242,
+            "precision": 0.7663050103620627,
+            "recall": 0.7957969363210533,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 8203,
+            "average_precision": 0.8837884009897568
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.7288342094421386,
+                "cal_f1": 0.8030710172744722
+              },
+              "f1": 0.8033648790746583,
+              "precision": 0.9227053140096618,
+              "recall": 0.7113594040968343,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1242,
+              "average_precision": 0.9291663425132757
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.667065952718256,
+                "cal_f1": 0.7775412453432677
+              },
+              "f1": 0.813655761024182,
+              "precision": 0.715,
+              "recall": 0.9438943894389439,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 400,
+              "average_precision": 0.9104212580935099
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5123356385777407,
+                "cal_f1": 0.7448774608276416
+              },
+              "f1": 0.7854214123006834,
+              "precision": 0.7601410934744268,
+              "recall": 0.8124410933081998,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1134,
+              "average_precision": 0.8694604606505677
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.11831194637343323,
+                "cal_f1": 0.7939733707077785
+              },
+              "f1": 0.6638537271448663,
+              "precision": 0.5082555635319455,
+              "recall": 0.9567567567567568,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1393,
+              "average_precision": 0.879807308483854
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.1605683053905742,
+                "cal_f1": 0.809052333804809
+              },
+              "f1": 0.6352015732546706,
+              "precision": 0.608286252354049,
+              "recall": 0.6646090534979424,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 531,
+              "average_precision": 0.6848482760688736
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.3307576229174856,
+                "cal_f1": 0.7889150943396226
+              },
+              "f1": 0.8901098901098901,
+              "precision": 0.8794788273615635,
+              "recall": 0.9010011123470523,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 921,
+              "average_precision": 0.9595542305464891
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5653611540794419,
+                "cal_f1": 0.8360104594695554
+              },
+              "f1": 0.7765237020316027,
+              "precision": 0.8793456032719836,
+              "recall": 0.6952303961196443,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 978,
+              "average_precision": 0.8807113350594968
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.634296654860183,
+                "cal_f1": 0.8203299152920196
+              },
+              "f1": 0.7937915742793792,
+              "precision": 0.7973273942093542,
+              "recall": 0.7902869757174393,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 449,
+              "average_precision": 0.9110225375512103
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5755019141733634,
+                "cal_f1": 0.8177181208053691
+              },
+              "f1": 0.8413547237076648,
+              "precision": 0.7729257641921398,
+              "recall": 0.9230769230769231,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 916,
+              "average_precision": 0.9450613511702037
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.6476509704689172,
+                "cal_f1": 0.8291523633482968
+              },
+              "f1": 0.774526678141136,
+              "precision": 0.9414225941422594,
+              "recall": 0.6578947368421053,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 239,
+              "average_precision": 0.8684013302492586
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.8033648790746583,
+              "precision": 0.9227053140096618,
+              "recall": 0.7113594040968343,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1242,
+              "average_precision": 0.9291663425132758
+            },
+            "1": {
+              "f1": 0.813655761024182,
+              "precision": 0.715,
+              "recall": 0.9438943894389439,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 400,
+              "average_precision": 0.9104212580935097
+            },
+            "2": {
+              "f1": 0.7854214123006834,
+              "precision": 0.7601410934744268,
+              "recall": 0.8124410933081998,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1134,
+              "average_precision": 0.8694604606505677
+            },
+            "3": {
+              "f1": 0.6638537271448663,
+              "precision": 0.5082555635319455,
+              "recall": 0.9567567567567568,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1393,
+              "average_precision": 0.879807308483854
+            },
+            "4": {
+              "f1": 0.6352015732546706,
+              "precision": 0.608286252354049,
+              "recall": 0.6646090534979424,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 531,
+              "average_precision": 0.6848482760688734
+            },
+            "5": {
+              "f1": 0.8901098901098901,
+              "precision": 0.8794788273615635,
+              "recall": 0.9010011123470523,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 921,
+              "average_precision": 0.9595542305464893
+            },
+            "6": {
+              "f1": 0.7765237020316027,
+              "precision": 0.8793456032719836,
+              "recall": 0.6952303961196443,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 978,
+              "average_precision": 0.8807113350594968
+            },
+            "7": {
+              "f1": 0.7937915742793792,
+              "precision": 0.7973273942093542,
+              "recall": 0.7902869757174393,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 449,
+              "average_precision": 0.9110225375512103
+            },
+            "8": {
+              "f1": 0.8413547237076648,
+              "precision": 0.7729257641921398,
+              "recall": 0.9230769230769231,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 916,
+              "average_precision": 0.9450613511702037
+            },
+            "9": {
+              "f1": 0.774526678141136,
+              "precision": 0.9414225941422594,
+              "recall": 0.6578947368421053,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 239,
+              "average_precision": 0.8684013302492586
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 744,
+            "event_recall": 0.8571428571428571,
+            "mean_second_coverage": 0.7471649899427717,
+            "short_missed": "81/190",
+            "long_missed": "43/678",
+            "false_alarm_runs": 204,
+            "false_alarm_seconds": 1104,
+            "false_alarm_wake_runs": 0,
+            "overlap_overpredicted_seconds": 813
+          },
+          "nights_improved_vs_control": 8,
+          "nights_regressed_vs_control": 2
+        },
+        "C_smooth3": {
+          "name": "C_smooth3",
+          "combination": "prob",
+          "preprocess": "smooth3",
+          "decoder_mode": "pointwise",
+          "pooled": {
+            "f1": 0.7872730723005883,
+            "precision": 0.7867256637168142,
+            "recall": 0.7878212431953412,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7910,
+            "average_precision": 0.8771767704839495
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5058906673143311,
+                "cal_f1": 0.8034305317324185
+              },
+              "f1": 0.8399503722084367,
+              "precision": 0.8394296342219467,
+              "recall": 0.840471756672874,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1613,
+              "average_precision": 0.9314420744552938
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.62056257876257,
+                "cal_f1": 0.77700904736562
+              },
+              "f1": 0.8097281831187411,
+              "precision": 0.7146464646464646,
+              "recall": 0.933993399339934,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 396,
+              "average_precision": 0.8937745091991488
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.4948672771350385,
+                "cal_f1": 0.7360385697067096
+              },
+              "f1": 0.7834017327861377,
+              "precision": 0.758833922261484,
+              "recall": 0.8096135721017907,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1132,
+              "average_precision": 0.8638860938086764
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.4339566001579336,
+                "cal_f1": 0.77578125
+              },
+              "f1": 0.7575406032482599,
+              "precision": 0.6636178861788617,
+              "recall": 0.8824324324324324,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 984,
+              "average_precision": 0.8707254794806674
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.36132698838107385,
+                "cal_f1": 0.7825425019030703
+              },
+              "f1": 0.6172839506172839,
+              "precision": 0.6790123456790124,
+              "recall": 0.565843621399177,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 405,
+              "average_precision": 0.6710385893234214
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.36321183997316153,
+                "cal_f1": 0.7788915094339622
+              },
+              "f1": 0.8342916884474647,
+              "precision": 0.7869822485207101,
+              "recall": 0.8876529477196885,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1014,
+              "average_precision": 0.9354566146677094
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.7205142424379786,
+                "cal_f1": 0.8323554065381391
+              },
+              "f1": 0.7106854838709677,
+              "precision": 0.9437751004016064,
+              "recall": 0.5699272433306386,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 747,
+              "average_precision": 0.8719251601479544
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.591226330333286,
+                "cal_f1": 0.8203299152920196
+              },
+              "f1": 0.7978021978021979,
+              "precision": 0.7943107221006565,
+              "recall": 0.8013245033112583,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 457,
+              "average_precision": 0.9026044612230183
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.5450675222443204,
+                "cal_f1": 0.8161073825503355
+              },
+              "f1": 0.8361916026020106,
+              "precision": 0.7651515151515151,
+              "recall": 0.9217731421121251,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 924,
+              "average_precision": 0.9410764453501188
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "pointwise",
+                "threshold": 0.6070972017115934,
+                "cal_f1": 0.8307367309215739
+              },
+              "f1": 0.7793103448275862,
+              "precision": 0.9495798319327731,
+              "recall": 0.6608187134502924,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 238,
+              "average_precision": 0.8632533502590634
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.8399503722084367,
+              "precision": 0.8394296342219467,
+              "recall": 0.840471756672874,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1613,
+              "average_precision": 0.9314420744552938
+            },
+            "1": {
+              "f1": 0.8097281831187411,
+              "precision": 0.7146464646464646,
+              "recall": 0.933993399339934,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 396,
+              "average_precision": 0.8937755719932773
+            },
+            "2": {
+              "f1": 0.7834017327861377,
+              "precision": 0.758833922261484,
+              "recall": 0.8096135721017907,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1132,
+              "average_precision": 0.8638860938086764
+            },
+            "3": {
+              "f1": 0.7575406032482599,
+              "precision": 0.6636178861788617,
+              "recall": 0.8824324324324324,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 984,
+              "average_precision": 0.8707254794806676
+            },
+            "4": {
+              "f1": 0.6172839506172839,
+              "precision": 0.6790123456790124,
+              "recall": 0.565843621399177,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 405,
+              "average_precision": 0.6710385893234215
+            },
+            "5": {
+              "f1": 0.8342916884474647,
+              "precision": 0.7869822485207101,
+              "recall": 0.8876529477196885,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1014,
+              "average_precision": 0.9354566146677095
+            },
+            "6": {
+              "f1": 0.7106854838709677,
+              "precision": 0.9437751004016064,
+              "recall": 0.5699272433306386,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 747,
+              "average_precision": 0.8719251601479544
+            },
+            "7": {
+              "f1": 0.7978021978021979,
+              "precision": 0.7943107221006565,
+              "recall": 0.8013245033112583,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 457,
+              "average_precision": 0.9026044612230183
+            },
+            "8": {
+              "f1": 0.8361916026020106,
+              "precision": 0.7651515151515151,
+              "recall": 0.9217731421121251,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 924,
+              "average_precision": 0.9410764453501188
+            },
+            "9": {
+              "f1": 0.7793103448275862,
+              "precision": 0.9495798319327731,
+              "recall": 0.6608187134502924,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 238,
+              "average_precision": 0.8632533502590635
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 729,
+            "event_recall": 0.8398617511520737,
+            "mean_second_coverage": 0.73034334002339,
+            "short_missed": "93/190",
+            "long_missed": "46/678",
+            "false_alarm_runs": 155,
+            "false_alarm_seconds": 883,
+            "false_alarm_wake_runs": 11,
+            "overlap_overpredicted_seconds": 804
+          },
+          "nights_improved_vs_control": 5,
+          "nights_regressed_vs_control": 5
+        },
+        "C_aasm_morph": {
+          "name": "C_aasm_morph",
+          "combination": "prob",
+          "preprocess": "none",
+          "decoder_mode": "aasm_morph",
+          "pooled": {
+            "f1": 0.7860145204432556,
+            "precision": 0.7908496732026143,
+            "recall": 0.7812381314090391,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7803,
+            "average_precision": 0.8782990125771937
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.7295937105019885,
+                "cal_f1": 0.8007722007722008
+              },
+              "f1": 0.7995773159563226,
+              "precision": 0.9242671009771987,
+              "recall": 0.7045313469894475,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1228,
+              "average_precision": 0.928283852599995
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.6683767352004812,
+                "cal_f1": 0.7775401069518717
+              },
+              "f1": 0.8022598870056498,
+              "precision": 0.7012345679012346,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 405,
+              "average_precision": 0.9089349182867548
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.5199275441467764,
+                "cal_f1": 0.7453516572352465
+              },
+              "f1": 0.7828492392807745,
+              "precision": 0.766245487364621,
+              "recall": 0.8001885014137606,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1108,
+              "average_precision": 0.869278386633443
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.421484974523386,
+                "cal_f1": 0.7761662093296746
+              },
+              "f1": 0.7551963048498845,
+              "precision": 0.6592741935483871,
+              "recall": 0.8837837837837837,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 992,
+              "average_precision": 0.8774939327207565
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.2142924047075209,
+                "cal_f1": 0.7862559241706161
+              },
+              "f1": 0.6282828282828283,
+              "precision": 0.6170634920634921,
+              "recall": 0.6399176954732511,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 504,
+              "average_precision": 0.6730379067653295
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.3586602897825646,
+                "cal_f1": 0.7768841227286267
+              },
+              "f1": 0.8428796636889122,
+              "precision": 0.798804780876494,
+              "recall": 0.8921023359288098,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1004,
+              "average_precision": 0.9385401727284794
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.5736625986794651,
+                "cal_f1": 0.8336462636124672
+              },
+              "f1": 0.7733454215775158,
+              "precision": 0.8802889576883385,
+              "recall": 0.6895715440582053,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 969,
+              "average_precision": 0.8742945613212587
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.6364841024080914,
+                "cal_f1": 0.8234767025089605
+              },
+              "f1": 0.7919463087248322,
+              "precision": 0.8027210884353742,
+              "recall": 0.7814569536423841,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 441,
+              "average_precision": 0.9022415870296099
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.5764277014633002,
+                "cal_f1": 0.8151939655172413
+              },
+              "f1": 0.8377896613190731,
+              "precision": 0.769650655021834,
+              "recall": 0.9191655801825294,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 916,
+              "average_precision": 0.9442012484333602
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "aasm_morph",
+                "threshold": 0.6511668937653303,
+                "cal_f1": 0.8301986754966887
+              },
+              "f1": 0.7750865051903114,
+              "precision": 0.9491525423728814,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 236,
+              "average_precision": 0.8653524328404155
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.7995773159563226,
+              "precision": 0.9242671009771987,
+              "recall": 0.7045313469894475,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1228,
+              "average_precision": 0.9282838525999954
+            },
+            "1": {
+              "f1": 0.8022598870056498,
+              "precision": 0.7012345679012346,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 405,
+              "average_precision": 0.9089349182867549
+            },
+            "2": {
+              "f1": 0.7828492392807745,
+              "precision": 0.766245487364621,
+              "recall": 0.8001885014137606,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1108,
+              "average_precision": 0.8692783866334429
+            },
+            "3": {
+              "f1": 0.7551963048498845,
+              "precision": 0.6592741935483871,
+              "recall": 0.8837837837837837,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 992,
+              "average_precision": 0.8774939327207564
+            },
+            "4": {
+              "f1": 0.6282828282828283,
+              "precision": 0.6170634920634921,
+              "recall": 0.6399176954732511,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 504,
+              "average_precision": 0.6730379067653296
+            },
+            "5": {
+              "f1": 0.8428796636889122,
+              "precision": 0.798804780876494,
+              "recall": 0.8921023359288098,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1004,
+              "average_precision": 0.9385401727284794
+            },
+            "6": {
+              "f1": 0.7733454215775158,
+              "precision": 0.8802889576883385,
+              "recall": 0.6895715440582053,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 969,
+              "average_precision": 0.8742945613212586
+            },
+            "7": {
+              "f1": 0.7919463087248322,
+              "precision": 0.8027210884353742,
+              "recall": 0.7814569536423841,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 441,
+              "average_precision": 0.90224158702961
+            },
+            "8": {
+              "f1": 0.8377896613190731,
+              "precision": 0.769650655021834,
+              "recall": 0.9191655801825294,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 916,
+              "average_precision": 0.9442012484333602
+            },
+            "9": {
+              "f1": 0.7750865051903114,
+              "precision": 0.9491525423728814,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 236,
+              "average_precision": 0.8653524328404157
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 706,
+            "event_recall": 0.8133640552995391,
+            "mean_second_coverage": 0.7240513316476618,
+            "short_missed": "102/190",
+            "long_missed": "60/678",
+            "false_alarm_runs": 140,
+            "false_alarm_seconds": 892,
+            "false_alarm_wake_runs": 14,
+            "overlap_overpredicted_seconds": 740
+          },
+          "nights_improved_vs_control": 4,
+          "nights_regressed_vs_control": 6
+        },
+        "C_hysteresis_aasm": {
+          "name": "C_hysteresis_aasm",
+          "combination": "prob",
+          "preprocess": "none",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.7883512097779996,
+            "precision": 0.7768219245422145,
+            "recall": 0.8002278769464489,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 8137,
+            "average_precision": 0.8782990125771937
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7295937105019885,
+                "alpha": 0.75,
+                "cal_f1": 0.8051391862955032
+              },
+              "f1": 0.8302370275464446,
+              "precision": 0.8577101257445401,
+              "recall": 0.8044692737430168,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1511,
+              "average_precision": 0.928283852599995
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.6683767352004812,
+                "alpha": 1.0,
+                "cal_f1": 0.7780160857908848
+              },
+              "f1": 0.8102710413694721,
+              "precision": 0.7135678391959799,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 398,
+              "average_precision": 0.9089349182867548
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7201340780655552,
+                "alpha": 0.75,
+                "cal_f1": 0.7423544197737746
+              },
+              "f1": 0.7838724800750118,
+              "precision": 0.7798507462686567,
+              "recall": 0.7879359095193214,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1072,
+              "average_precision": 0.869278386633443
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.421484974523386,
+                "alpha": 0.65,
+                "cal_f1": 0.7804511278195488
+              },
+              "f1": 0.7290427257977286,
+              "precision": 0.6077547339945897,
+              "recall": 0.9108108108108108,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1109,
+              "average_precision": 0.8774939327207565
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.34195300816868607,
+                "alpha": 0.65,
+                "cal_f1": 0.7885409079873755
+              },
+              "f1": 0.6367432150313153,
+              "precision": 0.6461864406779662,
+              "recall": 0.6275720164609053,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 472,
+              "average_precision": 0.6730379067653295
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5005150857071093,
+                "alpha": 0.85,
+                "cal_f1": 0.7775689223057645
+              },
+              "f1": 0.8538713195201745,
+              "precision": 0.8374331550802139,
+              "recall": 0.8709677419354839,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 935,
+              "average_precision": 0.9385401727284794
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5736625986794651,
+                "alpha": 1.0,
+                "cal_f1": 0.8349003384731102
+              },
+              "f1": 0.7722323049001815,
+              "precision": 0.8800413650465356,
+              "recall": 0.6879547291835085,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 967,
+              "average_precision": 0.8742945613212587
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.8749195848902042,
+                "alpha": 0.75,
+                "cal_f1": 0.822550831792976
+              },
+              "f1": 0.7753705815279361,
+              "precision": 0.8018867924528302,
+              "recall": 0.7505518763796909,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 424,
+              "average_precision": 0.9022415870296099
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5764277014633002,
+                "alpha": 0.75,
+                "cal_f1": 0.8179271708683473
+              },
+              "f1": 0.8179775280898877,
+              "precision": 0.7186574531095755,
+              "recall": 0.9491525423728814,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 1013,
+              "average_precision": 0.9442012484333602
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.6511668937653303,
+                "alpha": 1.0,
+                "cal_f1": 0.8292682926829268
+              },
+              "f1": 0.7750865051903114,
+              "precision": 0.9491525423728814,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 236,
+              "average_precision": 0.8653524328404155
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.8302370275464446,
+              "precision": 0.8577101257445401,
+              "recall": 0.8044692737430168,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1511,
+              "average_precision": 0.9282838525999954
+            },
+            "1": {
+              "f1": 0.8102710413694721,
+              "precision": 0.7135678391959799,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 398,
+              "average_precision": 0.9089349182867549
+            },
+            "2": {
+              "f1": 0.7838724800750118,
+              "precision": 0.7798507462686567,
+              "recall": 0.7879359095193214,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1072,
+              "average_precision": 0.8692783866334429
+            },
+            "3": {
+              "f1": 0.7290427257977286,
+              "precision": 0.6077547339945897,
+              "recall": 0.9108108108108108,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1109,
+              "average_precision": 0.8774939327207564
+            },
+            "4": {
+              "f1": 0.6367432150313153,
+              "precision": 0.6461864406779662,
+              "recall": 0.6275720164609053,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 472,
+              "average_precision": 0.6730379067653296
+            },
+            "5": {
+              "f1": 0.8538713195201745,
+              "precision": 0.8374331550802139,
+              "recall": 0.8709677419354839,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 935,
+              "average_precision": 0.9385401727284794
+            },
+            "6": {
+              "f1": 0.7722323049001815,
+              "precision": 0.8800413650465356,
+              "recall": 0.6879547291835085,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 967,
+              "average_precision": 0.8742945613212586
+            },
+            "7": {
+              "f1": 0.7753705815279361,
+              "precision": 0.8018867924528302,
+              "recall": 0.7505518763796909,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 424,
+              "average_precision": 0.90224158702961
+            },
+            "8": {
+              "f1": 0.8179775280898877,
+              "precision": 0.7186574531095755,
+              "recall": 0.9491525423728814,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 1013,
+              "average_precision": 0.9442012484333602
+            },
+            "9": {
+              "f1": 0.7750865051903114,
+              "precision": 0.9491525423728814,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 236,
+              "average_precision": 0.8653524328404157
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 710,
+            "event_recall": 0.8179723502304147,
+            "mean_second_coverage": 0.7444611929249756,
+            "short_missed": "102/190",
+            "long_missed": "56/678",
+            "false_alarm_runs": 135,
+            "false_alarm_seconds": 939,
+            "false_alarm_wake_runs": 8,
+            "overlap_overpredicted_seconds": 877
+          },
+          "nights_improved_vs_control": 6,
+          "nights_regressed_vs_control": 4
+        },
+        "C_smooth3_hysteresis": {
+          "name": "C_smooth3_hysteresis",
+          "combination": "prob",
+          "preprocess": "smooth3",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.7798891034826491,
+            "precision": 0.7677870461236507,
+            "recall": 0.7923787821243196,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 8152,
+            "average_precision": 0.8771767704839495
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5058906673143311,
+                "alpha": 1.0,
+                "cal_f1": 0.8067632850241546
+              },
+              "f1": 0.8379471228615863,
+              "precision": 0.8397755610972568,
+              "recall": 0.8361266294227188,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1604,
+              "average_precision": 0.9314420744552938
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7241653754665622,
+                "alpha": 0.75,
+                "cal_f1": 0.780564263322884
+              },
+              "f1": 0.7939142461964038,
+              "precision": 0.6833333333333333,
+              "recall": 0.9471947194719472,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 420,
+              "average_precision": 0.8937745091991488
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.4948672771350385,
+                "alpha": 0.85,
+                "cal_f1": 0.7376543209876543
+              },
+              "f1": 0.7740511915269197,
+              "precision": 0.7278008298755186,
+              "recall": 0.8265786993402451,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1205,
+              "average_precision": 0.8638860938086764
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.4339566001579336,
+                "alpha": 0.75,
+                "cal_f1": 0.7796101949025487
+              },
+              "f1": 0.7224334600760456,
+              "precision": 0.6039963669391463,
+              "recall": 0.8986486486486487,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1101,
+              "average_precision": 0.8707254794806674
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.24151249945163575,
+                "alpha": 1.0,
+                "cal_f1": 0.7824852071005917
+              },
+              "f1": 0.6358974358974359,
+              "precision": 0.6339468302658486,
+              "recall": 0.6378600823045267,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 489,
+              "average_precision": 0.6710385893234214
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.36321183997316153,
+                "alpha": 1.0,
+                "cal_f1": 0.7789661319073083
+              },
+              "f1": 0.8344718864950079,
+              "precision": 0.7908366533864541,
+              "recall": 0.8832035595105673,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1004,
+              "average_precision": 0.9354566146677094
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7205142424379786,
+                "alpha": 1.0,
+                "cal_f1": 0.8317914213624895
+              },
+              "f1": 0.7022357723577236,
+              "precision": 0.945280437756498,
+              "recall": 0.5586095392077607,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 731,
+              "average_precision": 0.8719251601479544
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.591226330333286,
+                "alpha": 1.0,
+                "cal_f1": 0.8236877523553163
+              },
+              "f1": 0.7968923418423973,
+              "precision": 0.8013392857142857,
+              "recall": 0.7924944812362031,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 448,
+              "average_precision": 0.9026044612230183
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5450675222443204,
+                "alpha": 1.0,
+                "cal_f1": 0.8159311087190527
+              },
+              "f1": 0.8377896613190731,
+              "precision": 0.769650655021834,
+              "recall": 0.9191655801825294,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 916,
+              "average_precision": 0.9410764453501188
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.6070972017115934,
+                "alpha": 1.0,
+                "cal_f1": 0.8290485025178903
+              },
+              "f1": 0.7777777777777778,
+              "precision": 0.9572649572649573,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 234,
+              "average_precision": 0.8632533502590634
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.8379471228615863,
+              "precision": 0.8397755610972568,
+              "recall": 0.8361266294227188,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1604,
+              "average_precision": 0.9314420744552938
+            },
+            "1": {
+              "f1": 0.7939142461964038,
+              "precision": 0.6833333333333333,
+              "recall": 0.9471947194719472,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 420,
+              "average_precision": 0.8937755719932773
+            },
+            "2": {
+              "f1": 0.7740511915269197,
+              "precision": 0.7278008298755186,
+              "recall": 0.8265786993402451,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1205,
+              "average_precision": 0.8638860938086764
+            },
+            "3": {
+              "f1": 0.7224334600760456,
+              "precision": 0.6039963669391463,
+              "recall": 0.8986486486486487,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1101,
+              "average_precision": 0.8707254794806676
+            },
+            "4": {
+              "f1": 0.6358974358974359,
+              "precision": 0.6339468302658486,
+              "recall": 0.6378600823045267,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 489,
+              "average_precision": 0.6710385893234215
+            },
+            "5": {
+              "f1": 0.8344718864950079,
+              "precision": 0.7908366533864541,
+              "recall": 0.8832035595105673,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 1004,
+              "average_precision": 0.9354566146677095
+            },
+            "6": {
+              "f1": 0.7022357723577236,
+              "precision": 0.945280437756498,
+              "recall": 0.5586095392077607,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 731,
+              "average_precision": 0.8719251601479544
+            },
+            "7": {
+              "f1": 0.7968923418423973,
+              "precision": 0.8013392857142857,
+              "recall": 0.7924944812362031,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 448,
+              "average_precision": 0.9026044612230183
+            },
+            "8": {
+              "f1": 0.8377896613190731,
+              "precision": 0.769650655021834,
+              "recall": 0.9191655801825294,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 916,
+              "average_precision": 0.9410764453501188
+            },
+            "9": {
+              "f1": 0.7777777777777778,
+              "precision": 0.9572649572649573,
+              "recall": 0.6549707602339181,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 234,
+              "average_precision": 0.8632533502590635
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 707,
+            "event_recall": 0.8145161290322581,
+            "mean_second_coverage": 0.7323390006833227,
+            "short_missed": "104/190",
+            "long_missed": "57/678",
+            "false_alarm_runs": 144,
+            "false_alarm_seconds": 978,
+            "false_alarm_wake_runs": 12,
+            "overlap_overpredicted_seconds": 915
+          },
+          "nights_improved_vs_control": 4,
+          "nights_regressed_vs_control": 6
+        },
+        "C_wake_hysteresis": {
+          "name": "C_wake_hysteresis",
+          "combination": "prob",
+          "preprocess": "wake",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.784272960743549,
+            "precision": 0.7584861028976937,
+            "recall": 0.8118749208760603,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 8455,
+            "average_precision": 0.8837884009897568
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7288342094421386,
+                "alpha": 0.75,
+                "cal_f1": 0.8075687254551945
+              },
+              "f1": 0.831302116741501,
+              "precision": 0.8599867285998672,
+              "recall": 0.8044692737430168,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1507,
+              "average_precision": 0.9291663425132757
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.667065952718256,
+                "alpha": 1.0,
+                "cal_f1": 0.777599142550911
+              },
+              "f1": 0.8172661870503597,
+              "precision": 0.7244897959183674,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 392,
+              "average_precision": 0.9104212580935099
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5123356385777407,
+                "alpha": 1.0,
+                "cal_f1": 0.7457351746547523
+              },
+              "f1": 0.782528735632184,
+              "precision": 0.7639138240574507,
+              "recall": 0.8020735155513666,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1114,
+              "average_precision": 0.8694604606505677
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.11831194637343323,
+                "alpha": 1.0,
+                "cal_f1": 0.7951977401129944
+              },
+              "f1": 0.667610953729934,
+              "precision": 0.5130624092888244,
+              "recall": 0.9554054054054054,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1378,
+              "average_precision": 0.879807308483854
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.1605683053905742,
+                "alpha": 1.0,
+                "cal_f1": 0.8091964920597298
+              },
+              "f1": 0.6356435643564357,
+              "precision": 0.6125954198473282,
+              "recall": 0.6604938271604939,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 524,
+              "average_precision": 0.6848482760688736
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.3307576229174856,
+                "alpha": 1.0,
+                "cal_f1": 0.7890671420083185
+              },
+              "f1": 0.8898678414096917,
+              "precision": 0.88113413304253,
+              "recall": 0.8987764182424917,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 917,
+              "average_precision": 0.9595542305464891
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5653611540794419,
+                "alpha": 1.0,
+                "cal_f1": 0.837593984962406
+              },
+              "f1": 0.7772209567198177,
+              "precision": 0.8903966597077244,
+              "recall": 0.6895715440582053,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 958,
+              "average_precision": 0.8807113350594968
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.8749195848902042,
+                "alpha": 0.75,
+                "cal_f1": 0.8233117483811286
+              },
+              "f1": 0.7798165137614679,
+              "precision": 0.8114558472553699,
+              "recall": 0.7505518763796909,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 419,
+              "average_precision": 0.9110225375512103
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5755019141733634,
+                "alpha": 0.75,
+                "cal_f1": 0.8201071701964787
+              },
+              "f1": 0.8198198198198198,
+              "precision": 0.7215064420218038,
+              "recall": 0.9491525423728814,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 1009,
+              "average_precision": 0.9450613511702037
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.6476509704689172,
+                "alpha": 1.0,
+                "cal_f1": 0.8303287380699894
+              },
+              "f1": 0.7772020725388601,
+              "precision": 0.9493670886075949,
+              "recall": 0.6578947368421053,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 237,
+              "average_precision": 0.8684013302492586
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.831302116741501,
+              "precision": 0.8599867285998672,
+              "recall": 0.8044692737430168,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1507,
+              "average_precision": 0.9291663425132758
+            },
+            "1": {
+              "f1": 0.8172661870503597,
+              "precision": 0.7244897959183674,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 392,
+              "average_precision": 0.9104212580935097
+            },
+            "2": {
+              "f1": 0.782528735632184,
+              "precision": 0.7639138240574507,
+              "recall": 0.8020735155513666,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1114,
+              "average_precision": 0.8694604606505677
+            },
+            "3": {
+              "f1": 0.667610953729934,
+              "precision": 0.5130624092888244,
+              "recall": 0.9554054054054054,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1378,
+              "average_precision": 0.879807308483854
+            },
+            "4": {
+              "f1": 0.6356435643564357,
+              "precision": 0.6125954198473282,
+              "recall": 0.6604938271604939,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 524,
+              "average_precision": 0.6848482760688734
+            },
+            "5": {
+              "f1": 0.8898678414096917,
+              "precision": 0.88113413304253,
+              "recall": 0.8987764182424917,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 917,
+              "average_precision": 0.9595542305464893
+            },
+            "6": {
+              "f1": 0.7772209567198177,
+              "precision": 0.8903966597077244,
+              "recall": 0.6895715440582053,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 958,
+              "average_precision": 0.8807113350594968
+            },
+            "7": {
+              "f1": 0.7798165137614679,
+              "precision": 0.8114558472553699,
+              "recall": 0.7505518763796909,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 419,
+              "average_precision": 0.9110225375512103
+            },
+            "8": {
+              "f1": 0.8198198198198198,
+              "precision": 0.7215064420218038,
+              "recall": 0.9491525423728814,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 1009,
+              "average_precision": 0.9450613511702037
+            },
+            "9": {
+              "f1": 0.7772020725388601,
+              "precision": 0.9493670886075949,
+              "recall": 0.6578947368421053,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 237,
+              "average_precision": 0.8684013302492586
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 724,
+            "event_recall": 0.8341013824884793,
+            "mean_second_coverage": 0.7620254125500431,
+            "short_missed": "93/190",
+            "long_missed": "51/678",
+            "false_alarm_runs": 157,
+            "false_alarm_seconds": 1114,
+            "false_alarm_wake_runs": 0,
+            "overlap_overpredicted_seconds": 928
+          },
+          "nights_improved_vs_control": 6,
+          "nights_regressed_vs_control": 4
+        },
+        "C_logit_hysteresis": {
+          "name": "C_logit_hysteresis",
+          "combination": "logit",
+          "preprocess": "none",
+          "decoder_mode": "hysteresis",
+          "pooled": {
+            "f1": 0.7793780270201377,
+            "precision": 0.7846785576799692,
+            "recall": 0.7741486264084061,
+            "seconds": 281520,
+            "positive_seconds": 7899,
+            "predicted_positive_seconds": 7793,
+            "average_precision": 0.8825462022404227
+          },
+          "folds": [
+            {
+              "fold": 0,
+              "calibration_nights": [
+                1,
+                2
+              ],
+              "validation_nights": [
+                0
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7775345385217033,
+                "alpha": 0.75,
+                "cal_f1": 0.8052781740370899
+              },
+              "f1": 0.8304093567251462,
+              "precision": 0.8711656441717791,
+              "recall": 0.7932960893854749,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1467,
+              "average_precision": 0.9290886499078005
+            },
+            {
+              "fold": 1,
+              "calibration_nights": [
+                2,
+                3
+              ],
+              "validation_nights": [
+                1
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.6957819644158907,
+                "alpha": 1.0,
+                "cal_f1": 0.7763193142244843
+              },
+              "f1": 0.8091168091168092,
+              "precision": 0.7117794486215538,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 399,
+              "average_precision": 0.922371987724903
+            },
+            {
+              "fold": 2,
+              "calibration_nights": [
+                3,
+                4
+              ],
+              "validation_nights": [
+                2
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.7603140941565582,
+                "alpha": 0.75,
+                "cal_f1": 0.7437946992006731
+              },
+              "f1": 0.780556866446437,
+              "precision": 0.781663516068053,
+              "recall": 0.7794533459000943,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1058,
+              "average_precision": 0.867802868103817
+            },
+            {
+              "fold": 3,
+              "calibration_nights": [
+                4,
+                5
+              ],
+              "validation_nights": [
+                3
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.40388022987020117,
+                "alpha": 0.65,
+                "cal_f1": 0.780801209372638
+              },
+              "f1": 0.7318681318681318,
+              "precision": 0.6166666666666667,
+              "recall": 0.9,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1080,
+              "average_precision": 0.8814062722564582
+            },
+            {
+              "fold": 4,
+              "calibration_nights": [
+                5,
+                6
+              ],
+              "validation_nights": [
+                4
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.3068289829363414,
+                "alpha": 0.65,
+                "cal_f1": 0.7918707149853085
+              },
+              "f1": 0.6205405405405405,
+              "precision": 0.6537585421412301,
+              "recall": 0.5905349794238683,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 439,
+              "average_precision": 0.6754336987266316
+            },
+            {
+              "fold": 5,
+              "calibration_nights": [
+                6,
+                7
+              ],
+              "validation_nights": [
+                5
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.3249161214158118,
+                "alpha": 1.0,
+                "cal_f1": 0.7777447188336805
+              },
+              "f1": 0.8582129481005886,
+              "precision": 0.8268041237113402,
+              "recall": 0.8921023359288098,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 970,
+              "average_precision": 0.9421881509810819
+            },
+            {
+              "fold": 6,
+              "calibration_nights": [
+                7,
+                8
+              ],
+              "validation_nights": [
+                6
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 16
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.8101488011313707,
+                "alpha": 1.0,
+                "cal_f1": 0.8362869198312236
+              },
+              "f1": 0.6954288649203904,
+              "precision": 0.9535211267605633,
+              "recall": 0.5472918350848828,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 710,
+              "average_precision": 0.8757285157093023
+            },
+            {
+              "fold": 7,
+              "calibration_nights": [
+                8,
+                9
+              ],
+              "validation_nights": [
+                7
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.9044856556301626,
+                "alpha": 0.75,
+                "cal_f1": 0.8269497000461468
+              },
+              "f1": 0.7772727272727272,
+              "precision": 0.8009367681498829,
+              "recall": 0.7549668874172185,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 427,
+              "average_precision": 0.9044399027613835
+            },
+            {
+              "fold": 8,
+              "calibration_nights": [
+                9,
+                0
+              ],
+              "validation_nights": [
+                8
+              ],
+              "chosen_epochs": {
+                "gru": 16,
+                "tcn": 32,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.5934638067980099,
+                "alpha": 0.75,
+                "cal_f1": 0.8175519630484989
+              },
+              "f1": 0.8243243243243243,
+              "precision": 0.7254707631318137,
+              "recall": 0.954367666232073,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 1009,
+              "average_precision": 0.9471144063070672
+            },
+            {
+              "fold": 9,
+              "calibration_nights": [
+                0,
+                1
+              ],
+              "validation_nights": [
+                9
+              ],
+              "chosen_epochs": {
+                "gru": 32,
+                "tcn": 16,
+                "unet": 32
+              },
+              "decoder": {
+                "mode": "hysteresis",
+                "threshold": 0.6906487471854735,
+                "alpha": 1.0,
+                "cal_f1": 0.8296571884134999
+              },
+              "f1": 0.7638888888888888,
+              "precision": 0.9401709401709402,
+              "recall": 0.6432748538011696,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 234,
+              "average_precision": 0.8634108315336969
+            }
+          ],
+          "per_night": {
+            "0": {
+              "f1": 0.8304093567251462,
+              "precision": 0.8711656441717791,
+              "recall": 0.7932960893854749,
+              "seconds": 24660,
+              "positive_seconds": 1611,
+              "predicted_positive_seconds": 1467,
+              "average_precision": 0.929088653227829
+            },
+            "1": {
+              "f1": 0.8091168091168092,
+              "precision": 0.7117794486215538,
+              "recall": 0.9372937293729373,
+              "seconds": 28830,
+              "positive_seconds": 303,
+              "predicted_positive_seconds": 399,
+              "average_precision": 0.9223719877249028
+            },
+            "2": {
+              "f1": 0.780556866446437,
+              "precision": 0.781663516068053,
+              "recall": 0.7794533459000943,
+              "seconds": 33180,
+              "positive_seconds": 1061,
+              "predicted_positive_seconds": 1058,
+              "average_precision": 0.8678028681038171
+            },
+            "3": {
+              "f1": 0.7318681318681318,
+              "precision": 0.6166666666666667,
+              "recall": 0.9,
+              "seconds": 22710,
+              "positive_seconds": 740,
+              "predicted_positive_seconds": 1080,
+              "average_precision": 0.8814062722564584
+            },
+            "4": {
+              "f1": 0.6205405405405405,
+              "precision": 0.6537585421412301,
+              "recall": 0.5905349794238683,
+              "seconds": 27780,
+              "positive_seconds": 486,
+              "predicted_positive_seconds": 439,
+              "average_precision": 0.6754336987266316
+            },
+            "5": {
+              "f1": 0.8582129481005886,
+              "precision": 0.8268041237113402,
+              "recall": 0.8921023359288098,
+              "seconds": 30960,
+              "positive_seconds": 899,
+              "predicted_positive_seconds": 970,
+              "average_precision": 0.9421881509810818
+            },
+            "6": {
+              "f1": 0.6954288649203904,
+              "precision": 0.9535211267605633,
+              "recall": 0.5472918350848828,
+              "seconds": 29190,
+              "positive_seconds": 1237,
+              "predicted_positive_seconds": 710,
+              "average_precision": 0.8757285157093023
+            },
+            "7": {
+              "f1": 0.7772727272727272,
+              "precision": 0.8009367681498829,
+              "recall": 0.7549668874172185,
+              "seconds": 27540,
+              "positive_seconds": 453,
+              "predicted_positive_seconds": 427,
+              "average_precision": 0.9044400385577368
+            },
+            "8": {
+              "f1": 0.8243243243243243,
+              "precision": 0.7254707631318137,
+              "recall": 0.954367666232073,
+              "seconds": 30720,
+              "positive_seconds": 767,
+              "predicted_positive_seconds": 1009,
+              "average_precision": 0.9471144380234442
+            },
+            "9": {
+              "f1": 0.7638888888888888,
+              "precision": 0.9401709401709402,
+              "recall": 0.6432748538011696,
+              "seconds": 25950,
+              "positive_seconds": 342,
+              "predicted_positive_seconds": 234,
+              "average_precision": 0.863410831533697
+            }
+          },
+          "events": {
+            "events": 868,
+            "detected": 687,
+            "event_recall": 0.7914746543778802,
+            "mean_second_coverage": 0.7134216145942865,
+            "short_missed": "108/190",
+            "long_missed": "73/678",
+            "false_alarm_runs": 128,
+            "false_alarm_seconds": 874,
+            "false_alarm_wake_runs": 6,
+            "overlap_overpredicted_seconds": 804
+          },
+          "nights_improved_vs_control": 3,
+          "nights_regressed_vs_control": 7
+        }
+      }
+    }
+  },
+  "runtime_seconds": 199.03
+}
