@@ -1,0 +1,31 @@
+{
+  "audited_at": "2026-12-14T01:10:35+0100",
+  "audit_script": "experiments/neural_decoding_audit.py",
+  "audit_source_sha256": "5641067e8a145ed46696b8fb28287e51017d145b5c196d3cacd8a92b93ff6c7f",
+  "summary_sha256": "f2389ba0ec176c5bbb9b4072d12e10075d69fc32dfdb35b943959ebf64908938",
+  "total_labelled_seconds": 281520,
+  "synthetic_tests": {
+    "smooth3": "pass",
+    "aasm_morph": "pass",
+    "hysteresis": "pass",
+    "wake_mask": "pass",
+    "zero_heldout_leakage": "pass"
+  },
+  "protocols": {
+    "v1": {
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "candidates_audited": 8,
+      "control_c_exact_match": true,
+      "wake_fit_zero_positive_verified": true
+    },
+    "lono": {
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "candidates_audited": 8,
+      "control_c_exact_match": true,
+      "wake_fit_zero_positive_verified": true
+    }
+  },
+  "max_metric_diff": 0.0,
+  "status": "PASS",
+  "runtime_seconds": 178.75
+}
