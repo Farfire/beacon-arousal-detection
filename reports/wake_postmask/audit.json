@@ -1,0 +1,24 @@
+{
+  "synthetic_tests": {
+    "post_wake_grid_preservation": "PASS",
+    "nonwake_grid_exclusion": "PASS",
+    "exact_pr_bruteforce_match": "PASS",
+    "post_wake_gap1_no_wake_bridge": "PASS",
+    "zero_heldout_leakage": "PASS"
+  },
+  "protocols": {
+    "v1": {
+      "candidates_verified": 7,
+      "control_reproduction_delta": 0.0,
+      "a33_wake_reproduction_delta": 0.0
+    },
+    "lono": {
+      "candidates_verified": 7,
+      "control_reproduction_delta": 0.0,
+      "a33_wake_reproduction_delta": 0.0
+    }
+  },
+  "status": "PASS",
+  "max_metric_diff": 0.0,
+  "runtime_seconds": 12.168
+}
