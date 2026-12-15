@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-14T01:15:00+01:00",
+  "updated_at": "2026-12-15T01:08:00+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -3992,6 +3992,69 @@
       "sources": "reports/neural_decoding/PLAN.md",
       "outcome": "exploratory_complete_not_promoted",
       "next_step": "Preregister post-threshold Wake masking (non-Wake calibration grid) and BCE+Soft-Dice neural training on HubIA DGX."
+    },
+    {
+      "name": "approach34_v1_C_post_wake_mask",
+      "branch": "experiment/2026-12-15-wake-postmask-calibration",
+      "commit": "d60f133305e4eef493c9fcfb1820f059475b7fa6",
+      "result_file": "reports/wake_postmask/summary.json",
+      "pooled": {
+        "f1": 0.7334751961697035,
+        "precision": 0.7725171592660036,
+        "recall": 0.698189644258767,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7139,
+        "average_precision": 0.8575572234784248
+      },
+      "fold_f1": [
+        0.6963848039215687,
+        0.6744701043973426,
+        0.8136100205645915
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/wake_postmask.py",
+      "config": "configs/cv.json",
+      "sources": "reports/wake_postmask/PLAN.md",
+      "outcome": "exploratory_complete_not_promoted",
+      "next_step": "Preregister zero-recalibration test-time-only Wake masking and BCE+Soft-Dice neural training on HubIA DGX."
+    },
+    {
+      "name": "approach34_lono_C_post_wake_mask",
+      "branch": "experiment/2026-12-15-wake-postmask-calibration",
+      "commit": "d60f133305e4eef493c9fcfb1820f059475b7fa6",
+      "result_file": "reports/wake_postmask/summary.json",
+      "pooled": {
+        "f1": 0.7835592479230433,
+        "precision": 0.7733662145499384,
+        "recall": 0.7940245600708951,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8110,
+        "average_precision": 0.8837886387473075
+      },
+      "fold_f1": [
+        0.8032269379165206,
+        0.813655761024182,
+        0.7859103385178408,
+        0.6877158362111495,
+        0.6288951841359773,
+        0.8890115958034235,
+        0.7759167043911273,
+        0.7955555555555556,
+        0.8413547237076648,
+        0.7724137931034483
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/wake_postmask.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/wake_postmask/PLAN.md",
+      "outcome": "exploratory_complete_not_promoted",
+      "next_step": "Preregister zero-recalibration test-time-only Wake masking and BCE+Soft-Dice neural training on HubIA DGX."
     }
   ],
   "active_ideas": [
@@ -4052,7 +4115,8 @@
     "experiment/2026-11-27-research-recovery": "3b48d4bac00c227c517dc1130eda5b82add6c1eb",
     "experiment/2026-11-27-dino-adaptation": "c4ecba8173019c6cef52af15e23b95cc71158bfa",
     "experiment/2026-12-01-temporal-multiscale": "4534bef154dc0a3650978fffdf1adbb69c99f514",
-    "experiment/2026-12-02-regularized-temporal": "e372753aa0dc24ae3cd526d388e7698a21beac12"
+    "experiment/2026-12-02-regularized-temporal": "e372753aa0dc24ae3cd526d388e7698a21beac12",
+    "experiment/2026-12-15-wake-postmask-calibration": "d60f133305e4eef493c9fcfb1820f059475b7fa6"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
