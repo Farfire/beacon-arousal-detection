@@ -1,0 +1,24 @@
+{
+  "synthetic_tests": {
+    "zero_recalibration_identical_threshold": "PASS",
+    "monotonic_wake_fp_removal": "PASS",
+    "plateau_median_check": "PASS",
+    "macro_cal_average_check": "PASS",
+    "zero_heldout_leakage": "PASS"
+  },
+  "protocols": {
+    "v1": {
+      "candidates_verified": 6,
+      "control_reproduction_delta": 0.0,
+      "identical_threshold_check": "PASS"
+    },
+    "lono": {
+      "candidates_verified": 6,
+      "control_reproduction_delta": 0.0,
+      "identical_threshold_check": "PASS"
+    }
+  },
+  "status": "PASS",
+  "max_metric_diff": 0.0,
+  "runtime_seconds": 3.768
+}
