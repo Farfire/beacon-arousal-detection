@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-15T01:08:00+01:00",
+  "updated_at": "2026-12-17T01:07:00+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -4055,6 +4055,104 @@
       "sources": "reports/wake_postmask/PLAN.md",
       "outcome": "exploratory_complete_not_promoted",
       "next_step": "Preregister zero-recalibration test-time-only Wake masking and BCE+Soft-Dice neural training on HubIA DGX."
+    },
+    {
+      "name": "a35_c_infer_wake_mask_v1",
+      "branch": "experiment/2026-12-17-infer-wake-mask",
+      "commit": "f8d8f12079b554fb82aeba10457239ec3096931c",
+      "result_file": "reports/infer_wake_mask/summary.json",
+      "pooled": {
+        "f1": 0.7334751961697035,
+        "precision": 0.7725171592660036,
+        "recall": 0.698189644258767,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7139,
+        "average_precision": 0.8575572234784248
+      },
+      "fold_f1": [
+        0.6963848039215687,
+        0.6744701043973426,
+        0.8136100205645915
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/infer_wake_mask.py",
+      "config": "configs/cv.json",
+      "sources": "reports/infer_wake_mask/PLAN.md",
+      "outcome": "exploratory_lead_not_promoted",
+      "next_step": "Prepare single final-fit Candidate C + C_infer_wake_mask submission once live Kaggle access/quota is verified."
+    },
+    {
+      "name": "a35_c_infer_wake_mask_lono",
+      "branch": "experiment/2026-12-17-infer-wake-mask",
+      "commit": "f8d8f12079b554fb82aeba10457239ec3096931c",
+      "result_file": "reports/infer_wake_mask/summary.json",
+      "pooled": {
+        "f1": 0.7944259780107389,
+        "precision": 0.8023240800516462,
+        "recall": 0.7866818584630966,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7745,
+        "average_precision": 0.8837886387473075
+      },
+      "fold_f1": [
+        0.8032269379165206,
+        0.813655761024182,
+        0.7859103385178408,
+        0.7582227351413734,
+        0.6376518218623481,
+        0.8890115958034235,
+        0.7759167043911273,
+        0.7955555555555556,
+        0.8413547237076648,
+        0.7724137931034483
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/infer_wake_mask.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/infer_wake_mask/PLAN.md",
+      "outcome": "exploratory_lead_not_promoted",
+      "next_step": "Prepare single final-fit Candidate C + C_infer_wake_mask submission once live Kaggle access/quota is verified."
+    },
+    {
+      "name": "a35_c_exact_pr_infer_wake_mask_lono",
+      "branch": "experiment/2026-12-17-infer-wake-mask",
+      "commit": "f8d8f12079b554fb82aeba10457239ec3096931c",
+      "result_file": "reports/infer_wake_mask/summary.json",
+      "pooled": {
+        "f1": 0.7984776403425309,
+        "precision": 0.8001525553012967,
+        "recall": 0.7968097227497152,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7866,
+        "average_precision": 0.8837886387473075
+      },
+      "fold_f1": [
+        0.8311772315653299,
+        0.827485380116959,
+        0.786809103576405,
+        0.7501422879908936,
+        0.6345957011258956,
+        0.8886426592797784,
+        0.7704387990762125,
+        0.7905882352941176,
+        0.8410438908659549,
+        0.7684563758389261
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/infer_wake_mask.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/infer_wake_mask/PLAN.md",
+      "outcome": "exploratory_lead_not_promoted",
+      "next_step": "Compare against C_infer_wake_mask once live Kaggle verification is available."
     }
   ],
   "active_ideas": [
@@ -4710,6 +4808,39 @@
       },
       "decision": "No promotion; zero submissions. Primary C_hysteresis_aasm improved V1 (+0.02557, 8/10 nights) and cut false-alarm runs 26-29%, but LONO rose only +0.00132 (6/10 nights, failing >=7/10 gate) due to short-event misses (85->102) and overlap tail expansion. Wake masking lifted AP +0.0055 on both protocols and 8/10 LONO nights, but pre-grid zeroing coarsened the 201-quantile grid on night 3. Independent audit passed (max_metric_diff=0.00e+00).",
       "next_hypothesis": "Preregister post-threshold Wake masking (non-Wake calibration grid) on frozen Candidate C scores, and BCE+Soft-Dice neural training on enriched_v1 via HubIA DGX."
+    },
+    {
+      "date": "2026-12-17",
+      "completed_at": "2026-12-17T01:07:00+01:00",
+      "status": "complete_exploratory_lead",
+      "branch": "experiment/2026-12-17-infer-wake-mask",
+      "commit": "f8d8f12079b554fb82aeba10457239ec3096931c",
+      "preregistration_commit": "76bb74d53caa72f82db9c6cd8446135a3c7b2fe6",
+      "protocol_version": "cv_v1 + lono_v1",
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "trained_fold_models": 0,
+      "matched_controls_reproduced_exact": 2,
+      "submissions": 0,
+      "report": "reports/infer_wake_mask/RESULTS.md",
+      "primary_candidate": {
+        "name": "C_infer_wake_mask",
+        "v1_pooled_f1": 0.7334751961697035,
+        "lono_pooled_f1": 0.7944259780107389
+      },
+      "best_lono_candidate": {
+        "name": "C_exact_pr_infer_wake_mask",
+        "v1_pooled_f1": 0.7415910304324613,
+        "lono_pooled_f1": 0.7984776403425309
+      },
+      "live_verification_attempt": {
+        "status": "blocked",
+        "reason": "kaggle CLI absent; ~/.kaggle/ absent; unauthenticated leaderboard HTTP 404 and submissions API HTTP 401; no authenticated browser access.",
+        "last_known_public_best": 0.75953,
+        "last_known_public_best_source": "Candidate C manual upload on 2026-12-12",
+        "values_are_historical": true
+      },
+      "decision": "Exploratory lead; not auto-promoted and zero Kaggle submissions. Primary C_infer_wake_mask eliminated Approach 34 calibration threshold shift by construction, improving V1 (0.72776->0.73348, 6/10 improved, 0/10 regressed) and LONO (0.78703->0.79443, +0.00740, 8/10 improved, 0/10 regressed; night 3 flipped -0.0653->+0.0052). C_exact_pr_infer_wake_mask reached 0.79848 LONO (+0.01145). Independent audit passed (max_metric_diff=0.00e+00).",
+      "next_hypothesis": "Prepare single final-fit Candidate C + C_infer_wake_mask submission once live Kaggle access/quota is verified, and train BCE+Soft-Dice neural models on enriched_v1 via HubIA DGX."
     }
   ],
   "maintenance_runs": [

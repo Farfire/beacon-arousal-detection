@@ -22,6 +22,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [32 Isolated-spike suppression for TCN ensemble](https://github.com/Farfire/beacon-arousal-detection/blob/2c2d502/approaches/32_despiked_tcn_candidate/README.md) | 0.72912 V1 / 0.78690 LONO | not uploaded | Exploratory; no reliable F1 gain; final-fit CSV blocked |
 | [33 Structured decoding on Candidate C](approaches/33_neural_structured_decoding/README.md) | 0.75333 V1 / 0.78835 LONO | not submitted | Dropped (LONO +0.0013, 6/10 nights; wake AP +0.0055) |
 | [34 Post-threshold Wake gating & calibration grid](approaches/34_wake_postmask_calibration/README.md) | 0.73348 V1 / 0.78356 LONO (exact PR 0.79140) | not submitted | Dropped (masked calibration shifted fold-3 threshold) |
+| [35 Zero-recalibration inference-only Wake masking](approaches/35_infer_wake_mask/README.md) | 0.73348 V1 / 0.79443 LONO (exact PR + wake 0.79848) | not submitted | Exploratory lead (0/10 regressed; Kaggle blocked) |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |
