@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "runtime_seconds": 2.537,
+  "checked_csvs": 18,
+  "max_metric_diff": 0.0,
+  "control_diffs_vs_approach35": {
+    "v1_C_pointwise": 0.0,
+    "v1_C_infer_wake_mask": 0.0,
+    "lono_C_pointwise": 0.0,
+    "lono_C_infer_wake_mask": 0.0
+  },
+  "synthetic_tests": {
+    "temp_scaling_recovers_overconfidence": {
+      "passed": true,
+      "t_hat": 2.5825
+    },
+    "temp_scaling_preserves_single_model_ap": {
+      "passed": true,
+      "diff": 0.0
+    },
+    "logit_mean_suppresses_disagreement": {
+      "passed": true,
+      "prob_mean": 0.6033333333333334,
+      "logit_mean": 0.4832836744057149
+    },
+    "smooth3_constant_and_spike_damping": {
+      "passed": true,
+      "peak_after": 0.5
+    },
+    "infer_wake_mask_zeros_wake_only": {
+      "passed": true
+    }
+  },
+  "csv_checks": {
+    "v1_C_pointwise": "passed",
+    "v1_C_infer_wake_mask": "passed",
+    "v1_C_temp_scaled_infer_wake": "passed",
+    "v1_C_logit_mean_infer_wake": "passed",
+    "v1_C_smooth3_infer_wake": "passed",
+    "v1_C_smooth5_infer_wake": "passed",
+    "v1_C_ckpt_e16_e32_infer_wake": "passed",
+    "v1_C_temp_smooth3_infer_wake": "passed",
+    "v1_C_temp_scaled_exact_pr_infer_wake": "passed",
+    "lono_C_pointwise": "passed",
+    "lono_C_infer_wake_mask": "passed",
+    "lono_C_temp_scaled_infer_wake": "passed",
+    "lono_C_logit_mean_infer_wake": "passed",
+    "lono_C_smooth3_infer_wake": "passed",
+    "lono_C_smooth5_infer_wake": "passed",
+    "lono_C_ckpt_e16_e32_infer_wake": "passed",
+    "lono_C_temp_smooth3_infer_wake": "passed",
+    "lono_C_temp_scaled_exact_pr_infer_wake": "passed"
+  }
+}
