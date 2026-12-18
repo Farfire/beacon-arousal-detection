@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-17T01:07:00+01:00",
+  "updated_at": "2026-12-18T01:09:30+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -4153,6 +4153,104 @@
       "sources": "reports/infer_wake_mask/PLAN.md",
       "outcome": "exploratory_lead_not_promoted",
       "next_step": "Compare against C_infer_wake_mask once live Kaggle verification is available."
+    },
+    {
+      "name": "a36_c_temp_scaled_infer_wake_v1",
+      "branch": "experiment/2026-12-18-neural-score-fusion",
+      "commit": "e4ad1192b6b7be22d05da647394eedccb78da779",
+      "result_file": "reports/neural_score_fusion/summary.json",
+      "pooled": {
+        "f1": 0.7314369658119658,
+        "precision": 0.7739155009184683,
+        "recall": 0.6933789087226231,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7077,
+        "average_precision": 0.8570004758619205
+      },
+      "fold_f1": [
+        0.6893248879962923,
+        0.6772857597961134,
+        0.813944817300522
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/neural_score_fusion.py",
+      "config": "configs/cv.json",
+      "sources": "reports/neural_score_fusion/PLAN.md",
+      "outcome": "primary_gate_failed_not_promoted",
+      "next_step": "Pause frozen Candidate C score postprocessing; train BCE + Soft-Dice neural models once HubIA DGX SSH is restored, and evaluate C_infer_wake_mask once live Kaggle access is restored."
+    },
+    {
+      "name": "a36_c_temp_scaled_infer_wake_lono",
+      "branch": "experiment/2026-12-18-neural-score-fusion",
+      "commit": "e4ad1192b6b7be22d05da647394eedccb78da779",
+      "result_file": "reports/neural_score_fusion/summary.json",
+      "pooled": {
+        "f1": 0.7933619529698213,
+        "precision": 0.8031914893617021,
+        "recall": 0.7837700974806937,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7708,
+        "average_precision": 0.8890112101317224
+      },
+      "fold_f1": [
+        0.8018303414290743,
+        0.8113475177304964,
+        0.7839195979899497,
+        0.7625145518044237,
+        0.6361788617886179,
+        0.8879023307436182,
+        0.7760791366906474,
+        0.7914317925591883,
+        0.8372093023255814,
+        0.7724137931034483
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/neural_score_fusion.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/neural_score_fusion/PLAN.md",
+      "outcome": "primary_gate_failed_not_promoted",
+      "next_step": "Pause frozen Candidate C score postprocessing; train BCE + Soft-Dice neural models once HubIA DGX SSH is restored, and evaluate C_infer_wake_mask once live Kaggle access is restored."
+    },
+    {
+      "name": "a36_c_temp_smooth3_infer_wake_lono",
+      "branch": "experiment/2026-12-18-neural-score-fusion",
+      "commit": "e4ad1192b6b7be22d05da647394eedccb78da779",
+      "result_file": "reports/neural_score_fusion/summary.json",
+      "pooled": {
+        "f1": 0.7964692337213765,
+        "precision": 0.8049127343244991,
+        "recall": 0.7882010381060893,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7735,
+        "average_precision": 0.8882496355881407
+      },
+      "fold_f1": [
+        0.8136063866712947,
+        0.8218390804597702,
+        0.7830059387848333,
+        0.7637426900584795,
+        0.6462167689161554,
+        0.8830022075055187,
+        0.7760252365930599,
+        0.795045045045045,
+        0.8370986920332937,
+        0.7737478411053541
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/neural_score_fusion.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/neural_score_fusion/PLAN.md",
+      "outcome": "exploratory_modest_gain_not_promoted",
+      "next_step": "Pause frozen Candidate C score postprocessing; train BCE + Soft-Dice neural models once HubIA DGX SSH is restored, and evaluate C_infer_wake_mask once live Kaggle access is restored."
     }
   ],
   "active_ideas": [
@@ -4214,7 +4312,8 @@
     "experiment/2026-11-27-dino-adaptation": "c4ecba8173019c6cef52af15e23b95cc71158bfa",
     "experiment/2026-12-01-temporal-multiscale": "4534bef154dc0a3650978fffdf1adbb69c99f514",
     "experiment/2026-12-02-regularized-temporal": "e372753aa0dc24ae3cd526d388e7698a21beac12",
-    "experiment/2026-12-15-wake-postmask-calibration": "d60f133305e4eef493c9fcfb1820f059475b7fa6"
+    "experiment/2026-12-15-wake-postmask-calibration": "d60f133305e4eef493c9fcfb1820f059475b7fa6",
+    "experiment/2026-12-18-neural-score-fusion": "e4ad1192b6b7be22d05da647394eedccb78da779"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -4841,6 +4940,13 @@
       },
       "decision": "Exploratory lead; not auto-promoted and zero Kaggle submissions. Primary C_infer_wake_mask eliminated Approach 34 calibration threshold shift by construction, improving V1 (0.72776->0.73348, 6/10 improved, 0/10 regressed) and LONO (0.78703->0.79443, +0.00740, 8/10 improved, 0/10 regressed; night 3 flipped -0.0653->+0.0052). C_exact_pr_infer_wake_mask reached 0.79848 LONO (+0.01145). Independent audit passed (max_metric_diff=0.00e+00).",
       "next_hypothesis": "Prepare single final-fit Candidate C + C_infer_wake_mask submission once live Kaggle access/quota is verified, and train BCE+Soft-Dice neural models on enriched_v1 via HubIA DGX."
+    },
+    {
+      "date": "2026-12-18",
+      "branch": "experiment/2026-12-18-neural-score-fusion",
+      "commit": "e4ad1192b6b7be22d05da647394eedccb78da779",
+      "summary": "Approach 36: 9 calibration-only neural score fusion, multi-checkpoint (e16+e32), and light smoothing variants on frozen Candidate C. Per-architecture temperature scaling lifted LONO AP +0.00522 (0.88901) across systematic TCN overconfidence vs U-Net underconfidence, but primary C_temp_scaled_infer_wake failed F1 gate (0.73144 V1 / 0.79336 LONO). C_temp_smooth3_infer_wake reached 0.79647 LONO (worst night -0.0060) at +3 short misses. Dropped; ZERO submissions (Kaggle & DGX SSH blocked).",
+      "submissions": 0
     }
   ],
   "maintenance_runs": [
