@@ -1,0 +1,57 @@
+{
+  "audited_at": "2026-12-19T01:36:20+0100",
+  "passed": true,
+  "checked_csvs": 24,
+  "validated_seconds_per_csv": 281520,
+  "max_metric_diff": 0.0,
+  "synthetic_tests": {
+    "masked_zero_leakage": {
+      "passed": true,
+      "loss_diff": 0.0,
+      "grad_max_diff": 0.0
+    },
+    "analytical_loss_identity": {
+      "passed": true,
+      "max_err": 1.4901161193847656e-08
+    },
+    "zero_mask_finite": {
+      "passed": true,
+      "value": 0.0
+    },
+    "ge_decision_boundary": {
+      "passed": true
+    },
+    "wake_mask_logic": {
+      "passed": true
+    }
+  },
+  "control_reproduction": {
+    "v1_C_pointwise": {
+      "f1": 0.7277645816838216,
+      "expected": 0.7277645816838216,
+      "delta": 0.0
+    },
+    "v1_C_infer_wake_mask": {
+      "f1": 0.7334751961697035,
+      "expected": 0.7334751961697035,
+      "delta": 0.0
+    },
+    "lono_C_pointwise": {
+      "f1": 0.7870305870432525,
+      "expected": 0.7870305870432525,
+      "delta": 0.0
+    },
+    "lono_C_infer_wake_mask": {
+      "f1": 0.7944259780107389,
+      "expected": 0.7944259780107389,
+      "delta": 0.0
+    }
+  },
+  "hashes": {
+    "train_script": "90f17cea7f75e7761f728f206f51d07a12f1a6b78ea85c99f4c9cdcdbe9cf348",
+    "eval_script": "049ae50f33a96c46f3755a1684f97b8ca19cb112b8e2d3b30578d606347853e9",
+    "audit_script": "ec2b91717130d1ff0972343f12f803afb087241db083196873be0d58cecf97f1",
+    "summary_json": "40f571086eca8d117410ff92c2750abc400d8c778e5a01dd3e9c92ba1b519fde"
+  },
+  "runtime_seconds": 4.18
+}

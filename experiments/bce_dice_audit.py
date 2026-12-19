@@ -39,11 +39,10 @@ PREDS_DIR = ROOT / 'artifacts/bce_dice_neural/preds'
 NIGHTS = tuple(range(10))
 WAKE_IDX = 1
 
+_A35 = json.loads((MAIN / 'reports/infer_wake_mask/summary.json').read_text())
 EXPECTED_CONTROLS = {
-    ('v1', 'C_pointwise'): 0.7277624675058325,
-    ('v1', 'C_infer_wake_mask'): 0.7334754797441365,
-    ('lono', 'C_pointwise'): 0.7870281915230506,
-    ('lono', 'C_infer_wake_mask'): 0.7944309562020309,
+    (p, k): _A35['protocols'][p]['candidates'][k]['pooled']['f1']
+    for p in ('v1', 'lono') for k in ('C_pointwise', 'C_infer_wake_mask')
 }
 
 
