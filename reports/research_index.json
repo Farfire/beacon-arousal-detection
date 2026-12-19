@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-18T01:09:30+01:00",
+  "updated_at": "2026-12-19T01:38:16+0100",
   "reference_branch": "main",
   "entries": [
     {
@@ -4251,6 +4251,132 @@
       "sources": "reports/neural_score_fusion/PLAN.md",
       "outcome": "exploratory_modest_gain_not_promoted",
       "next_step": "Pause frozen Candidate C score postprocessing; train BCE + Soft-Dice neural models once HubIA DGX SSH is restored, and evaluate C_infer_wake_mask once live Kaggle access is restored."
+    },
+    {
+      "name": "a37_c_plus_dice_50_50_infer_wake_v1",
+      "branch": "experiment/2026-12-19-bce-dice-neural",
+      "commit": "3df9242833e07c6f694d84244f0d606edc6d6153",
+      "result_file": "reports/bce_dice_neural/summary.json",
+      "pooled": {
+        "f1": 0.7435260266806173,
+        "precision": 0.7689706479101853,
+        "recall": 0.7197113558678314,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7393,
+        "average_precision": 0.8556196890351289
+      },
+      "fold_f1": [
+        0.7222793361727126,
+        0.6728022849888924,
+        0.8124531132783196
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "v1",
+      "status": "complete",
+      "script": "experiments/bce_dice_train.py",
+      "config": "configs/cv.json",
+      "sources": "reports/bce_dice_neural/PLAN.md",
+      "outcome": "primary_gate_failed_not_promoted",
+      "next_step": "Avoid Soft-Dice on 1D U-Net (L=2048, B=8); test explicit short-window onset contrast features on enriched_v1 and prepare C_infer_wake_mask submission once live Kaggle access is restored."
+    },
+    {
+      "name": "a37_tcn_bce_dice_s01_v1",
+      "branch": "experiment/2026-12-19-bce-dice-neural",
+      "commit": "3df9242833e07c6f694d84244f0d606edc6d6153",
+      "result_file": "reports/bce_dice_neural/summary.json",
+      "pooled": {
+        "f1": 0.7287705956907478,
+        "precision": 0.7296028422788986,
+        "recall": 0.7279402456007089,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7881,
+        "average_precision": 0.8262308395255246
+      },
+      "fold_f1": [
+        0.7224523612261806,
+        0.6485178463399879,
+        0.7882262996941896
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "v1",
+      "status": "complete",
+      "script": "experiments/bce_dice_train.py",
+      "config": "configs/cv.json",
+      "sources": "reports/bce_dice_neural/PLAN.md",
+      "outcome": "diagnostic_record_low_short_misses",
+      "next_step": "Avoid Soft-Dice on 1D U-Net (L=2048, B=8); test explicit short-window onset contrast features on enriched_v1 and prepare C_infer_wake_mask submission once live Kaggle access is restored."
+    },
+    {
+      "name": "a37_c_plus_dice_50_50_infer_wake_lono",
+      "branch": "experiment/2026-12-19-bce-dice-neural",
+      "commit": "3df9242833e07c6f694d84244f0d606edc6d6153",
+      "result_file": "reports/bce_dice_neural/summary.json",
+      "pooled": {
+        "f1": 0.7937242155269408,
+        "precision": 0.783923941227312,
+        "recall": 0.8037726294467654,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8099,
+        "average_precision": 0.8836390472668045
+      },
+      "fold_f1": [
+        0.8327044025157233,
+        0.8100558659217877,
+        0.774617067833698,
+        0.7652882935352359,
+        0.6267748478701826,
+        0.8928373126041088,
+        0.7354216867469879,
+        0.8205128205128205,
+        0.8269994327850255,
+        0.7612456747404844
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/bce_dice_train.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/bce_dice_neural/PLAN.md",
+      "outcome": "primary_gate_failed_not_promoted",
+      "next_step": "Avoid Soft-Dice on 1D U-Net (L=2048, B=8); test explicit short-window onset contrast features on enriched_v1 and prepare C_infer_wake_mask submission once live Kaggle access is restored."
+    },
+    {
+      "name": "a37_tcn_bce_dice_s01_lono",
+      "branch": "experiment/2026-12-19-bce-dice-neural",
+      "commit": "3df9242833e07c6f694d84244f0d606edc6d6153",
+      "result_file": "reports/bce_dice_neural/summary.json",
+      "pooled": {
+        "f1": 0.7736575969178907,
+        "precision": 0.7375186502926662,
+        "recall": 0.8135206988226358,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8713,
+        "average_precision": 0.8695229806179061
+      },
+      "fold_f1": [
+        0.8309352517985612,
+        0.7932960893854749,
+        0.7676419965576592,
+        0.7012072434607646,
+        0.586,
+        0.8536455561468866,
+        0.7302347867752755,
+        0.8029818956336529,
+        0.8190695002871913,
+        0.7308970099667774
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/bce_dice_train.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/bce_dice_neural/PLAN.md",
+      "outcome": "diagnostic_record_low_short_misses",
+      "next_step": "Avoid Soft-Dice on 1D U-Net (L=2048, B=8); test explicit short-window onset contrast features on enriched_v1 and prepare C_infer_wake_mask submission once live Kaggle access is restored."
     }
   ],
   "active_ideas": [
@@ -4313,7 +4439,8 @@
     "experiment/2026-12-01-temporal-multiscale": "4534bef154dc0a3650978fffdf1adbb69c99f514",
     "experiment/2026-12-02-regularized-temporal": "e372753aa0dc24ae3cd526d388e7698a21beac12",
     "experiment/2026-12-15-wake-postmask-calibration": "d60f133305e4eef493c9fcfb1820f059475b7fa6",
-    "experiment/2026-12-18-neural-score-fusion": "e4ad1192b6b7be22d05da647394eedccb78da779"
+    "experiment/2026-12-18-neural-score-fusion": "e4ad1192b6b7be22d05da647394eedccb78da779",
+    "experiment/2026-12-19-bce-dice-neural": "3df9242833e07c6f694d84244f0d606edc6d6153"
   },
   "local_champion": {
     "name": "normalized_catboost_hgb_equalweight",
@@ -4947,6 +5074,14 @@
       "commit": "e4ad1192b6b7be22d05da647394eedccb78da779",
       "summary": "Approach 36: 9 calibration-only neural score fusion, multi-checkpoint (e16+e32), and light smoothing variants on frozen Candidate C. Per-architecture temperature scaling lifted LONO AP +0.00522 (0.88901) across systematic TCN overconfidence vs U-Net underconfidence, but primary C_temp_scaled_infer_wake failed F1 gate (0.73144 V1 / 0.79336 LONO). C_temp_smooth3_infer_wake reached 0.79647 LONO (worst night -0.0060) at +3 short misses. Dropped; ZERO submissions (Kaggle & DGX SSH blocked).",
       "submissions": 0
+    },
+    {
+      "date": "2026-12-19",
+      "branch": "experiment/2026-12-19-bce-dice-neural",
+      "commit": "3df9242833e07c6f694d84244f0d606edc6d6153",
+      "summary": "Approach 37 masked BCE + Soft-Dice neural training (52 fits on MPS): TCN short misses 60/190 LONO (-12.1% overlap FP), V1 primary +0.01005 (0.74353), but Soft-Dice raised overconfidence and hurt 1D U-Net (-0.021 LONO F1, -0.032 AP), failing LONO gate (0.79372 vs 0.79443). Dropped; ZERO Kaggle submissions.",
+      "submissions": 0,
+      "kaggle_live_verified": false
     }
   ],
   "maintenance_runs": [
