@@ -7,6 +7,7 @@ Applies to all experiments and scheduled research. AGENTS.md remains the concise
 - Repository: public Farfire/beacon-arousal-detection. Fabian decided it stays public: never change its visibility or this rule. Never commit private values, credentials, raw data, or personal operational details.
 - main holds the stable reference implementation, shared evaluation, documentation and global research registry.
 - New substantial ideas use experiment/YYYY-MM-DD-short-name branches and isolated worktrees. Multiple parameter runs belong in one idea branch, not one branch per setting.
+- Worktrees are active leases, not sleeping storage. All scheduled and interactive agents must follow the shared archive-and-remove lifecycle in `~/.agents/AGENTS.md`; retain pushed branches and preserve needed ignored outputs in the repository common Git directory before removing a completed worktree.
 - Commit and push executable code, exact configs, aggregate metrics, sources and notes on each idea branch. Do not merge branches automatically.
 - After each completed idea, add a compact result to reports/research_index.json on main: branch, commit, script, settings/result paths, protocol hash, fold/pooled results, outcome and next step. Commit this index update directly on main.
 - Never commit raw signals, labels, feature caches, full prediction files, models, credentials, symlinks into local datasets, or environment folders. Use explicit file staging and inspect the staged list before every push.
