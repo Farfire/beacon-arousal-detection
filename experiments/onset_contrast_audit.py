@@ -44,15 +44,13 @@ from onset_contrast_train import ONSET_WIN, compute_onset_contrast, normalize_on
 NIGHTS = tuple(range(10))
 WAKE_IDX = 1
 
+REF_SUMMARY = json.loads((MAIN / 'reports/bce_dice_neural/summary.json').read_text())
 EXPECTED_CONTROLS = {
-    'v1': {
-        'C_pointwise': 0.727762962962963,
-        'C_infer_wake_mask': 0.7334751961697035,
-    },
-    'lono': {
-        'C_pointwise': 0.7870323562939276,
-        'C_infer_wake_mask': 0.7944259780107389,
-    },
+    proto: {
+        k: float(REF_SUMMARY['protocols'][proto]['variants'][k]['pooled']['f1'])
+        for k in ('C_pointwise', 'C_infer_wake_mask')
+    }
+    for proto in ('v1', 'lono')
 }
 
 
