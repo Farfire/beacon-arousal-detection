@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-19T01:38:16+0100",
+  "updated_at": "2026-12-20T01:37:43+0100",
   "reference_branch": "main",
   "entries": [
     {
@@ -4377,6 +4377,167 @@
       "sources": "reports/bce_dice_neural/PLAN.md",
       "outcome": "diagnostic_record_low_short_misses",
       "next_step": "Avoid Soft-Dice on 1D U-Net (L=2048, B=8); test explicit short-window onset contrast features on enriched_v1 and prepare C_infer_wake_mask submission once live Kaggle access is restored."
+    },
+    {
+      "name": "onset15_TCN_s01_v1",
+      "branch": "experiment/2026-12-20-onset-contrast-neural",
+      "commit": "e59afa4636249a4ce32d06bc50467a6e9d8962c7",
+      "result_file": "reports/onset_contrast_neural/summary.json",
+      "pooled": {
+        "f1": 0.7530817130512136,
+        "precision": 0.755963770889144,
+        "recall": 0.7502215470312698,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7839,
+        "average_precision": 0.8545311300802702
+      },
+      "fold_f1": [
+        0.7301770038854511,
+        0.7420778178900923,
+        0.7827191867852605
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/onset_contrast_train.py",
+      "config": "configs/cv.json",
+      "sources": "reports/onset_contrast_neural/PLAN.md",
+      "outcome": "exploratory_standalone_tcn_lead",
+      "next_step": "Preregister 5-seed TCN-only enriched_onset15 upgrade keeping 126-ch baseline 1D U-Net and 5-seed BiGRU + C_infer_wake_mask."
+    },
+    {
+      "name": "onset15_TCN_s01_lono",
+      "branch": "experiment/2026-12-20-onset-contrast-neural",
+      "commit": "e59afa4636249a4ce32d06bc50467a6e9d8962c7",
+      "result_file": "reports/onset_contrast_neural/summary.json",
+      "pooled": {
+        "f1": 0.794137322872955,
+        "precision": 0.7641619850187266,
+        "recall": 0.8265603240916571,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8544,
+        "average_precision": 0.8869486758222096
+      },
+      "fold_f1": [
+        0.8220046082949308,
+        0.8304597701149425,
+        0.7894988066825775,
+        0.7643742953776775,
+        0.6185567010309279,
+        0.8527865404837014,
+        0.7719756309834639,
+        0.789587852494577,
+        0.840512223515716,
+        0.7516778523489933
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/onset_contrast_train.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/onset_contrast_neural/PLAN.md",
+      "outcome": "exploratory_standalone_tcn_lead",
+      "next_step": "Preregister 5-seed TCN-only enriched_onset15 upgrade keeping 126-ch baseline 1D U-Net and 5-seed BiGRU + C_infer_wake_mask."
+    },
+    {
+      "name": "onset15_C_plus_50_50_infer_wake_v1",
+      "branch": "experiment/2026-12-20-onset-contrast-neural",
+      "commit": "e59afa4636249a4ce32d06bc50467a6e9d8962c7",
+      "result_file": "reports/onset_contrast_neural/summary.json",
+      "pooled": {
+        "f1": 0.7634685130234091,
+        "precision": 0.7967244701348748,
+        "recall": 0.7328775794404355,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7266,
+        "average_precision": 0.8713779268493035
+      },
+      "fold_f1": [
+        0.7420814479638009,
+        0.6973079448456992,
+        0.8295368261199696
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/onset_contrast_train.py",
+      "config": "configs/cv.json",
+      "sources": "reports/onset_contrast_neural/PLAN.md",
+      "outcome": "exploratory_lead_gate_narrow_miss",
+      "next_step": "Preregister 5-seed TCN-only enriched_onset15 upgrade keeping 126-ch baseline 1D U-Net and 5-seed BiGRU + C_infer_wake_mask."
+    },
+    {
+      "name": "onset15_C_plus_50_50_infer_wake_lono",
+      "branch": "experiment/2026-12-20-onset-contrast-neural",
+      "commit": "e59afa4636249a4ce32d06bc50467a6e9d8962c7",
+      "result_file": "reports/onset_contrast_neural/summary.json",
+      "pooled": {
+        "f1": 0.8019458802067497,
+        "precision": 0.7715890475076059,
+        "recall": 0.8347892138245347,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8546,
+        "average_precision": 0.8934598235286482
+      },
+      "fold_f1": [
+        0.8401052323881906,
+        0.8106591865357644,
+        0.788693234476367,
+        0.7415002698327037,
+        0.6298568507157464,
+        0.8949373979314099,
+        0.7827225130890052,
+        0.8022598870056498,
+        0.8422876949740035,
+        0.7590987868284229
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/onset_contrast_train.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/onset_contrast_neural/PLAN.md",
+      "outcome": "exploratory_lead_gate_narrow_miss",
+      "next_step": "Preregister 5-seed TCN-only enriched_onset15 upgrade keeping 126-ch baseline 1D U-Net and 5-seed BiGRU + C_infer_wake_mask."
+    },
+    {
+      "name": "onset15_C_replace_tcn_unet_infer_wake_lono",
+      "branch": "experiment/2026-12-20-onset-contrast-neural",
+      "commit": "e59afa4636249a4ce32d06bc50467a6e9d8962c7",
+      "result_file": "reports/onset_contrast_neural/summary.json",
+      "pooled": {
+        "f1": 0.8057464858505171,
+        "precision": 0.7886060606060606,
+        "recall": 0.8236485631092544,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8250,
+        "average_precision": 0.8886215427000813
+      },
+      "fold_f1": [
+        0.8222796439850704,
+        0.8279883381924198,
+        0.7848699763593381,
+        0.8082103912764592,
+        0.636085626911315,
+        0.8950819672131147,
+        0.7782646801051709,
+        0.8045197740112995,
+        0.8427095292766934,
+        0.7542662116040956
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/onset_contrast_train.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/onset_contrast_neural/PLAN.md",
+      "outcome": "exploratory_diagnostic_best_lono",
+      "next_step": "Preregister 5-seed TCN-only enriched_onset15 upgrade keeping 126-ch baseline 1D U-Net and 5-seed BiGRU + C_infer_wake_mask."
     }
   ],
   "active_ideas": [
@@ -5080,6 +5241,14 @@
       "branch": "experiment/2026-12-19-bce-dice-neural",
       "commit": "3df9242833e07c6f694d84244f0d606edc6d6153",
       "summary": "Approach 37 masked BCE + Soft-Dice neural training (52 fits on MPS): TCN short misses 60/190 LONO (-12.1% overlap FP), V1 primary +0.01005 (0.74353), but Soft-Dice raised overconfidence and hurt 1D U-Net (-0.021 LONO F1, -0.032 AP), failing LONO gate (0.79372 vs 0.79443). Dropped; ZERO Kaggle submissions.",
+      "submissions": 0,
+      "kaggle_live_verified": false
+    },
+    {
+      "date": "2026-12-20",
+      "branch": "experiment/2026-12-20-onset-contrast-neural",
+      "commit": "e59afa4636249a4ce32d06bc50467a6e9d8962c7",
+      "summary": "Approach 38 explicit causal past-15s onset-contrast inputs (52 fits on MPS): standalone 2-seed TCN_onset15_s01 jumped +0.02614 V1 (0.75308) and +0.01984 LONO (0.79414, 7/10 nights); primary C_plus_onset15_50_50_infer_wake reached 0.76347 V1 / 0.80195 LONO (AP 0.89346, short miss 69/190), diagnostic C_replace_tcn_unet_onset15_infer_wake reached 0.76954 V1 / 0.80575 LONO (7/10 nights); U-Net 246-ch regressed LONO (-0.00955), causing primary gate 6/10 miss. First >0.80 LONO F1; ZERO Kaggle submissions (live Kaggle blocked).",
       "submissions": 0,
       "kaggle_live_verified": false
     }

@@ -25,6 +25,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [35 Zero-recalibration inference-only Wake masking](approaches/35_infer_wake_mask/README.md) | 0.73348 V1 / 0.79443 LONO (exact PR + wake 0.79848) | not submitted | Exploratory lead (0/10 regressed; Kaggle blocked) |
 | [36 Calibration-only neural score fusion & smoothing](approaches/36_neural_score_fusion/README.md) | 0.73144 V1 / 0.79336 LONO (AP 0.88901; temp+s3 0.79647) | not submitted | Dropped (primary F1 gate failed; Kaggle & DGX blocked) |
 | [37 Masked BCE + Soft-Dice full-night neural](approaches/37_bce_dice_neural/README.md) | 0.74353 V1 / 0.79372 LONO (TCN short miss 60/190) | not submitted | Dropped (primary LONO gate failed; U-Net AP -0.032) |
+| [38 Explicit 15 s onset-contrast full-night neural](approaches/38_onset_contrast_neural/README.md) | 0.76347 V1 / 0.80195 LONO (diag 0.76954 / 0.80575; TCN 0.79414) | not submitted | Strong exploratory lead (>0.80 LONO; Kaggle blocked) |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |
