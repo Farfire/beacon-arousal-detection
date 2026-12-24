@@ -24,4 +24,4 @@ The standalone temporal CNN missed fewer short events (75 versus C's 85 under LO
 - `experiments/fullnight_common.py`, `fullnight_neural.py`, `fullnight_trees.py`, `fullnight_analyze.py`, `fullnight_events.py`, `fullnight_pick_norm.py`, `fullnight_final.py` (on branch)
 - [Plan](../../reports/fullnight_neural/PLAN.md) · [Results](../../reports/fullnight_neural/RESULTS.md) · [summary.json](../../reports/fullnight_neural/summary.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

@@ -25,4 +25,4 @@ Independent audit of prediction coverage, labels, and pooled/fold/per-night metr
 - [reports/supervised/](../../reports/supervised)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

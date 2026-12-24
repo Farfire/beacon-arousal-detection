@@ -24,4 +24,4 @@ F1 here is pooled over all validated seconds (never an average of fold scores). 
 - [November 30 artifact audit](../../logs/PROGRESS.md#2026-11-30--duration-prior-provenance-audit)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

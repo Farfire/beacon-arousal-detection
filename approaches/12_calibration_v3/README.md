@@ -22,4 +22,4 @@ Lesson: a cutoff grid mismatch can look like a model improvement. Always compare
 - [experiments/calibration_v3.py on branch](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-16-calibration-v3/experiments/calibration_v3.py)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

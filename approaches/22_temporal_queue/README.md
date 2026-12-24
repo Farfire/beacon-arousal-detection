@@ -21,4 +21,4 @@ F1 here is pooled over all validated seconds (never an average of fold scores). 
 - [experiments/queue_repeatability.py on branch](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-26-temporal-queue/experiments/queue_repeatability.py)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

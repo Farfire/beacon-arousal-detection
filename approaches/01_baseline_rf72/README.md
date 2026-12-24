@@ -22,4 +22,4 @@ F1 here is pooled over all validated seconds (never an average of fold scores). 
 - [baseline/README_first_submission.md](../../baseline/README_first_submission.md)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

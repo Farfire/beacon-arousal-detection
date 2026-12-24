@@ -22,4 +22,4 @@ Standalone BiTCN reached **0.6994** (`382` normalized-only features) and **0.692
 - Aggregate report: [`reports/temporal_multiscale/RESULTS.md`](../../reports/temporal_multiscale/RESULTS.md) · Audit: [`reports/temporal_multiscale/audit.json`](../../reports/temporal_multiscale/audit.json)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

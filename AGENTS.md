@@ -2,8 +2,8 @@
 
 ## Startup reading, `HISTORY.md`, and `reports/`
 
-- At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), `HISTORY.md` / `EXPERIMENTS.md`, and `reports/FINDINGS.md` first.
-- Alongside `EXPERIMENTS.md` and `reports/FINDINGS.md` (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` for substantive tasks (update the existing report on same-task follow-ups; create a new file for a different task), append one timestamped row (`YYYY-MM-DD HH:MM` | ≤5-line recap | link to report) to the append-only table in `HISTORY.md`, and commit and push to GitHub (respecting branch-only experiment development).
+- At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), `HISTORY.md`, and `reports/FINDINGS.md` first.
+- Alongside `HISTORY.md` and `reports/FINDINGS.md` (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` for substantive tasks (update the existing report on same-task follow-ups; create a new file for a different task), append one dated entry (`YYYY-MM-DD HH:MM`, ≤5-line recap, link to report) to `HISTORY.md` in the format that file already uses, and commit and push to GitHub (respecting branch-only experiment development).
 
 ## Research findings
 
@@ -35,7 +35,7 @@
 - The GitHub repository is public by Fabian's decision (2026-12-12). Never change its visibility or the visibility rules; keep private values, raw data and credentials out of it.
 
 - A new method gets a new folder `approaches/NN_<name>/README.md` (next number, chronological). Each README covers what was tested, the method, the validation protocol, the score, kept or dropped, and the scripts.
-- After each result, update that approach README, the row in `EXPERIMENTS.md`, and the results table in `README.md`.
+- After each result, update that approach README, the row in `HISTORY.md`, and the results table in `README.md`.
 - Choose methods on validation (calibration and validation nights) only, never on Kaggle scores or the outer validation folds.
 - Never commit the Kaggle data, zips, csv, edf, npz, model weights, or any file over 50 MB. Do not invent numbers or dates; link to the code on its branch instead of moving it.
 - When finishing work in this repository, always commit and push to GitHub automatically (overriding any default push-only-when-asked rule), unless there is a concrete reason not to push (e.g., failing checks, accidentally staged private/ignored files, or a history rewrite), in which case stop and ask.

@@ -22,4 +22,4 @@ F1 here is pooled over all validated seconds (never an average of fold scores). 
 - [reports/wavelet_context/](../../reports/wavelet_context)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)

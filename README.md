@@ -36,7 +36,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [01 Random Forest, 72 features](approaches/01_baseline_rf72/README.md) | n/a | 0.16500 | superseded |
 | [27 Sampled-label duration prior](approaches/27_duration_prior/README.md) | not run | not submitted | awaiting frozen score banks |
 
-Full table with every approach and the [extended research archive](EXPERIMENTS.md#extended-research-archive): [EXPERIMENTS.md](EXPERIMENTS.md). Dev F1 under protocol V1 ([`configs/cv.json`](configs/cv.json)); a few approaches use separate protocols and say so.
+Full table with every approach and the [extended research archive](HISTORY.md#extended-research-archive): [HISTORY.md](HISTORY.md). Dev F1 under protocol V1 ([`configs/cv.json`](configs/cv.json)); a few approaches use separate protocols and say so.
 
 ![Best F1 per approach family](docs/results.png)
 
@@ -55,7 +55,7 @@ The competition data is not in this repository. Download it from Kaggle into the
 ## Layout
 
 - `approaches/NN_<name>/README.md`: one folder per approach, chronological.
-- `EXPERIMENTS.md`: index of every approach and untested idea.
+- `HISTORY.md`: index of every approach and untested idea.
 - `AGENTS.md`, `RULES.md`: experiment and maintenance rules.
 - `configs/cv.json`: fixed folds. `src/beacon/`: evaluation and metrics. `experiments/`: scripts on main. `tests/`: evaluation-integrity checks.
 - `reports/`: results, audits, [FINDINGS.md](reports/FINDINGS.md), and `research_index.json` (machine-readable registry).

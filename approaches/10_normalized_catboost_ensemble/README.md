@@ -22,4 +22,4 @@ Submitted 2026-11-15: public F1 0.65459, below the 0.74500 champion. The best pu
 - [branch experiment/2026-11-15-normalized-catboost](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-11-15-normalized-catboost)
 - Registry entry: [`reports/research_index.json`](../../reports/research_index.json)
 
-Index of all approaches: [EXPERIMENTS.md](../../EXPERIMENTS.md)
+Index of all approaches: [HISTORY.md](../../HISTORY.md)
