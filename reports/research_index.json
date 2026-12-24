@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-20T01:37:43+0100",
+  "updated_at": "2026-12-24T02:03:29+0100",
   "reference_branch": "main",
   "entries": [
     {
@@ -4538,6 +4538,167 @@
       "sources": "reports/onset_contrast_neural/PLAN.md",
       "outcome": "exploratory_diagnostic_best_lono",
       "next_step": "Preregister 5-seed TCN-only enriched_onset15 upgrade keeping 126-ch baseline 1D U-Net and 5-seed BiGRU + C_infer_wake_mask."
+    },
+    {
+      "name": "a39_tcn_onset15_s04_v1",
+      "branch": "experiment/2026-12-24-tcn-onset-5seed",
+      "commit": "345128c7db1f8d0d291f11654bf95898477bdb6a",
+      "result_file": "reports/tcn_onset_5seed/summary.json",
+      "pooled": {
+        "f1": 0.7436272716184901,
+        "precision": 0.7173785151194259,
+        "recall": 0.771869856943917,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8499,
+        "average_precision": 0.8664194842057075
+      },
+      "fold_f1": [
+        0.7373486947644743,
+        0.6802469135802469,
+        0.7830503094746866
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/tcn_onset_5seed_eval.py",
+      "config": "configs/cv.json",
+      "sources": "reports/tcn_onset_5seed/PLAN.md",
+      "outcome": "exploratory_lead_not_promoted",
+      "next_step": "Stabilize 2-night calibration threshold selection (fold-3 jump) and test regularized/bottlenecked 1D U-Net + BiGRU on enriched_onset15."
+    },
+    {
+      "name": "a39_tcn_onset15_s04_lono",
+      "branch": "experiment/2026-12-24-tcn-onset-5seed",
+      "commit": "345128c7db1f8d0d291f11654bf95898477bdb6a",
+      "result_file": "reports/tcn_onset_5seed/summary.json",
+      "pooled": {
+        "f1": 0.7934681759138987,
+        "precision": 0.7757619738751814,
+        "recall": 0.812001519179643,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8268,
+        "average_precision": 0.8919356854532356
+      },
+      "fold_f1": [
+        0.83,
+        0.8236953455571228,
+        0.7946768060836502,
+        0.7635746606334841,
+        0.6369168356997972,
+        0.8589147286821706,
+        0.7210216110019646,
+        0.798708288482239,
+        0.8466042154566745,
+        0.7668918918918919
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/tcn_onset_5seed_eval.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/tcn_onset_5seed/PLAN.md",
+      "outcome": "exploratory_lead_not_promoted",
+      "next_step": "Stabilize 2-night calibration threshold selection (fold-3 jump) and test regularized/bottlenecked 1D U-Net + BiGRU on enriched_onset15."
+    },
+    {
+      "name": "a39_primary_c_replace_tcn_onset15_5seed_v1",
+      "branch": "experiment/2026-12-24-tcn-onset-5seed",
+      "commit": "345128c7db1f8d0d291f11654bf95898477bdb6a",
+      "result_file": "reports/tcn_onset_5seed/summary.json",
+      "pooled": {
+        "f1": 0.748770437325535,
+        "precision": 0.788162865537988,
+        "recall": 0.7131282440815293,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7147,
+        "average_precision": 0.8710457415421969
+      },
+      "fold_f1": [
+        0.7132632861276077,
+        0.6898550724637681,
+        0.8262002232973576
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/tcn_onset_5seed_eval.py",
+      "config": "configs/cv.json",
+      "sources": "reports/tcn_onset_5seed/PLAN.md",
+      "outcome": "exploratory_lead_not_promoted",
+      "next_step": "Stabilize 2-night calibration threshold selection (fold-3 jump) and test regularized/bottlenecked 1D U-Net + BiGRU on enriched_onset15."
+    },
+    {
+      "name": "a39_primary_c_replace_tcn_onset15_5seed_lono",
+      "branch": "experiment/2026-12-24-tcn-onset-5seed",
+      "commit": "345128c7db1f8d0d291f11654bf95898477bdb6a",
+      "result_file": "reports/tcn_onset_5seed/summary.json",
+      "pooled": {
+        "f1": 0.8000244917952486,
+        "precision": 0.7746946519625282,
+        "recall": 0.8270667173059881,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8433,
+        "average_precision": 0.8913925074427181
+      },
+      "fold_f1": [
+        0.8412069491008839,
+        0.8135593220338984,
+        0.7876838235294118,
+        0.7228033472803347,
+        0.6514994829369183,
+        0.9008219178082192,
+        0.7811934900542495,
+        0.7964601769911505,
+        0.8294617563739377,
+        0.7697594501718213
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/tcn_onset_5seed_eval.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/tcn_onset_5seed/PLAN.md",
+      "outcome": "exploratory_lead_not_promoted",
+      "next_step": "Stabilize 2-night calibration threshold selection (fold-3 jump) and test regularized/bottlenecked 1D U-Net + BiGRU on enriched_onset15."
+    },
+    {
+      "name": "a39_diag_c_replace_tcn_both_onset_5seed_lono",
+      "branch": "experiment/2026-12-24-tcn-onset-5seed",
+      "commit": "345128c7db1f8d0d291f11654bf95898477bdb6a",
+      "result_file": "reports/tcn_onset_5seed/summary.json",
+      "pooled": {
+        "f1": 0.8022466362177509,
+        "precision": 0.7827291340479344,
+        "recall": 0.8227623749841753,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8303,
+        "average_precision": 0.8917605471593375
+      },
+      "fold_f1": [
+        0.8413417951042611,
+        0.8163841807909604,
+        0.7856154910096819,
+        0.7258320126782885,
+        0.6502564102564102,
+        0.8989010989010989,
+        0.7808836789900812,
+        0.8004459308807135,
+        0.8538226299694189,
+        0.7647058823529411
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/tcn_onset_5seed_eval.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/tcn_onset_5seed/PLAN.md",
+      "outcome": "diagnostic_complete_not_promoted",
+      "next_step": "Stabilize 2-night calibration threshold selection (fold-3 jump) and test regularized/bottlenecked 1D U-Net + BiGRU on enriched_onset15."
     }
   ],
   "active_ideas": [

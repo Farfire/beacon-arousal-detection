@@ -1,0 +1,63 @@
+{
+  "audited_at": "2026-12-24T02:00:56+0100",
+  "passed": true,
+  "runtime_seconds": 4.98,
+  "synthetic_tests": {
+    "onset5_vs_naive_max_diff": 8.881784197001252e-16,
+    "onset5_causality_diff": 0.0,
+    "onset5_constant_diff": 1.3766765505351941e-14,
+    "onset15_vs_naive_max_diff": 1.5543122344752192e-15,
+    "onset15_causality_diff": 0.0,
+    "onset15_constant_diff": 1.3766765505351941e-14,
+    "onset5_15_shape_finite": true,
+    "masked_bce_zero_leakage_grad_diff": 0.0,
+    "masked_bce_zero_leakage_loss_diff": 0.0
+  },
+  "control_reproduction": {
+    "v1": {
+      "C_pointwise": {
+        "expected": 0.7277645816838216,
+        "actual": 0.7277645816838216,
+        "diff": 0.0
+      },
+      "C_infer_wake_mask": {
+        "expected": 0.7334751961697035,
+        "actual": 0.7334751961697035,
+        "diff": 0.0
+      },
+      "TCN_onset15_s01": {
+        "expected": 0.7530817130512136,
+        "actual": 0.7530817130512136,
+        "diff": 0.0
+      }
+    },
+    "lono": {
+      "C_pointwise": {
+        "expected": 0.7870305870432525,
+        "actual": 0.7870305870432525,
+        "diff": 0.0
+      },
+      "C_infer_wake_mask": {
+        "expected": 0.7944259780107389,
+        "actual": 0.7944259780107389,
+        "diff": 0.0
+      },
+      "TCN_onset15_s01": {
+        "expected": 0.794137322872955,
+        "actual": 0.794137322872955,
+        "diff": 0.0
+      }
+    }
+  },
+  "csvs_checked": 24,
+  "seconds_per_csv": 281520,
+  "max_metric_diff": 0.0,
+  "archived_models_verified": 26,
+  "new_models_verified": 104,
+  "source_sha256": {
+    "tcn_onset_5seed_train.py": "d81c7a025717933fcdf4707c7fe13103462b84bfd75d3d3e7ab5a9838dd86824",
+    "tcn_onset_5seed_eval.py": "6fb7939f301cfb4aeb7a9327a6dc800446da26cac923e6028e53b144e836a0b9",
+    "tcn_onset_5seed_audit.py": "962ed864ad443ce99da6f5189eb81afa13e6e8613aa581b3bb183b15d9156895"
+  },
+  "model_npz_sha256_count": 130
+}
