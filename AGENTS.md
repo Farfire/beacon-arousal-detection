@@ -1,5 +1,10 @@
 # Project rules (all files)
 
+## Startup reading, `HISTORY.md`, and `reports/`
+
+- At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), `HISTORY.md` / `EXPERIMENTS.md`, and `reports/FINDINGS.md` first.
+- Alongside `EXPERIMENTS.md` and `reports/FINDINGS.md` (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` for substantive tasks (update the existing report on same-task follow-ups; create a new file for a different task), append one timestamped row (`YYYY-MM-DD HH:MM` | ≤5-line recap | link to report) to the append-only table in `HISTORY.md`, and commit and push to GitHub (respecting branch-only experiment development).
+
 ## Research findings
 
 - At the start of every Beacon task, open and read `reports/FINDINGS.md` before doing project work. Include this instruction in every delegated task.
