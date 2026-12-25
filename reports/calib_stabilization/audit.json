@@ -1,0 +1,39 @@
+{
+  "audited_at": "2026-12-25T01:07:27+0100",
+  "runtime_seconds": 4.328,
+  "passed": true,
+  "csvs_verified": 24,
+  "seconds_per_csv": 281520,
+  "max_control_diff": 0.0,
+  "max_metric_diff": 0.0,
+  "synthetic_tests": {
+    "blockboot_vec_vs_naive": {
+      "passed": true,
+      "max_diff": 0.0
+    },
+    "plateau99_synthetic": {
+      "passed": true,
+      "threshold": 0.4010000000000005,
+      "f1": 1.0
+    },
+    "plugin_ef1_lipton_elkan_thm1": {
+      "passed": true,
+      "thr": 0.38023999999999997,
+      "half_ef1": 0.38176442644264424,
+      "abs_err": 0.0015244264426442777
+    },
+    "temperature_nll_monotonicity": {
+      "passed": true,
+      "T": 0.3786327551771918,
+      "nll_before": 0.1165093841847802,
+      "nll_after": 0.06142710214459659
+    },
+    "zero_wake_mask": {
+      "passed": true
+    }
+  },
+  "eval_source_sha256": "4f232c141ee05bd422a31429b7bac84bdcaa4e652c200d568e3221422e2241fa",
+  "audit_source_sha256": "83b0ec94448c0d06346a65dabbd45e4b9bd54ced0d59f4753bd33597218b878a",
+  "plan_sha256": "df47c4ae2aa332a847751e181f0e56845a6a18ef14a096239206bd3ecf222f2a",
+  "summary_sha256": "0528ba41a7b9e3269a98f3a180fca2c8bf0243eeb84e6d0c0f17c1061106e362"
+}
