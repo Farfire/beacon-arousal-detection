@@ -1,6 +1,17 @@
 # Beacon research findings
 
-**Latest review** (2026-12-25 01:08 CET). Completed Approach 40 (calibration threshold stabilization and per-architecture temperature-calibrated fusion on the frozen 5-seed onset-contrast neural score banks, zero retraining, CPU only): prespecified primary `A40_onset15_blockboot_infer_wake` lifted V1 (`0.76148`) but picked identical LONO thresholds (`0.80002`, Night 3 `-0.03542`), falsifying single-block noise; preregistered secondary `A40_both_plateau99_infer_wake` solved the fold-3 crash (`0.76519` V1 `10/10` nights; `0.80209` LONO `7/10` nights, worst `-0.01343`, FA `155`), and per-architecture NLL temperature scaling set a new Beacon LONO AP record (`0.89590`). See [experiment log](../HISTORY.md).
+**Latest review** (2026-12-25 09:12 CET). Live Kaggle verification of 5 Approach 35/40 final-fit candidates jumped the public best by **`+0.03339` (`0.75953 -> 0.79292`)** via `A40_both_temp_plugin_infer_wake` (`A40_onset15_temp_plugin_infer_wake` `0.79206`, `C_infer_wake_mask` `0.76003`, `plateau99` `0.74491`/`0.74355`), confirming that per-architecture temperature scaling + Lipton–Elkan plug-in expected-F1 avoids 2-night empirical threshold overfitting on nights 8–9. Trajectory adapted in `TODO.md` and `HISTORY.md`.
+
+## Temperature-calibrated plug-in expected-F1 on the onset-contrast ensemble jumps Kaggle public F1 to 0.79292 (+0.03339)
+
+**Observed 25 December 2026 (live verified Kaggle public scores).** Five distinct 145,260-row final-fit candidates (fit nights `0–7`, calibrated strictly on nights `8–9`, zero refit, zero-recalibration inference-only Wake mask) were uploaded via signed-in Chrome and logged in `logs/submissions.jsonl`:
+- `A40_both_temp_plugin_infer_wake` (`1/3 GRU_C + 1/6 TCN_onset15 + 1/6 TCN_onset5_15 + 1/3 UNet_C`, per-architecture NLL temperature scaling `T=(1.085, 1.533, 1.534, 0.818)`, plug-in EF1 `thr=0.36915`, `3.21%` positive rate): **`0.79292`** (`+0.03339` vs `0.75953`).
+- `A40_onset15_temp_plugin_infer_wake` (`thr=0.37922`, `3.20%` positive rate): **`0.79206`** (`+0.03253`).
+- `C_infer_wake_mask` (`thr=0.62153`, `2.74%` positive rate): **`0.76003`** (`+0.00050`).
+- `A40_onset15_plateau99_infer_wake` (`thr=0.62898`, `2.66%` positive rate): `0.74491`.
+- `A40_both_plateau99_infer_wake` (`thr=0.62351`, `2.66%` positive rate): `0.74355`.
+
+**Key takeaway & adapted trajectory (do not tune on Kaggle).** On calibration nights `8–9`, empirical 2-night F1 (`raw201` and `plateau99`) picked an overly conservative threshold (`~0.62`), whereas per-architecture temperature scaling + Lipton–Elkan plug-in expected-F1 (`~0.37`) transferred cleanly to the hidden test nights (+0.049 public gap on the exact same underlying models!). Next local V1 + LONO priorities: (1) refine probability calibration (Platt temperature + bias scaling, calibrated ensemble weights, light boundary smoothing) to keep `>= 0.896` AP while reducing `plugin_ef1`'s LONO overlap-FP variance; (2) upgrade `1D U-Net` (with `246 -> 64` 1×1 bottleneck + dropout `0.25–0.30`) and `BiGRU` to `enriched_onset15` / `enriched_onset5_15`; (3) test multi-scale onset windows (`3s, 10s, 30s`) and TCN-only light Dice (`0.8 BCE + 0.2 Soft-Dice`).
 
 ## 99%-plateau median calibration eliminates fold-3 threshold crashes (0.80209 LONO / 0.76519 V1, worst night -0.0134), while temperature scaling reaches 0.89590 LONO AP
 
