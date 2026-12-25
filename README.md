@@ -27,6 +27,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [37 Masked BCE + Soft-Dice full-night neural](approaches/37_bce_dice_neural/README.md) | 0.74353 V1 / 0.79372 LONO (TCN short miss 60/190) | not submitted | Dropped (primary LONO gate failed; U-Net AP -0.032) |
 | [38 Explicit 15 s onset-contrast full-night neural](approaches/38_onset_contrast_neural/README.md) | 0.76347 V1 / 0.80195 LONO (diag 0.76954 / 0.80575; TCN 0.79414) | not submitted | Strong exploratory lead (>0.80 LONO; Kaggle blocked) |
 | [39 5-seed TCN-only onset-contrast & multi-window](approaches/39_tcn_onset_5seed/README.md) | 0.74877 V1 / 0.80002 LONO (both-onset 0.76519 / 0.80225; TCN AP 0.89194) | not submitted | Strong exploratory lead (5-seed TCN +0.0205 LONO, 8/10 nights; Kaggle blocked) |
+| [40 Calibration threshold stabilization & temperature fusion](approaches/40_calib_stabilization/README.md) | 0.76148 V1 / 0.80002 LONO (plateau99-both 0.76519 / 0.80209, 7/10 worst -0.0134; AP 0.89590) | not submitted | Primary failed LONO gate; plateau99-both is strongest balanced lead (Kaggle blocked) |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |

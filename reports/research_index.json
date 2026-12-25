@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-24T02:03:29+0100",
+  "updated_at": "2026-12-25T01:09:41+0100",
   "reference_branch": "main",
   "entries": [
     {
@@ -4699,6 +4699,195 @@
       "sources": "reports/tcn_onset_5seed/PLAN.md",
       "outcome": "diagnostic_complete_not_promoted",
       "next_step": "Stabilize 2-night calibration threshold selection (fold-3 jump) and test regularized/bottlenecked 1D U-Net + BiGRU on enriched_onset15."
+    },
+    {
+      "name": "A40_onset15_blockboot_infer_wake_v1",
+      "branch": "experiment/2026-12-25-calib-stabilization",
+      "commit": "c415f106bbde88e10003d06c90c50e1ad62828f2",
+      "result_file": "reports/calib_stabilization/summary.json",
+      "pooled": {
+        "f1": 0.7614780090996829,
+        "precision": 0.8359315877100045,
+        "recall": 0.6992024306874288,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6607,
+        "average_precision": 0.8710457415421969
+      },
+      "fold_f1": [
+        0.7132632861276077,
+        0.749317738791423,
+        0.8262002232973576
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/calib_stabilization_eval.py",
+      "config": "configs/cv.json",
+      "sources": "reports/calib_stabilization/PLAN.md",
+      "outcome": "primary_failed_lono_per_night_gate",
+      "next_step": "Train 5-seed BiGRU and bottlenecked 1D U-Net on enriched_onset15 once HubIA DGX returns; evaluate with plateau99 + infer Wake mask."
+    },
+    {
+      "name": "A40_onset15_blockboot_infer_wake_lono",
+      "branch": "experiment/2026-12-25-calib-stabilization",
+      "commit": "c415f106bbde88e10003d06c90c50e1ad62828f2",
+      "result_file": "reports/calib_stabilization/summary.json",
+      "pooled": {
+        "f1": 0.8000244917952486,
+        "precision": 0.7746946519625282,
+        "recall": 0.8270667173059881,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8433,
+        "average_precision": 0.8913925074427181
+      },
+      "fold_f1": [
+        0.8412069491008839,
+        0.8135593220338984,
+        0.7876838235294118,
+        0.7228033472803347,
+        0.6514994829369183,
+        0.9008219178082192,
+        0.7811934900542495,
+        0.7964601769911505,
+        0.8294617563739377,
+        0.7697594501718213
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/calib_stabilization_eval.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/calib_stabilization/PLAN.md",
+      "outcome": "primary_failed_lono_per_night_gate",
+      "next_step": "Train 5-seed BiGRU and bottlenecked 1D U-Net on enriched_onset15 once HubIA DGX returns; evaluate with plateau99 + infer Wake mask."
+    },
+    {
+      "name": "A40_both_plateau99_infer_wake_v1",
+      "branch": "experiment/2026-12-25-calib-stabilization",
+      "commit": "c415f106bbde88e10003d06c90c50e1ad62828f2",
+      "result_file": "reports/calib_stabilization/summary.json",
+      "pooled": {
+        "f1": 0.7651886076822288,
+        "precision": 0.8403514086640412,
+        "recall": 0.7023673882769971,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 6602,
+        "average_precision": 0.8703682586547223
+      },
+      "fold_f1": [
+        0.7212916855288969,
+        0.750788643533123,
+        0.8265267890595729
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/calib_stabilization_eval.py",
+      "config": "configs/cv.json",
+      "sources": "reports/calib_stabilization/PLAN.md",
+      "outcome": "exploratory_lead_best_balanced",
+      "next_step": "Train 5-seed BiGRU and bottlenecked 1D U-Net on enriched_onset15 once HubIA DGX returns; evaluate with plateau99 + infer Wake mask."
+    },
+    {
+      "name": "A40_both_plateau99_infer_wake_lono",
+      "branch": "experiment/2026-12-25-calib-stabilization",
+      "commit": "c415f106bbde88e10003d06c90c50e1ad62828f2",
+      "result_file": "reports/calib_stabilization/summary.json",
+      "pooled": {
+        "f1": 0.8020879750461519,
+        "precision": 0.8066581306017926,
+        "recall": 0.7975693125712116,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7810,
+        "average_precision": 0.8917605471593375
+      },
+      "fold_f1": [
+        0.83456,
+        0.8433382137628112,
+        0.7798926305514885,
+        0.7671865973425765,
+        0.6502564102564102,
+        0.9002242152466368,
+        0.76248821866164,
+        0.8004459308807135,
+        0.8317170564746149,
+        0.7728813559322034
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/calib_stabilization_eval.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/calib_stabilization/PLAN.md",
+      "outcome": "exploratory_lead_best_balanced",
+      "next_step": "Train 5-seed BiGRU and bottlenecked 1D U-Net on enriched_onset15 once HubIA DGX returns; evaluate with plateau99 + infer Wake mask."
+    },
+    {
+      "name": "A40_onset15_plateau99_infer_wake_lono",
+      "branch": "experiment/2026-12-25-calib-stabilization",
+      "commit": "c415f106bbde88e10003d06c90c50e1ad62828f2",
+      "result_file": "reports/calib_stabilization/summary.json",
+      "pooled": {
+        "f1": 0.8020714917266641,
+        "precision": 0.800252047889099,
+        "recall": 0.8038992277503482,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 7935,
+        "average_precision": 0.8913925074427181
+      },
+      "fold_f1": [
+        0.8353206574282952,
+        0.8379562043795621,
+        0.7876838235294118,
+        0.7708213670304422,
+        0.6514994829369183,
+        0.9011725293132329,
+        0.7541607227769852,
+        0.7964601769911505,
+        0.8294617563739377,
+        0.7746243739565943
+      ],
+      "protocol_sha256": "163cff86b5f7c4dfaf22414a2e90223746d10cb71a43ff3364efd157ec74198d",
+      "protocol_version": "lono_v1",
+      "status": "complete",
+      "script": "experiments/calib_stabilization_eval.py",
+      "config": "configs/lono_v1.json",
+      "sources": "reports/calib_stabilization/PLAN.md",
+      "outcome": "exploratory_lead_8_of_10_nights",
+      "next_step": "Train 5-seed BiGRU and bottlenecked 1D U-Net on enriched_onset15 once HubIA DGX returns; evaluate with plateau99 + infer Wake mask."
+    },
+    {
+      "name": "A40_onset15_temp_plugin_infer_wake_v1",
+      "branch": "experiment/2026-12-25-calib-stabilization",
+      "commit": "c415f106bbde88e10003d06c90c50e1ad62828f2",
+      "result_file": "reports/calib_stabilization/summary.json",
+      "pooled": {
+        "f1": 0.7860590484548361,
+        "precision": 0.778495157685622,
+        "recall": 0.7937713634637296,
+        "seconds": 281520,
+        "positive_seconds": 7899,
+        "predicted_positive_seconds": 8054,
+        "average_precision": 0.8724448633105968
+      },
+      "fold_f1": [
+        0.7743224678406394,
+        0.7463035019455253,
+        0.8225446428571429
+      ],
+      "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
+      "protocol_version": "cv_v1",
+      "status": "complete",
+      "script": "experiments/calib_stabilization_eval.py",
+      "config": "configs/cv.json",
+      "sources": "reports/calib_stabilization/PLAN.md",
+      "outcome": "diagnostic_high_v1_lono_variance",
+      "next_step": "Train 5-seed BiGRU and bottlenecked 1D U-Net on enriched_onset15 once HubIA DGX returns; evaluate with plateau99 + infer Wake mask."
     }
   ],
   "active_ideas": [
@@ -5410,6 +5599,14 @@
       "branch": "experiment/2026-12-20-onset-contrast-neural",
       "commit": "e59afa4636249a4ce32d06bc50467a6e9d8962c7",
       "summary": "Approach 38 explicit causal past-15s onset-contrast inputs (52 fits on MPS): standalone 2-seed TCN_onset15_s01 jumped +0.02614 V1 (0.75308) and +0.01984 LONO (0.79414, 7/10 nights); primary C_plus_onset15_50_50_infer_wake reached 0.76347 V1 / 0.80195 LONO (AP 0.89346, short miss 69/190), diagnostic C_replace_tcn_unet_onset15_infer_wake reached 0.76954 V1 / 0.80575 LONO (7/10 nights); U-Net 246-ch regressed LONO (-0.00955), causing primary gate 6/10 miss. First >0.80 LONO F1; ZERO Kaggle submissions (live Kaggle blocked).",
+      "submissions": 0,
+      "kaggle_live_verified": false
+    },
+    {
+      "date": "2026-12-25",
+      "branch": "experiment/2026-12-25-calib-stabilization",
+      "commit": "c415f106bbde88e10003d06c90c50e1ad62828f2",
+      "summary": "Approach 40 calibration threshold stabilization & temperature fusion on frozen 5-seed onset-contrast score banks (CPU only, 0 retraining): primary A40_onset15_blockboot_infer_wake lifted V1 (0.76148) but picked identical LONO thresholds (0.80002, Night 3 -0.03542), failing the primary gate; preregistered secondary A40_both_plateau99_infer_wake solved fold-3 crash (0.76519 V1 10/10 nights; 0.80209 LONO 7/10 nights, worst -0.01343, FA 155); per-architecture temperature scaling set a new Beacon LONO AP record (0.89590). ZERO Kaggle submissions (live Kaggle blocked).",
       "submissions": 0,
       "kaggle_live_verified": false
     }
