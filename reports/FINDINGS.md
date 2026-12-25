@@ -1,6 +1,14 @@
 # Beacon research findings
 
-**Latest review** (2026-12-25 12:19 CET). Approach 42: fused 4 Hz + 1 Hz models raise LONO AP to 0.91115; the training loss weight biases probabilities and temperature scaling cannot remove that.
+**Latest review** (2026-12-25 13:13 CET). Approach 43: a 17-model mix with loss-weight correction reaches V1 0.80968 and LONO 0.82979, the best local results for a Kaggle-ready candidate.
+
+## A 17-model mix with loss-weight correction reaches V1 0.810 and LONO 0.830
+
+**Observed 25 December 2026 (exploratory development scores).** Half `A42_all` plus half channel-dropout models, with `log(pos_weight)` subtracted from every logit, a per-model temperature, averaged log-odds and the plug-in threshold: V1 F1 0.80968, LONO F1 0.82979, LONO AP 0.91740. The control (`A40_both_temp_plugin_infer_wake`, public 0.79292) has 0.78565, 0.79669 and 0.89590. The mix is better on 9/10 V1 nights (worst -0.009) and 10/10 LONO nights (worst +0.014), and a separate implementation gives identical F1.
+
+**Caveats.** Averaging log-odds instead of probabilities was chosen after seeing 96 settings on the same nights; the preregistered version of this mix gives V1 0.81314 and LONO 0.81341. The preregistered primary (channel-dropout models alone, temperature only) fails at LONO 0.74214 because dropout inflates probabilities.
+
+**Next hypothesis, untested.** Boundaries are still the largest loss, and adding models now brings little. Test losses or outputs that predict event start and end, and pretrained EEG or spectrogram encoders. [Plan](more_doctors/PLAN_43.md) · [Results](more_doctors/RESULTS_43.md) · [Audit](more_doctors/audit_43.json) · [Recheck](more_doctors/recheck_43.json).
 
 ## Loss-weight bias limits F1 as ranking improves; fused models reach LONO AP 0.911
 

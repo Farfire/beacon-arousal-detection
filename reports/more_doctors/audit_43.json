@@ -1,0 +1,7 @@
+{
+ "passed": true,
+ "fits_checked": 460,
+ "max_metric_difference": 4.440892098500626e-16,
+ "seconds": 281520,
+ "trainer_sha256": "261b1cff0d254e92ba2043149142f88434df000d3b2e651d50fe2e83624f1528"
+}
