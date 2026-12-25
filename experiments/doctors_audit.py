@@ -27,8 +27,8 @@ def ap(y, s):
 
 def main():
     models = Path(sys.argv[1])
-    t = pd.read_csv(RAW / 'targets_train.csv'); t.columns = ['identifier', 'target']
-    Y = {r: g.sort_values('identifier').target.to_numpy().astype(np.int64) for r, g in t.groupby(t.identifier // 100000)}
+    t = pd.read_csv(RAW / 'targets_train.csv')
+    Y = {r: g.sort_values('second').target.to_numpy().astype(np.int64) for r, g in t.groupby('record')}
     assert sum(map(len, Y.values())) == 281520 and sorted(Y) == list(range(10))
     summary = json.loads((ROOT / 'reports/more_doctors/summary.json').read_text())
     n, hashes = 0, set()
