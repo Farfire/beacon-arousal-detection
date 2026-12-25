@@ -4,7 +4,7 @@ Prioritized queue of promising, locally validated candidates ready to submit on 
 
 ## How agents use this file
 
-1. **At the start of any Beacon session or scheduled run**, check live Kaggle quota in Chrome (`Default` profile, Bookmark Bar -> `Kaggle`, via focus-safe AppleScript/JS per `computer-control` skill).
+1. **At the start of any Beacon session or scheduled run**, check the live Kaggle quota with the `kaggle` command line (see "Kaggle access" in `AGENTS.md`).
 2. **When quota is available (> 0 remaining)** and candidates below are marked **READY** (with verified 145,260-row CSV, exact `sample.csv` order, finite 0/1, SHA-256), submit the highest-priority candidates without hesitating (up to the remaining live quota).
 3. **Who qualifies for this queue:** Any distinct candidate with a checked CSV and an idea worth testing, even below our best local score. Closeness to our best local V1 or LONO F1 (~5%), or a new AP, per-night or short-event record, raises its priority.
 4. **Right after Kaggle finishes scoring each upload:** remove it from `Ready to Submit`, append the verified entry to `logs/submissions.jsonl`, update `KAGGLE_LEADERBOARD.md`, and push to `main`.
