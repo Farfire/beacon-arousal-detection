@@ -194,6 +194,19 @@ class Fuse(nn.Module):
 CHAN_OF_COL = torch.arange(12).repeat_interleave(10).repeat(2)  # 10 measurements per channel, then their contrasts
 
 
+class ChannelDrop(nn.Module):
+    """Hide whole channels (set to the rank-Gauss median, 0) for a training window; kind is 'o15' or 'sub4'."""
+    def __init__(self, net, kind, p):
+        super().__init__(); self.net, self.kind, self.p = net, kind, p
+
+    def forward(self, x):
+        if self.training:
+            k = (torch.rand(len(x), 12, device=x.device) >= self.p).float()
+            m = chan_mask(k) if self.kind == 'o15' else k[:, None, :, None].expand(-1, 4, -1, 16).reshape(len(x), 768)
+            x = x * torch.cat([m, torch.ones(len(x), 6, device=x.device)], 1)[:, None]
+        return self.net(x)
+
+
 def chan_mask(k):
     """B x 12 channel mask -> B x 240 mask for the enriched_onset15 columns (see CHAN_OF_COL)."""
     return k[:, CHAN_OF_COL.to(k.device)]
@@ -216,6 +229,11 @@ MODELS = {
     'fuse4_tcn': ('fuse', 256, lambda: Fuse(TCN, .2)),
     'fuse4_gru': ('fuse', 256, lambda: Fuse(BiGRU, .2)),
     'fuse4_tcn_aug': ('fuse', 256, lambda: Fuse(TCN, .2, aug=.15)),
+    # Approach 43
+    'tcn_o15_aug': ('o15', 256, lambda: ChannelDrop(TCN(246, .1), 'o15', .15)),
+    'sub4_tcn_aug': ('sub4', 256, lambda: ChannelDrop(Sub4(TCN, .2), 'sub4', .15)),
+    'fuse4_tcn_aug30': ('fuse', 256, lambda: Fuse(TCN, .2, aug=.30)),
+    'fuse4_gru_aug': ('fuse', 256, lambda: Fuse(BiGRU, .2, aug=.15)),
 }
 NEW = list(MODELS)[:5]
 
