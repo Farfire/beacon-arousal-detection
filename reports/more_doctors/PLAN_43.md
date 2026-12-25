@@ -12,3 +12,5 @@
 | `fuse4_gru_aug` | `fuse4_gru` + channel dropout 0.15 |
 
 5 seeds, same recipe and protocols. **Primary `A43_aug`:** equal average of `tcn_o15_aug`, `sub4_tcn_aug`, `fuse4_tcn_aug`, `fuse4_tcn_aug30` and `fuse4_gru_aug`, temperature per model, plug-in threshold, Wake mask; same gate against the same control. Secondary: 0.5/0.5 with `A41_all`, the plateau99 and Platt rules, and each model against its parent.
+
+**Addendum, 2026-12-25 12:20 CET, before any Approach 43 held-out score.** Approach 42 showed that channel dropout makes models over-predict, which temperature scaling cannot fix. The primary is unchanged. The secondary of main interest is now `A43_aug` and `A43_plus` (0.5 `A42_all` + 0.5 `A43_aug`) with `prior+temp` calibration.
