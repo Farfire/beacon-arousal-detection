@@ -161,6 +161,44 @@ class Sub4(nn.Module):
         return self.head(torch.cat([h, x[..., 768:]], -1))
 
 
+class Raw(nn.Module):
+    """100 Hz waveform front end (B x L x (1300 samples + 6 stage)): 100 -> 20 -> 4 -> 1 Hz, then a 1 Hz sequence head."""
+    def __init__(self, head, p, w=64):
+        super().__init__()
+        self.net = nn.Sequential(nn.Conv1d(13, w, 25, stride=5, padding=10), LN(w), nn.GELU(), Block(w, 1, p), Block(w, 2, p),
+                                 nn.Conv1d(w, w, 5, stride=5), LN(w), nn.GELU(), Block(w, 1, p), Block(w, 2, p), nn.Conv1d(w, w, 4, stride=4))
+        self.head = head(w + 6, p)
+
+    def forward(self, x):
+        b, t, _ = x.shape
+        h = self.net(x[..., :1300].reshape(b, 100 * t, 13).transpose(1, 2)).transpose(1, 2)
+        return self.head(torch.cat([h, x[..., 1300:]], -1))
+
+
+class Fuse(nn.Module):
+    """4 Hz front end plus the 246 onset-contrast columns at 1 Hz (B x L x (768 + 246)). aug: drop whole channels during training."""
+    def __init__(self, head, p, aug=0., w=64):
+        super().__init__()
+        self.four = Sub4(lambda c, q: nn.Identity(), p, w)
+        self.one = nn.Sequential(nn.Linear(246, w), nn.LayerNorm(w), nn.GELU(), nn.Dropout(p))
+        self.head, self.aug = head(2 * w + 6, p), aug
+
+    def forward(self, x):
+        if self.training and self.aug:  # zero = the median of a rank-Gauss column; same channels at both resolutions
+            k = (torch.rand(len(x), 1, 12, device=x.device) >= self.aug).float()
+            a = k[..., None].expand(-1, 4, -1, 16).reshape(len(x), 1, 768)
+            x = x * torch.cat([a, chan_mask(k[:, 0]).unsqueeze(1), torch.ones(len(x), 1, 6, device=x.device)], -1)
+        return self.head(torch.cat([self.four(torch.cat([x[..., :768], x[..., -6:]], -1)), self.one(x[..., 768:])], -1))
+
+
+CHAN_OF_COL = torch.arange(12).repeat_interleave(10).repeat(2)  # 10 measurements per channel, then their contrasts
+
+
+def chan_mask(k):
+    """B x 12 channel mask -> B x 240 mask for the enriched_onset15 columns (see CHAN_OF_COL)."""
+    return k[:, CHAN_OF_COL.to(k.device)]
+
+
 # name: (input, L, builder)
 MODELS = {
     'gru_o15': ('o15', 256, lambda: BiGRU(246, .1)),
@@ -173,6 +211,11 @@ MODELS = {
     'tcn_o5_15': ('o5_15', 256, lambda: TCN(366, .1)),
     'gru_c': ('base', 256, lambda: BiGRU(126, .1)),
     'unet_c': ('base', 2048, lambda: UNet(126, .1)),
+    # Approach 42
+    'raw_tcn': ('raw', 256, lambda: Raw(TCN, .2)),
+    'fuse4_tcn': ('fuse', 256, lambda: Fuse(TCN, .2)),
+    'fuse4_gru': ('fuse', 256, lambda: Fuse(BiGRU, .2)),
+    'fuse4_tcn_aug': ('fuse', 256, lambda: Fuse(TCN, .2, aug=.15)),
 }
 NEW = list(MODELS)[:5]
 
@@ -180,7 +223,9 @@ NEW = list(MODELS)[:5]
 def to_float(x):
     if x.dtype == torch.int8:  # sub4: rank-Gauss columns stored x32, stage one-hots stored as 0/1
         x = x.float(); x = torch.cat([x[..., :768] / 32, x[..., 768:]], -1)
-    return x
+    elif x.dtype == torch.int16:  # raw: everything stored x1000
+        x = x.float() / 1000
+    return x.float()
 
 
 @torch.no_grad()
@@ -257,9 +302,14 @@ def main():
             assert r in TEST; print('no test night', r); continue
         e = np.load(p); assert e.shape[1] == 126
         for q in kinds:
-            if q == 'sub4':
+            if q == 'raw':
+                v = np.load(a.data / f'raw100_{r}.npy'); assert v.shape == (100 * len(e), 13)
+                v = np.concatenate([v.reshape(len(e), 1300), (e[:, 120:] * 1000).astype(np.int16)], 1)
+            elif q in ('sub4', 'fuse'):
                 v = np.load(a.data / f'sub4_{r}.npy'); assert v.shape == (4 * len(e), 192)
-                v = np.concatenate([v.reshape(len(e), 768), e[:, 120:].astype(np.int8)], 1)
+                v = v.reshape(len(e), 768)
+                v = (np.concatenate([v, e[:, 120:].astype(np.int8)], 1) if q == 'sub4'
+                     else np.concatenate([v / 32, inputs(e, (15,))], 1).astype(np.float16))
             else:
                 v = inputs(e, {'base': (), 'o15': (15,), 'o5_15': (5, 15)}[q])
             X[q][r] = torch.from_numpy(v).to(DEV)
