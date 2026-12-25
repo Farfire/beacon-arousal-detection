@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** (2026-12-25 18:06 CET). Approach 44: a second pass that corrects event starts and ends brings no gain (LONO 0.82938 against 0.82979).
+**Latest review** (2026-12-25 21:48 CET). Removed the merged Opus research branch. No new finding.
 
 ## A fine-tuned second pass does not improve event starts and ends
 
