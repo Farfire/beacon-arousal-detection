@@ -28,7 +28,8 @@
 - Log failures and unfinished ideas honestly. Do not claim tried techniques that were only proposed.
 - Download external models/data only after recording the source/license and checking compatibility.
 - Read RULES.md and reports/research_index.json before a daily research run. Follow branch-only experiment development; main receives registry/docs updates without automatic merges.
-- A standing daily run authorizes researched experiments and checked Kaggle predictions, subject to a strict maximum of ONE submission per Kaggle day (including manual uploads), live quota/reset checks, and RULES.md.
+- A standing daily run authorizes researched experiments and checked Kaggle predictions, subject to a maximum of up to FIVE promising, locally validated submissions per Kaggle day (including manual uploads, per Fabian's 2026-12-25 update), live quota/reset checks, and RULES.md.
+- Live Kaggle access: use Google Chrome's `Default` profile (Bookmark Bar -> `Kaggle`, `https://www.kaggle.com/competitions/beacon-biosignals-arousal-detection-challenge-2026`) via focus-safe AppleScript/JavaScript (works even when the screen is locked while Chrome is signed in; never activate/raise Chrome). If Kaggle shows `Login / Sign Up` or returns 404 on the private competition URL, Chrome is signed out — preserve the checked CSVs and ask Fabian to sign back in.
 
 ## Repository maintenance
 
