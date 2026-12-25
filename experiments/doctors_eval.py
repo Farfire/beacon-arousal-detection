@@ -34,6 +34,19 @@ VARIANTS = {CONTROL: (CTRL_W, 'temp', 'plugin', False), 'A41_all': (ALL, 'temp',
             **{f'only_{m}': ({m: 1.}, 'temp', 'plugin', False) for m in OLD + NEW}}
 
 
+FUSE = ('fuse4_tcn', 'fuse4_gru', 'fuse4_tcn_aug')
+ALL42, NO_RAW = groups(GRU, TCNS, UNET, CONF, SUB, FUSE, ('raw_tcn',)), groups(GRU, TCNS, UNET, CONF, SUB, FUSE)
+
+
+def enable42():
+    """Add the Approach 42 members and variants (primary A42_all)."""
+    global NEW
+    NEW = NEW + FUSE + ('raw_tcn',)
+    VARIANTS.update({'A42_all': (ALL42, 'temp', 'plugin', False), 'A42_no_raw': (NO_RAW, 'temp', 'plugin', False),
+                     'A42_all_platt': (ALL42, 'platt', 'plugin', False), 'A42_all_plateau99': (ALL42, 'temp', 'plateau99', False),
+                     'A42_all_selfthr': (ALL42, 'temp', 'self', False), **{f'only_{m}': ({m: 1.}, 'temp', 'plugin', False) for m in FUSE + ('raw_tcn',)}})
+
+
 def fit_cal(y, p, mode):
     """Return (slope, bias) on the logit; temperature mode has bias 0."""
     if mode == 'temp':
@@ -104,7 +117,11 @@ def evaluate(proto, models, n, Y, stages):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('models', type=Path); a.add_argument('--seeds', type=int, default=5)
-    a.add_argument('--protocols', default='v1,lono,cv10'); a = a.parse_args()
+    a.add_argument('--protocols', default='v1,lono,cv10')
+    a.add_argument('--a42', action='store_true'); a = a.parse_args()
+    tag, primary = ('_42', 'A42_all') if a.a42 else ('', 'A41_all')
+    if a.a42:
+        enable42()
     t0 = time.time()
     Y, stages = {r: A.load_y(r) for r in NIGHTS}, {r: A.load_stages(r) for r in NIGHTS}
     res = dict(seeds=a.seeds, source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), protocols={})
@@ -112,7 +129,7 @@ def main():
     for proto in a.protocols.split(','):
         r, pred, score = evaluate(proto, a.models, a.seeds, Y, stages)
         res['protocols'][proto] = r
-        np.savez_compressed(out_p / f'{proto}.npz', **{f'{k}|{v}|{n}': d[v][n] for k, d in (('pred', pred), ('score', score)) for v in VARIANTS for n in NIGHTS})
+        np.savez_compressed(out_p / f'{proto}{tag}.npz', **{f'{k}|{v}|{n}': d[v][n] for k, d in (('pred', pred), ('score', score)) for v in VARIANTS for n in NIGHTS})
         c = r[CONTROL]
         print(f'\n{proto}: F1 P R AP | nights better, worst vs control | short missed')
         for v, m in r.items():
@@ -123,13 +140,13 @@ def main():
         for proto, f, ap in (('v1', .78565, .87175), ('lono', .79669, .89590)):  # published Approach 40 control
             m = res['protocols'][proto][CONTROL]
             assert abs(m['f1'] - f) < 6e-6 and abs(m['average_precision'] - ap) < 6e-6, (proto, m['f1'], m['average_precision'])
-        g = {p: (res['protocols'][p]['A41_all'], res['protocols'][p][CONTROL]) for p in ('v1', 'lono')}
+        g = {p: (res['protocols'][p][primary], res['protocols'][p][CONTROL]) for p in ('v1', 'lono')}
         l, lc = g['lono']
         res['primary_gate_passed'] = bool(l['f1'] - lc['f1'] >= .005 and g['v1'][0]['f1'] >= g['v1'][1]['f1'] and l['average_precision'] > lc['average_precision']
                                           and l['nights_better'] >= 6 and l['worst_night_delta'] >= -.02)
         print('primary gate passed:', res['primary_gate_passed'])
     res['runtime_seconds'] = round(time.time() - t0, 1)
-    name = 'summary.json' if a.seeds == 5 else f'summary_s{a.seeds}.json'
+    name = f'summary{tag}.json' if a.seeds == 5 else f'summary{tag}_s{a.seeds}.json'
     (ROOT / 'reports/more_doctors' / name).write_text(json.dumps(res, indent=1))
     print(res['runtime_seconds'], 's')
 

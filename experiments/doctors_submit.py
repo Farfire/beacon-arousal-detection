@@ -16,6 +16,8 @@ TEST, SEEDS = range(10, 15), 5
 
 def main():
     models, names = Path(sys.argv[1]), sys.argv[2:]
+    if any(v.startswith('A42') for v in names):
+        D.enable42()
     out = A.MAIN / f"artifacts/kaggle_candidates_{time.strftime('%Y-%m-%d')}_a41"; out.mkdir(parents=True, exist_ok=True)
     Y = {r: A.load_y(r) for r in A.NIGHTS}
     y = np.concatenate([Y[r] for r in A.NIGHTS])
