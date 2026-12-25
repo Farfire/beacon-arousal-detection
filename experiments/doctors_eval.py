@@ -47,6 +47,22 @@ def enable42():
                      'A42_all_selfthr': (ALL42, 'temp', 'self', False), **{f'only_{m}': ({m: 1.}, 'temp', 'plugin', False) for m in FUSE + ('raw_tcn',)}})
 
 
+AUG = ('tcn_o15_aug', 'sub4_tcn_aug', 'fuse4_tcn_aug30', 'fuse4_gru_aug')
+AUG43 = {m: .2 for m in AUG + ('fuse4_tcn_aug',)}
+PLUS43 = {m: .5 * ALL42.get(m, 0) + .5 * AUG43.get(m, 0) for m in {**ALL42, **AUG43}}
+
+
+def enable43():
+    """Approach 42 plus the channel-dropout members (primary A43_aug)."""
+    global NEW
+    enable42()
+    NEW = NEW + AUG
+    half = {m: .5 * ALL.get(m, 0) + .5 * AUG43.get(m, 0) for m in {**ALL, **AUG43}}
+    VARIANTS.update({'A43_aug': (AUG43, 'temp', 'plugin', False), 'A43_aug_platt': (AUG43, 'platt', 'plugin', False),
+                     'A43_aug_plateau99': (AUG43, 'temp', 'plateau99', False), 'A43_half_A41': (half, 'temp', 'plugin', False),
+                     **{f'only_{m}': ({m: 1.}, 'temp', 'plugin', False) for m in AUG}})
+
+
 def fit_cal(y, p, mode):
     """Return (slope, bias) on the logit; temperature mode has bias 0."""
     if mode == 'temp':
@@ -118,10 +134,12 @@ def evaluate(proto, models, n, Y, stages):
 def main():
     a = argparse.ArgumentParser(); a.add_argument('models', type=Path); a.add_argument('--seeds', type=int, default=5)
     a.add_argument('--protocols', default='v1,lono,cv10')
-    a.add_argument('--a42', action='store_true'); a = a.parse_args()
-    tag, primary = ('_42', 'A42_all') if a.a42 else ('', 'A41_all')
+    a.add_argument('--a42', action='store_true'); a.add_argument('--a43', action='store_true'); a = a.parse_args()
+    tag, primary = ('_42', 'A42_all') if a.a42 else ('_43', 'A43_aug') if a.a43 else ('', 'A41_all')
     if a.a42:
         enable42()
+    if a.a43:
+        enable43()
     t0 = time.time()
     Y, stages = {r: A.load_y(r) for r in NIGHTS}, {r: A.load_stages(r) for r in NIGHTS}
     res = dict(seeds=a.seeds, source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), protocols={})

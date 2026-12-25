@@ -14,7 +14,7 @@ import pandas as pd
 TEST, SEEDS = range(10, 15), 5
 
 
-WEIGHTS = {'A42_all': D.ALL42, 'A42_no_raw': D.NO_RAW, 'A40_control': D.CTRL_W}
+WEIGHTS = {'A42_all': D.ALL42, 'A42_no_raw': D.NO_RAW, 'A40_control': D.CTRL_W, 'A43_aug': D.AUG43, 'A43_plus': D.PLUS43}
 
 
 def line(y, p, mode):
@@ -28,7 +28,7 @@ def line(y, p, mode):
 
 def main():
     models, names = Path(sys.argv[1]), sys.argv[2:]
-    D.enable42()
+    D.enable43()
     out = A.MAIN / f"artifacts/kaggle_candidates_{time.strftime('%Y-%m-%d')}_a41"; out.mkdir(parents=True, exist_ok=True)
     Y = {r: A.load_y(r) for r in A.NIGHTS}
     y = np.concatenate([Y[r] for r in A.NIGHTS])

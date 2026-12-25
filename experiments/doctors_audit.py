@@ -26,9 +26,9 @@ def ap(y, s):
 
 
 def main():
-    models, a42 = Path(sys.argv[1]), '--a42' in sys.argv
-    tag = '_42' if a42 else ''
-    members = ('fuse4_tcn', 'fuse4_gru', 'fuse4_tcn_aug', 'raw_tcn') if a42 else NEW  # the Approach 41 members have their own audit
+    models, a42, a43 = Path(sys.argv[1]), '--a42' in sys.argv, '--a43' in sys.argv
+    tag = '_42' if a42 else '_43' if a43 else ''
+    members = ('fuse4_tcn', 'fuse4_gru', 'fuse4_tcn_aug', 'raw_tcn') if a42 else ('tcn_o15_aug', 'sub4_tcn_aug', 'fuse4_tcn_aug30', 'fuse4_gru_aug') if a43 else NEW  # the Approach 41 members have their own audit
     t = pd.read_csv(RAW / 'targets_train.csv')
     Y = {r: g.sort_values('second').target.to_numpy().astype(np.int64) for r, g in t.groupby('record')}
     assert sum(map(len, Y.values())) == 281520 and sorted(Y) == list(range(10))
@@ -39,7 +39,7 @@ def main():
         assert sorted(r for f in folds for r in f['validation']) == list(range(10))
         for f in folds:
             assert not set(f['fit']) & set(f['calibration'] + f['validation'])
-            for m in members + (OLD if proto == 'cv10' and not a42 else ()):
+            for m in members + (OLD if proto == 'cv10' and not tag else ()):
                 for s in range(5):
                     p = models / f"{proto}_fold{f['fold']}/{m}_s{s}"
                     j = json.loads(Path(f'{p}.json').read_text()); hashes.add(j['source_sha256']); n += 1

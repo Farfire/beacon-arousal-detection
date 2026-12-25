@@ -1,4 +1,4 @@
-"""Exploratory calibration grid on the Approach 42 ensemble. Usage: doctors_calgrid.py MODELS_DIR PROTO [WEIGHTS]
+"""Exploratory calibration grid on the Approach 42 ensemble. Usage: doctors_calgrid.py MODELS_DIR PROTO [--a43]
 prior = subtract log(pos_weight) from each model's logit (exact undo of the weighted loss, no fitting)."""
 import calib_stabilization_eval as A
 import doctors_eval as D
@@ -9,8 +9,13 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score, f1_score
 
-D.enable42()
 WEIGHTS = {'A42_all': D.ALL42, 'A42_no_raw': D.NO_RAW, 'A40_control': D.CTRL_W}
+TAG = ''
+if '--a43' in sys.argv:  # Approach 43 members
+    D.enable43(); TAG = '43_'
+    WEIGHTS = {'A43_aug': D.AUG43, 'A43_plus': D.PLUS43, 'A42_all': D.ALL42}
+else:
+    D.enable42()
 
 
 def main():
@@ -43,7 +48,7 @@ def main():
     ap = {k: average_precision_score(y, np.concatenate([v[r] for r in A.NIGHTS])) for k, v in S.items()}
     for k, v in P.items():
         out['|'.join(k)] = dict(f1=f1_score(y, np.concatenate([v[r] for r in A.NIGHTS])), ap=ap[k[:3]], nights=[round(f1_score(Y[r], v[r]), 4) for r in A.NIGHTS])
-    (A.ROOT / f'reports/more_doctors/calgrid_{proto}.json').write_text(json.dumps(out, indent=0))
+    (A.ROOT / f'reports/more_doctors/calgrid_{TAG}{proto}.json').write_text(json.dumps(out, indent=0))
 
 
 if __name__ == '__main__':
