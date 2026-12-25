@@ -1,12 +1,12 @@
 # Kaggle Submission Waiting List (`TO_TEST.md`)
 
-Prioritized queue of promising, locally validated candidates ready to submit on Kaggle as soon as daily quota resets (**up to 5 submissions per Kaggle day**, per Fabian's 2026-12-25 authorization).
+Prioritized queue of promising, locally validated candidates ready to submit on Kaggle as soon as daily quota resets (**aim to use the whole live quota every day**: 5 per day when checked on 2026-12-25).
 
 ## How agents use this file
 
 1. **At the start of any Beacon session or scheduled run**, check live Kaggle quota in Chrome (`Default` profile, Bookmark Bar -> `Kaggle`, via focus-safe AppleScript/JS per `computer-control` skill).
-2. **When quota is available (> 0 remaining)** and candidates below are marked **READY** (with verified 145,260-row CSV, exact `sample.csv` order, finite 0/1, SHA-256), submit the highest-priority candidates without hesitating (up to remaining quota, max 5/day).
-3. **Who qualifies for this queue:** Any distinct, locally audited model/calibration/architecture candidate within **~5% of our best local V1 or LONO F1** (or setting a new AP / per-night / short-event record) that has a real reason to generalize well on hidden test nights.
+2. **When quota is available (> 0 remaining)** and candidates below are marked **READY** (with verified 145,260-row CSV, exact `sample.csv` order, finite 0/1, SHA-256), submit the highest-priority candidates without hesitating (up to the remaining live quota).
+3. **Who qualifies for this queue:** Any distinct candidate with a checked CSV and an idea worth testing, even below our best local score. Closeness to our best local V1 or LONO F1 (~5%), or a new AP, per-night or short-event record, raises its priority.
 4. **Right after Kaggle finishes scoring each upload:** remove it from `Ready to Submit`, append the verified entry to `logs/submissions.jsonl`, update `KAGGLE_LEADERBOARD.md`, and push to `main`.
 
 ## Ready to Submit (Next Quota Window — Resets ~2026-12-26 01:10 CET)
