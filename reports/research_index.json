@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-25T13:13:31+0100",
+  "updated_at": "2026-12-25T18:07:14+0100",
   "reference_branch": "main",
   "entries": [
     {
@@ -6515,6 +6515,60 @@
       "sources": "reports/more_doctors/RESULTS_43.md",
       "outcome": "secondary_queued",
       "next_step": "Submit after the Kaggle quota reset."
+    },
+    {
+      "name": "A44_mix_all_p1_v1",
+      "branch": "experiment/2026-12-25-boundary-refiner",
+      "commit": "f4dc19962ed240b57b49001f4091b45a6da03394",
+      "protocol_version": "v1",
+      "config": "configs/cv.json",
+      "status": "complete",
+      "result_file": "reports/boundary_refiner/summary_v1.json",
+      "pooled": {
+        "f1": 0.8085767960095873,
+        "average_precision": 0.9034871336836359,
+        "seconds": 281520
+      },
+      "script": "experiments/boundary_eval.py",
+      "sources": "reports/boundary_refiner/RESULTS.md",
+      "outcome": "dropped_gate_failed",
+      "next_step": "None; closed after five seeds."
+    },
+    {
+      "name": "A44_mix_all_p1_lono",
+      "branch": "experiment/2026-12-25-boundary-refiner",
+      "commit": "f4dc19962ed240b57b49001f4091b45a6da03394",
+      "protocol_version": "lono_v1",
+      "config": "configs/lono_v1.json",
+      "status": "complete",
+      "result_file": "reports/boundary_refiner/summary_lono.json",
+      "pooled": {
+        "f1": 0.8293814432989691,
+        "average_precision": 0.9193483044082869,
+        "seconds": 281520
+      },
+      "script": "experiments/boundary_eval.py",
+      "sources": "reports/boundary_refiner/RESULTS.md",
+      "outcome": "dropped_gate_failed",
+      "next_step": "None; closed after five seeds."
+    },
+    {
+      "name": "A44_mix_all_p1_cv10",
+      "branch": "experiment/2026-12-25-boundary-refiner",
+      "commit": "f4dc19962ed240b57b49001f4091b45a6da03394",
+      "protocol_version": "cv10_v1",
+      "config": "configs/cv10_v1.json",
+      "status": "complete",
+      "result_file": "reports/boundary_refiner/summary_cv10.json",
+      "pooled": {
+        "f1": 0.8267909715407262,
+        "average_precision": 0.9236376345706107,
+        "seconds": 281520
+      },
+      "script": "experiments/boundary_eval.py",
+      "sources": "reports/boundary_refiner/RESULTS.md",
+      "outcome": "dropped_gate_failed",
+      "next_step": "None; closed after five seeds."
     }
   ],
   "active_ideas": [
