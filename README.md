@@ -29,6 +29,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [39 5-seed TCN-only onset-contrast & multi-window](approaches/39_tcn_onset_5seed/README.md) | 0.74877 V1 / 0.80002 LONO (both-onset 0.76519 / 0.80225; TCN AP 0.89194) | not submitted | Strong exploratory lead (5-seed TCN +0.0205 LONO, 8/10 nights; Kaggle blocked) |
 | [40 Calibration threshold stabilization & temperature fusion](approaches/40_calib_stabilization/README.md) | 0.78565 V1 / 0.79669 LONO (both_temp_plugin; plateau99 0.80209; AP 0.89590) | **0.79292** | **New public best (+0.03339 over Candidate C)** |
 | [41 More model families, 4 Hz inputs](approaches/41_more_doctors/README.md) | 0.79582 V1 / 0.80163 LONO (AP 0.90673) | queued | Primary misses its LONO gate by 0.00006; not promoted |
+| [42 Fused 4 Hz + 1 Hz models, raw waveforms](approaches/42_fused_and_raw/README.md) | 0.79953 V1 / 0.79998 LONO (AP 0.91115) | queued | Primary fails its gate; best ranking quality so far |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |

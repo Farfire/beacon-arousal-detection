@@ -1,6 +1,14 @@
 # Beacon research findings
 
-**Latest review** (2026-12-25 10:56 CET). Approach 41: 4 Hz spectral inputs and more model families raise LONO AP to 0.90673; event boundaries are the largest remaining F1 loss.
+**Latest review** (2026-12-25 12:19 CET). Approach 42: fused 4 Hz + 1 Hz models raise LONO AP to 0.91115; the training loss weight biases probabilities and temperature scaling cannot remove that.
+
+## Loss-weight bias limits F1 as ranking improves; fused models reach LONO AP 0.911
+
+**Observed 25 December 2026 (exploratory development scores).** Adding fused 4 Hz + 1 Hz models and a raw-waveform model raises LONO AP to 0.91115 (control 0.89590), but LONO F1 stays at 0.79998 with temperature scaling. Training with `pos_weight=sqrt(neg/pos)` shifts logits by about `log(pos_weight)`, and temperature scaling has no bias term. Subtracting the shift, then fitting a temperature, gives LONO 0.82506 and CV10 0.82676, but V1 falls from 0.79953 to 0.78822. This was chosen post hoc among 96 settings and lowers the older control, so it is not validated.
+
+**Also observed.** Whole-channel dropout (probability 0.15) raises the fused TCN from 0.89576 to 0.90445 LONO AP and lowers V1 AP slightly. A 100 Hz waveform model is weak alone (LONO AP 0.78370).
+
+**Next hypothesis, untested.** Channel dropout helps the other strong models too (Approach 43, training). [Plan](more_doctors/PLAN_42.md) · [Results](more_doctors/RESULTS_42.md) · [Audit](more_doctors/audit_42.json).
 
 ## 4 Hz inputs raise LONO AP to 0.9067, and event boundaries are the largest F1 loss
 
