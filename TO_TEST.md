@@ -13,7 +13,11 @@ Prioritized queue of promising, locally validated candidates ready to submit on 
 
 | Priority | Candidate | CSV Path (local, git-ignored) | Local V1 / LONO F1 (AP) | Why test on Kaggle | Status |
 |---:|---|---|---:|---|---|
-| 1 | `C_exact_pr_infer_wake_mask` (Approach 35) | `artifacts/kaggle_candidates_2026-12-25/submission_4_C_exact_pr_infer_wake_mask.csv` (`sha256: dcdc4034b616…`) | `0.74159` / `0.79848` (`0.8838`) | Built & verified; tests exact-PR + Wake mask on baseline Candidate C (`thr=0.72252`, `2.53%` pos) | READY (built) |
+| 1 | `A41_all` (Approach 41) | `artifacts/kaggle_candidates_2026-12-25_a41/submission_A41_all_cv10.csv` (`sha256: bd3118a51dae…`) | `0.79582` / `0.80163` (`0.9067`) | 9 families, plug-in threshold (same rule as our 0.79292 best); thr 0.372, 3.22% positive | READY (built) |
+| 2 | `A41_all_plateau99` (Approach 41) | `artifacts/kaggle_candidates_2026-12-25_a41/submission_A41_all_plateau99_cv10.csv` (`sha256: b1944d46a499…`) | `0.76855` / `0.80383` (`0.9067`) | same scores, stricter threshold from 10 nights; best CV10 F1 (0.81857); thr 0.614, 2.62% positive | READY (built) |
+| 3 | `A41_all_platt` (Approach 41) | `artifacts/kaggle_candidates_2026-12-25_a41/submission_A41_all_platt_cv10.csv` (`sha256: 4b4ef4cca96d…`) | `0.77809` / `0.80657` (`0.8981`) | temperature + bias calibration; thr 0.346, 2.83% positive | READY (built) |
+| 4 | `A41_all_selfthr` (Approach 41) | `artifacts/kaggle_candidates_2026-12-25_a41/submission_A41_all_selfthr_cv10.csv` (`sha256: 98b8ef2e78f6…`) | `0.79998` / `0.80334` (`0.9067`) | threshold set from the test nights' own probabilities, no labels; thr 0.470, 2.98% positive | READY (built) |
+| 5 | `C_exact_pr_infer_wake_mask` (Approach 35) | `artifacts/kaggle_candidates_2026-12-25/submission_4_C_exact_pr_infer_wake_mask.csv` (`sha256: dcdc4034b616…`) | `0.74159` / `0.79848` (`0.8838`) | Built & verified; tests exact-PR + Wake mask on baseline Candidate C (`thr=0.72252`, `2.53%` pos) | READY (built) |
 
 ## Queued to Build & Validate Next (Add Here When Locally Audited)
 

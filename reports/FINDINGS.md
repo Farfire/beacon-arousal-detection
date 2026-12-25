@@ -1,6 +1,14 @@
 # Beacon research findings
 
-**Latest review** (2026-12-25 09:12 CET). Live Kaggle verification of 5 Approach 35/40 final-fit candidates jumped the public best by **`+0.03339` (`0.75953 -> 0.79292`)** via `A40_both_temp_plugin_infer_wake` (`A40_onset15_temp_plugin_infer_wake` `0.79206`, `C_infer_wake_mask` `0.76003`, `plateau99` `0.74491`/`0.74355`), confirming that per-architecture temperature scaling + Lipton–Elkan plug-in expected-F1 avoids 2-night empirical threshold overfitting on nights 8–9. Trajectory adapted in `TODO.md` and `HISTORY.md`.
+**Latest review** (2026-12-25 10:56 CET). Approach 41: 4 Hz spectral inputs and more model families raise LONO AP to 0.90673; event boundaries are the largest remaining F1 loss.
+
+## 4 Hz inputs raise LONO AP to 0.9067, and event boundaries are the largest F1 loss
+
+**Observed 25 December 2026 (exploratory development scores).** Adding BiGRU, U-Net and Conformer on onset contrasts plus two models on 4 Hz spectral features (5 seeds each) gives V1 F1 0.79582, LONO F1 0.80163 and LONO AP 0.90673, against 0.78565, 0.79669 and 0.89590 for the 0.79292-public control. The primary missed its LONO gate by 0.00006 and is not promoted. Without the 4 Hz models LONO AP falls to 0.89837. A Conformer (LONO 0.78662) did not beat the TCN (0.80335).
+
+**Where F1 is lost** (CV10 predictions, 1 seed, F1 0.816): exact boundaries for detected events would give 0.904, no false alarms 0.864, no missed events 0.859. Averaged calibrated probabilities are too soft for the plug-in threshold (LONO precision 0.735, recall 0.882).
+
+**Next hypothesis, untested.** Models that combine 4 Hz and 1 Hz inputs, or read 100 Hz waveforms, will sharpen boundaries (Approach 42, training). [Plan](more_doctors/PLAN.md) · [Results](more_doctors/RESULTS.md) · [Audit](more_doctors/audit.json).
 
 ## Temperature-calibrated plug-in expected-F1 on the onset-contrast ensemble jumps Kaggle public F1 to 0.79292 (+0.03339)
 
