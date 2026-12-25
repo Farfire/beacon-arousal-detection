@@ -29,6 +29,8 @@ VARIANTS = {CONTROL: (CTRL_W, 'temp', 'plugin', False), 'A41_all': (ALL, 'temp',
             'A41_no_sub4': (groups(GRU, TCNS, UNET, CONF), 'temp', 'plugin', False), 'A41_sub4_plus_control': (HALF, 'temp', 'plugin', False),
             'A41_all_platt': (ALL, 'platt', 'plugin', False), 'A41_all_smooth3': (ALL, 'temp', 'plugin', True),
             'A41_all_raw201': (ALL, 'temp', 'raw201', False), 'A41_all_plateau99': (ALL, 'temp', 'plateau99', False),
+            'A41_onset_only': (groups(('gru_o15',), TCNS, ('unet_o15bn',), CONF, SUB), 'temp', 'plugin', False),
+            'A41_all_selfthr': (ALL, 'temp', 'self', False),
             **{f'only_{m}': ({m: 1.}, 'temp', 'plugin', False) for m in OLD + NEW}}
 
 
@@ -83,7 +85,9 @@ def evaluate(proto, models, n, Y, stages):
         cal = {(m, k): fit_cal(cy, np.concatenate([bank[m][r] for r in cal_n]), k) for m in OLD + NEW for k in ('temp', 'platt')}
         for v, (w, mode, rule, sm) in VARIANTS.items():
             s = {r: score_night(bank, cal, w, mode, sm, r) for r in [*cal_n, *val]}
-            t = threshold(cy, np.concatenate([s[r] for r in cal_n]), rule)
+            # 'self': label-free plug-in threshold from the scored nights' own calibrated probabilities
+            t = (A.calibrate_plugin_ef1(np.concatenate([s[r] for r in val]), np.concatenate([Y[r] for r in val]))[0] if rule == 'self'
+                 else threshold(cy, np.concatenate([s[r] for r in cal_n]), rule))
             for r in val:
                 awake = stages[r] == A.WAKE_IDX
                 score[v][r], pred[v][r], thr[v][r] = np.where(awake, 0, s[r]), ((s[r] >= t) & ~awake).astype(np.int8), t

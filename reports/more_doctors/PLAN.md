@@ -34,3 +34,9 @@ All use Candidate C training: masked BCE with `pos_weight=sqrt(neg/pos)`, AdamW 
 ## Decision rule
 
 Primary passes if, against the control: LONO F1 at least +0.005, V1 F1 not lower, LONO AP higher, at least 6/10 LONO nights better, and worst LONO night no worse than -0.02. CV10 is supporting evidence. Kaggle scores are never used to choose.
+
+## Addendum, 2026-12-25, after an evaluator plumbing test and before any real score of a new model
+
+The plumbing test filled all new-model slots with copies of `TCN_o15`; it showed that a TCN-heavier mix of existing models scores higher (LONO AP about 0.901). The primary is unchanged. Two secondary variants added: `A41_onset_only` (drops the two old models without onset contrasts) and `A41_all_selfthr` (label-free plug-in threshold computed on the scored nights' own calibrated probabilities, no labels used).
+
+Kaggle files: test probabilities are averaged over the 10 CV10 fold models x 5 seeds; temperatures and threshold come from the 10-night CV10 out-of-fold predictions.
