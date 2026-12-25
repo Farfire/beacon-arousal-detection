@@ -3,7 +3,7 @@
 ## Startup reading, `HISTORY.md`, and `reports/`
 
 - At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), `HISTORY.md`, and `reports/FINDINGS.md` first.
-- Alongside `HISTORY.md` and `reports/FINDINGS.md` (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` for substantive tasks (update the existing report on same-task follow-ups; create a new file for a different task), append one dated entry (`YYYY-MM-DD HH:MM`, ≤5-line recap, link to report) to `HISTORY.md` in the format that file already uses, and commit and push to GitHub (respecting branch-only experiment development).
+- Log every substantive task with the `history-md` skill (when to add or update a `HISTORY.md` entry or a report). In this project: also update the approach README, the tables in `README.md` and `HISTORY.md`, and `reports/FINDINGS.md`; commit and push the log on `main`, the code on its experiment branch.
 
 ## Research findings
 

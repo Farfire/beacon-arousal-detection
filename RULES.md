@@ -41,8 +41,10 @@ Applies to all experiments and scheduled research. AGENTS.md remains the concise
 
 ## Daily execution
 
-- The active Orca automation runs locally at 01:00 Europe/Paris. Its precheck uses `schedlock gate beacon` with a 04:10 lease and a once-per-day guard. Start no new training or evaluation after 03:40. Check for another active campaign before training or submitting.
-- For a dispatch failure, check Orca run history and `schedlock status` before considering recovery. Orca's manual **Run now** skips the scheduled precheck. Leave the day markers in place and resume at the next guarded occurrence once agent usage is available.
-- Inspect latest index, champion, failures and backlog first. Research, prerecord a bounded candidate plan, then implement3–5 useful candidates if resources permit.
-- Prioritize repeatable gains: preprocessing, normalization, spectral/wavelet changes, past/future context, sleep-stage interactions, temporal neural models, convergence, ensembles and eligible pretrained encoders.
-- Push experiment branches and main metadata, update progress/backlog, and report meaningful changes and blockers concisely. Do not claim0.81+ until measured. Do not modify the CV automatically.
+- The Orca automation runs at 01:00 Europe/Paris on Claude Opus 5.6. Its precheck uses `schedlock gate beacon` with a 04:10 lease and a once-per-day guard. Its prompt only points to the files below, so rules and numbers live here and not in the prompt.
+- **Order of a night:** (1) collect, audit and record the jobs left running by the previous run; (2) take the first open bet in `TODO.md`, write a short plan, train it on HubIA (`hubia-dgx`) or Colab (`google-colab`); (3) after the Kaggle reset, upload the best `TO_TEST.md` candidates and record their scores; (4) log with `history-md`, push, release the lock.
+- **GPU jobs may keep running after the run ends.** Leave their job numbers and the exact next step in `HISTORY.md` (`In progress`) and `TODO.md`. Start no new local work after 03:40.
+- **What counts as progress:** a new kind of model, new training data or a new training signal, measured on V1 and LONO against the current best mix. Re-scoring saved predictions alone is not a night's work.
+- **Honest results:** a plan before scores, no choice on validation nights or Kaggle, failures logged. After two runs without a gain, close the bet.
+- For a dispatch failure, check Orca run history and `schedlock status` before considering recovery. Orca's manual **Run now** skips the scheduled precheck. Leave the day markers in place and resume at the next guarded occurrence.
+- Check for another active campaign before training or submitting. Do not modify the CV automatically.

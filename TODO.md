@@ -1,5 +1,17 @@
 # Experiment to-do list
 
+## Next bets, best first (night runs and daytime agents start here)
+
+Rules: one bet at a time, trained on HubIA or Colab. After two runs without a gain on V1 and LONO, close the bet and take the next one. Re-scoring already saved predictions (new thresholds, smoothing, averages) is not a bet: from 14 to 18 December, all four nights that ran did only that, and the public score did not move.
+
+1. [ ] **A model pretrained on other people's sleep:** fine-tune [OSF-Base](https://huggingface.co/yang-ai-lab/OSF-Base) (MIT licence, code and weights public, checked 2026-12-25; [paper](https://arxiv.org/abs/2603.00190)). It learned from 166,500 hours from the National Sleep Research Resource, not from the Dreem dataset, and is made for missing channels. Expected input: 12 channels, 64 Hz, 30 s; we have 5 to 7 of them (chin EMG, ECG, 2 EOG, C3 and C4). Need one output per second: use its patch outputs, then a small sequence head. Compare frozen, then fine-tuned. Goal: a new kind of expert for the mix, so judge it by the gain of the mix, not alone.
+2. [ ] **Learn from the unlabelled nights:** the 17-model mix labels held-out nights with its probabilities, and new models train on them together with the real labels. Test by whole nights: the labels of the validation night are never used, only its signals. Then do the same with the 5 test nights.
+3. [ ] **Self-supervised pretraining on all 15 nights** (hide parts of the signal and learn to rebuild them), then fine-tune on arousals.
+4. [ ] **More training nights per model:** compare 7, 8 and 9 fit nights. If the curve still climbs, prefer models that learn more from each night (channel dropout, time shifts, mixing nights).
+5. [ ] **Finish Approach 44** (second pass that corrects event starts and ends): first of five repeats shows no gain (V1 0.80796, LONO 0.82920 against 0.80968 and 0.82979). Close it if five repeats confirm.
+
+## History of this list
+
 - [x] Preserve original raw data and first submitted baseline.
 - [x] Create project-wide rules and experiment layout.
 - [x] Establish identical three-fold evaluation by entire night, with separate calibration nights.

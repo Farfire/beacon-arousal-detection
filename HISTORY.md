@@ -52,7 +52,28 @@ One row per approach, in chronological order. F1 = pooled F1 of the arousal clas
 
 The [extended research archive](https://github.com/Farfire/beacon-arousal-detection/blob/5e68fac030ff7eec6a6131b097bc0b985d3839e9/reports/extended_research/RESULTS.md) preserves decoder, spectrogram and difficulty-weighting analyses alongside the external pilot. The best decoder score (0.792536) was selected from 18 combinations on the same development nights and was not promoted. The nested grid and split rotations were incomplete; the later [recovery](approaches/25_research_recovery/README.md) is a separate, completed follow-up. The archive report identifies companion branch revisions and local-only artifacts.
 
+## Older reports
+
+Reports written before the completion log started, or not linked from an approach page.
+
+- general: [RESEARCH](reports/RESEARCH.md) · [RESEARCH_UPDATE_2026-11-15](reports/RESEARCH_UPDATE_2026-11-15.md)
+- acquisition provenance: [PLAN](reports/acquisition_provenance/PLAN.md) · [RESULTS](reports/acquisition_provenance/RESULTS.md)
+- anomaly: [REPORT](reports/anomaly/REPORT.md)
+- calibration v4: [PLAN](reports/calibration_v4/PLAN.md) · [RESULTS](reports/calibration_v4/RESULTS.md)
+- mastoid pooling: [NEXT_HYPOTHESIS](reports/mastoid_pooling/NEXT_HYPOTHESIS.md) · [PLAN](reports/mastoid_pooling/PLAN.md) · [RESULTS](reports/mastoid_pooling/RESULTS.md)
+- registry preservation: [RESULTS](reports/registry_preservation/RESULTS.md)
+- spatial agreement: [PLAN](reports/spatial_agreement/PLAN.md) · [RESULTS](reports/spatial_agreement/RESULTS.md)
+- spectral contrasts: [EXTERNAL_ELIGIBILITY](reports/spectral_contrasts/EXTERNAL_ELIGIBILITY.md) · [PLAN](reports/spectral_contrasts/PLAN.md) · [RESULTS](reports/spectral_contrasts/RESULTS.md)
+- spectral parameterization: [NEXT_HYPOTHESIS](reports/spectral_parameterization/NEXT_HYPOTHESIS.md) · [PLAN](reports/spectral_parameterization/PLAN.md) · [RESULTS](reports/spectral_parameterization/RESULTS.md)
+- spectral slope: [PLAN](reports/spectral_slope/PLAN.md) · [RESULTS](reports/spectral_slope/RESULTS.md)
+- spectral windows: [PLAN](reports/spectral_windows/PLAN.md) · [RESULTS](reports/spectral_windows/RESULTS.md)
+- supervised: [REPORT](reports/supervised/REPORT.md)
+- temporal multiscale: [PLAN](reports/temporal_multiscale/PLAN.md)
+- wavelet context: [REPORT](reports/wavelet_context/REPORT.md)
+
 ## Ideas not tested yet
+
+The ranked list of next bets is at the top of [TODO.md](TODO.md).
 
 | Idea | Why | Source |
 |---|---|---|
@@ -68,7 +89,7 @@ Rule: the Kaggle public score is never used to choose parameters. The authoritat
 - **2026-12-03 21:01 CET** — Scheduled evening review of the current week (2026-12-01–07) and previous week (2026-11-24–30). No separate weekly report files exist; `reports/EXPERIMENT_REPORT.md` is an older cumulative report, while `HISTORY.md` and `logs/PROGRESS.md` contain the recent dated records. Reviewed commits from both weeks, including approaches 28–30, the duration-prior artifact audit, and the November feasibility/provenance/recovery records; their supported outcomes and conclusions were already recorded in the index, progress log, result reports, and `reports/FINDINGS.md`. No missing supported finding or unrecorded active Beacon agent work was identified; no separate report was created.
 - **2026-12-04 01:04 CET** — Scheduled research preflight only. No competing Beacon process or active training job was found. Duration-prior evaluation was blocked because required continuous pre-hysteresis DINO/temporal score banks were not present; available queue/U-Net decoder exports were binary decisions. Kaggle CLI was unavailable and unauthenticated leaderboard/submission endpoints returned HTTP 404, leaving current score/history/quota/reset unverified. No hypothesis was evaluated, no candidate promoted, and no submission made; see [progress](logs/PROGRESS.md#2026-12-04--scheduled-research-preflight) and [approach 27](approaches/27_duration_prior/README.md).
 
-- 2026-12-05 01:04 CET: Reviewed the MESA arousal model; required nasal pressure is absent from Beacon, so no model was evaluated. [Finding](reports/FINDINGS.md#mesa-arousal-model-requires-an-unavailable-nasal-pressure-channel).
+- **2026-12-05 01:04 CET**. Reviewed the MESA arousal model; required nasal pressure is absent from Beacon, so no model was evaluated. [Finding](reports/FINDINGS.md#mesa-arousal-model-requires-an-unavailable-nasal-pressure-channel).
 - **2026-12-07 01:05 CET** — Scheduled preflight rechecked retained artifacts and Kaggle access. The preregistered duration-prior inputs and matching controls remain missing; CUA browser host/native Chrome bridge and web leaderboard access were unavailable, so current score/history/quota/reset could not be verified. No training, scored evaluation, promotion or submission; [progress](logs/PROGRESS.md#2026-12-07--scheduled-research-preflight).
 
 - **2026-12-09 01:09 CET** — Scheduled preflight found the preregistered duration-prior replay still blocked by missing continuous score banks and matching controls. Kaggle leaderboard, account history and quota could not be verified through CUA or the web tool. No training, scored evaluation, promotion or submission; [progress](logs/PROGRESS.md#2026-12-09--scheduled-research-preflight).
@@ -113,3 +134,5 @@ Rule: the Kaggle public score is never used to choose parameters. The authoritat
 - **2026-12-25 10:56 CET** — Approach 41: 775 fits on the DGX (5 new model families, 5 seeds). Primary `A41_all` gets V1 0.79582, LONO 0.80163, record LONO AP 0.90673, but misses its gate by 0.00006, so it is not promoted. 4 Hz inputs add most of the ranking gain; event boundaries are the largest F1 loss. Four CSVs queued; Approach 42 is training. [Results](reports/more_doctors/RESULTS.md).
 - **2026-12-25 12:19 CET** — Approach 42: 460 DGX fits (fused two-rate models, channel dropout, raw waveforms). Primary `A42_all` gets V1 0.79953, LONO 0.79998, record LONO AP 0.91115, and fails its gate. Undoing the training loss weight exactly gives LONO 0.8251 but V1 0.7882 (post hoc). New CSVs queued; Approach 43 is training. [Results](reports/more_doctors/RESULTS_42.md).
 - **2026-12-25 13:13 CET** — Approach 43: 460 DGX fits with channel dropout. The preregistered primary fails (LONO 0.74214, over-predicts). A 17-model mix with the training loss weight undone and log-odds averaged reaches V1 0.80968 and LONO 0.82979, better on 9/10 and 10/10 nights than the 0.79292-public control; recomputed with separate code. Queued first for Kaggle. [Results](reports/more_doctors/RESULTS_43.md).
+- **2026-12-25 16:30 CET**. In progress: Approach 44, a second pass that corrects the start and end of each event (idea by Fabian). 115 runs shared between HubIA (jobs 14307, 14308, 14309; repeats 0 to 3) and a Colab T4 (repeat 4). First of five repeats: V1 0.80796, LONO 0.82920, no gain over the Approach 43 mix (0.80968, 0.82979). [Plan](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-25-boundary-refiner/reports/boundary_refiner/PLAN.md).
+- **2026-12-25 16:43 CET**. Log check and night-run rewrite. All 43 approaches are listed; fixed one entry's format, linked older reports, added `PROJECT.md`. The night run moves from Gemini to Claude Opus 5.6 with new instructions: its old ones allowed one upload a day and never mentioned the GPUs, and 5 of the last 14 nights did not run. Next bets are ranked in [TODO.md](TODO.md).
