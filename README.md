@@ -31,6 +31,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [41 More model families, 4 Hz inputs](approaches/41_more_doctors/README.md) | 0.79582 V1 / 0.80163 LONO (AP 0.90673) | queued | Primary misses its LONO gate by 0.00006; not promoted |
 | [42 Fused 4 Hz + 1 Hz models, raw waveforms](approaches/42_fused_and_raw/README.md) | 0.79953 V1 / 0.79998 LONO (AP 0.91115) | queued | Primary fails its gate; best ranking quality so far |
 | [43 Channel dropout, loss-weight correction](approaches/43_channel_dropout/README.md) | **0.80968 V1 / 0.82979 LONO** (AP 0.91740) | queued first | Best local candidate, partly post hoc; preregistered primary failed |
+| [44 Second pass for event starts and ends](approaches/44_boundary_refiner/README.md) | 0.80858 V1 / 0.82938 LONO (AP 0.91935) | dropped | No gain over the Approach 43 mix |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |

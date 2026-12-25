@@ -1,6 +1,12 @@
 # Beacon research findings
 
-**Latest review** (2026-12-25 13:13 CET). Approach 43: a 17-model mix with loss-weight correction reaches V1 0.80968 and LONO 0.82979, the best local results for a Kaggle-ready candidate.
+**Latest review** (2026-12-25 18:06 CET). Approach 44: a second pass that corrects event starts and ends brings no gain (LONO 0.82938 against 0.82979).
+
+## A fine-tuned second pass does not improve event starts and ends
+
+**Observed 25 December 2026 (exploratory development scores, negative result).** Models pretrained as detectors, then fine-tuned on correcting simulated wrong events, change the Approach 43 mix from V1 0.80968 to 0.80858 and LONO 0.82979 to 0.82938 (5 seeds, 3 of 10 LONO nights better). LONO AP rises slightly, 0.91740 to 0.91935. Mean start error goes from 0.68 to 0.66 s; end error stays at 1.13 s. The evaluator reaches 0.898 with perfect corrections, so it could have shown a gain. Refitting any blend on two calibration nights costs 0.013 to 0.021 LONO F1.
+
+**Next hypothesis, untested.** More of the same inputs on the same nights will not fix timing; new information (a model pretrained on other sleep recordings, unlabelled nights) might. Part of the timing error may be disagreement between human scorers. [Plan](boundary_refiner/PLAN.md) · [Results](boundary_refiner/RESULTS.md) · [Audit](boundary_refiner/audit.json).
 
 ## A 17-model mix with loss-weight correction reaches V1 0.810 and LONO 0.830
 

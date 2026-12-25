@@ -8,7 +8,7 @@ Rules: one bet at a time, trained on HubIA or Colab. After two runs without a ga
 2. [ ] **Learn from the unlabelled nights:** the 17-model mix labels held-out nights with its probabilities, and new models train on them together with the real labels. Test by whole nights: the labels of the validation night are never used, only its signals. Then do the same with the 5 test nights.
 3. [ ] **Self-supervised pretraining on all 15 nights** (hide parts of the signal and learn to rebuild them), then fine-tune on arousals.
 4. [ ] **More training nights per model:** compare 7, 8 and 9 fit nights. If the curve still climbs, prefer models that learn more from each night (channel dropout, time shifts, mixing nights).
-5. [ ] **Finish Approach 44** (second pass that corrects event starts and ends): first of five repeats shows no gain (V1 0.80796, LONO 0.82920 against 0.80968 and 0.82979). Close it if five repeats confirm.
+5. [x] **Approach 44** (second pass that corrects event starts and ends): closed on 2026-12-25, no gain over five repeats (V1 0.80858, LONO 0.82938). [Results](reports/boundary_refiner/RESULTS.md).
 
 ## History of this list
 

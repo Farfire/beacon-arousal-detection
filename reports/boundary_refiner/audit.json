@@ -1,0 +1,20 @@
+{
+ "v1": {
+  "recomputed": 0.8085767960095873,
+  "reported": 0.8085767960095873,
+  "seconds": 281520,
+  "leakage_checks": 65
+ },
+ "lono": {
+  "recomputed": 0.8293814432989691,
+  "reported": 0.8293814432989691,
+  "seconds": 281520,
+  "leakage_checks": 150
+ },
+ "cv10": {
+  "recomputed": 0.8267909715407262,
+  "reported": 0.8267909715407262,
+  "seconds": 281520,
+  "leakage_checks": 500
+ }
+}
