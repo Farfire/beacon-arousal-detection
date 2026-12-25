@@ -1,4 +1,4 @@
-"""Approach 41 trainer. Usage: doctors_train.py DATA_DIR OUT_DIR --jobs k/n [--models a,b] [--protocols v1,lono,cv10] [--seeds 0-4] [--smoke]
+"""Approach 41 trainer. Usage: doctors_train.py DATA_DIR OUT_DIR [--models a,b] [--protocols v1,lono,cv10] [--seeds 0-4] [--smoke]
 
 DATA_DIR holds enriched_v1_{r}.npy, target_{r}.npy (nights 0-9 only) and sub4_{r}.npy.
 Candidate C training recipe throughout; saves epoch-32 probabilities for calibration, validation and unlabelled test nights.
@@ -231,7 +231,7 @@ def train(name, seed_idx, proto, cfg, fold, X, y, mask, path):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('data', type=Path); a.add_argument('out', type=Path); a.add_argument('--jobs', default='0/1')
+    a.add_argument('data', type=Path); a.add_argument('out', type=Path)
     a.add_argument('--models', default=''); a.add_argument('--protocols', default='v1,lono,cv10')
     a.add_argument('--seeds', default='0-4'); a.add_argument('--smoke', action='store_true')
     a = a.parse_args()
@@ -244,8 +244,6 @@ def main():
             cfg = json.loads((ROOT / 'configs' / {'v1': 'cv.json', 'lono': 'lono_v1.json', 'cv10': 'cv10_v1.json'}[proto]).read_text())
             for fold in cfg['folds']:
                 todo += [(m, s, proto, cfg, fold) for m in want if a.models or proto == 'cv10' or m in NEW]
-    k, n = map(int, a.jobs.split('/'))
-    todo = todo[k::n]
     if a.smoke:
         global EPOCHS
         EPOCHS = 1
@@ -269,7 +267,9 @@ def main():
     for m, s, proto, cfg, fold in todo:
         d = a.out / f"{proto}_fold{fold['fold']}"; d.mkdir(parents=True, exist_ok=True)
         path = d / f'{m}_s{s}.json'
-        if path.exists():
+        try:  # several workers share OUT_DIR; delete stale .claim files (no matching .json) before a restart
+            path.with_suffix('.claim').touch(exist_ok=False)
+        except FileExistsError:
             continue
         mask = {r: np.ones(len(y[r]), bool) for r in fold['fit']}
         if proto == 'v1':  # loss only on the shared 60,000 V1 fit seconds
