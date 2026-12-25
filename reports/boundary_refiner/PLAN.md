@@ -21,3 +21,7 @@ Arms: `tcn_ft`, `gru_ft`, `tcn_scratch` (no pretraining, 800 steps at 1e-3). 5 s
 **Gate:** LONO F1 at least +0.005 over the first pass, V1 F1 not lower, at least 6 of 10 LONO nights better, worst LONO night not below -0.02. Start and end errors in seconds are reported too.
 
 **Kaggle.** Never used for a choice. A candidate within 5% of the best local score may be queued under the project's submission rule.
+
+## Amendment, before any trained second-pass score
+
+Testing the evaluator with fake correctors (one perfect, one useless) showed that refitting `a, b, c` on two calibration nights costs 0.021 LONO F1 on its own (`local_only` 0.80853). It would hide a small gain. New **primary: `mix_all_p1`**, with nothing fitted: near a proposed event, average the first-pass probability with (highest first-pass probability in that event) x (second-pass probability of being inside it). The fitted `soft_*` versions become secondary, as does the same mix in log-odds. The gate is unchanged. With perfect corrections, hard replacement gives LONO F1 0.916.
