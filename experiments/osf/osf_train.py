@@ -25,7 +25,9 @@ COLS = [11, 10, 8, 9, 0, 1, 3, 6, 7]
 SLOT = [0, 1, 8, 9, 10, 11]  # OSF channel order: ECG chin legs(2) | ABD THX NP SN | EOG1 EOG2 C3 C4
 MODELS = {'osf_frozen_tcn': (True, False, True), 'osf_frozen_fuse': (True, True, True), 'osf_ft_tcn': (False, False, True),
           'osf_ft_fuse': (False, True, True), 'osf_scratch_tcn': (False, False, False),
-          'hyp_frozen_tcn': (True, False, True), 'hyp_frozen_fuse': (True, True, True)}  # frozen, use o15, pretrained
+          'hyp_frozen_tcn': (True, False, True), 'hyp_frozen_fuse': (True, True, True),
+          'osf4_frozen_fuse': (True, True, True), 'osf4_ft_fuse': (False, True, True)}  # frozen, use o15, pretrained
+views = lambda name: (0, 1) if name.startswith('osf4') else (0,)  # Approach 48: a second pass reads F3 and O1/O2
 
 
 def sdpa(self, x):
@@ -44,12 +46,16 @@ def waves(raw, sec):
     return torch.from_numpy(v.reshape(sec, HZ, 9).astype(np.float16)).to(DEV)
 
 
-def layout(w, train):
+def layout(w, train, view=0):
     """B x S x 64 x 9 -> B x 12 x (64 S), with montage swaps, gain jitter and channel dropout during training."""
     b, s = w.shape[:2]
     w = w.float().permute(0, 3, 1, 2).reshape(b, 9, s * HZ)
     use = torch.arange(6, device=w.device).repeat(b, 1)
-    if train:
+    if view:
+        use[:, 4] = 6; use[:, 5] = 8
+        if train:
+            use[:, 5] = torch.randint(7, 9, (b,), device=w.device)
+    elif train:
         left = torch.tensor([4, 4, 4, 6, 7], device=w.device); right = torch.tensor([5, 5, 5, 5, 8], device=w.device)
         use[:, 4] = left[torch.randint(5, (b,), device=w.device)]; use[:, 5] = right[torch.randint(5, (b,), device=w.device)]
     x = w.gather(1, use[..., None].expand(-1, -1, s * HZ))
@@ -62,10 +68,10 @@ def layout(w, train):
 
 
 class Net(nn.Module):
-    def __init__(self, frozen, o15, vit=None, dim=3072, w=64, p=.2):
+    def __init__(self, frozen, o15, vit=None, dim=3072, w=64, p=.2, vs=(0,)):
         super().__init__()
         self.vit, self.frozen, self.o15 = None if frozen else vit, frozen, o15
-        self.inp = nn.Sequential(nn.Linear(dim if frozen else 1536, w), nn.LayerNorm(w), nn.GELU(), nn.Dropout(p))
+        self.inp = nn.Sequential(nn.Linear(dim if frozen else 1536 * len(vs), w), nn.LayerNorm(w), nn.GELU(), nn.Dropout(p))
         if o15:
             self.one = nn.Sequential(nn.Linear(246, w), nn.LayerNorm(w), nn.GELU(), nn.Dropout(p))
         self.head = T.TCN(w * (1 + o15) + 6, p)
@@ -94,12 +100,16 @@ def encode(vit, x, layers=()):
     return torch.cat([o[:, a:a + WIN] for o in out for a in (1, 1 + 2 * WIN)], -1)
 
 
+def encode_views(vit, w, train, layers=(), vs=(0,)):
+    return torch.cat([encode(vit, layout(w, train, v), layers) for v in vs], -1)
+
+
 def amp():
     return torch.autocast('cuda', torch.bfloat16, enabled=DEV == 'cuda')
 
 
 @torch.no_grad()
-def night_tokens(vit, w, layers=()):
+def night_tokens(vit, w, layers=(), vs=(0,)):
     """Whole-night tokens: 30 s windows every 10 s, middle 10 s kept."""
     vit.eval(); n = len(w); m = -(-n // 10)
     pad = torch.cat([w[:1].expand(10, -1, -1), w, w[-1:].expand(m * 10 - n + 10, -1, -1)])
@@ -107,7 +117,7 @@ def night_tokens(vit, w, layers=()):
     for j in range(0, m, 64):
         b = torch.stack([pad[i * 10:i * 10 + WIN] for i in range(j, min(j + 64, m))])
         with amp():
-            out.append(encode(vit, layout(b, False), layers)[:, 10:20].float())
+            out.append(encode_views(vit, b, False, layers, vs)[:, 10:20].float())
     return torch.cat(out).flatten(0, 1)[:n]
 
 
@@ -147,7 +157,7 @@ def train(name, s_idx, proto, cfg, fold, W, E, FEAT, y, mask, path, a):
     vit = None if frozen else load_vit(a.weights, pre, seed)
     truth = y
     torch.manual_seed(seed); rng = np.random.default_rng(seed); t0 = time.time()
-    net = Net(frozen, o15, vit, FEAT[0].shape[1] if frozen else 0).to(DEV); fit = fold['fit']
+    net = Net(frozen, o15, vit, FEAT[0].shape[1] if frozen else 0, vs=views(name)).to(DEV); fit = fold['fit']
     ym = np.concatenate([y[r][mask[r]] for r in fit]); pw = float(np.sqrt((ym == 0).sum() / (ym == 1).sum()))
     if a.pseudo:  # Approach 46: every unlabelled night of this fold, with teacher probabilities as soft targets at half weight
         t = np.load(a.pseudo / f"{proto}_fold{fold['fold']}.npz"); extra = [*fold['calibration'], *fold['validation'], *T.TEST]
@@ -170,10 +180,10 @@ def train(name, s_idx, proto, cfg, fold, W, E, FEAT, y, mask, path, a):
             tok = x[i].float()
         else:
             with amp():
-                tok = encode(net.vit, layout(x[i].reshape(B * L // WIN, WIN, HZ, 9), True)).reshape(B, L, -1)
+                tok = encode_views(net.vit, x[i].reshape(B * L // WIN, WIN, HZ, 9), True, (), views(name)).reshape(B, L, -1)
         loss = (lossf(net(tok.float(), e[i].float()), yy[i]) * mm[i]).sum() / mm[i].sum().clamp(min=1)
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step(); sched.step()
-    out = {str(r): predict(net, FEAT[r] if frozen else night_tokens(net.vit, W[r]), E[r]) for r in [*fold['calibration'], *fold['validation'], *T.TEST] if r in E}
+    out = {str(r): predict(net, FEAT[r] if frozen else night_tokens(net.vit, W[r], (), views(name)), E[r]) for r in [*fold['calibration'], *fold['validation'], *T.TEST] if r in E}
     assert all(np.isfinite(v).all() for v in out.values())
     ev = fold['calibration'] or fold['validation']
     meta = dict(model=name, seed=seed, seed_idx=s_idx, protocol=proto, fold=fold, pos_weight=pw, batch=B, L=L, epochs=ep, steps=steps, lr=a.lr, pseudo=bool(a.pseudo),
@@ -197,7 +207,7 @@ def main():
     y = {r: np.load(a.data / f'target_{r}.npy').astype(np.int8) for r in T.NIGHTS}
     W, E, FEAT = {}, {}, {}
     vit = load_vit(a.weights) if any(MODELS[n][0] for n in names) and not a.feats else None
-    assert bool(a.feats) == names[0].startswith('hyp')
+    assert bool(a.feats) == names[0].startswith('hyp') and len({views(n) for n in names}) == 1
     if vit is not None:  # our faster attention must equal the authors' code
         q = layout(torch.randn(2, WIN, HZ, 9, device=DEV), False); vit.eval()
         with torch.no_grad():
@@ -207,7 +217,7 @@ def main():
         e = np.load(a.data / f'enriched_v1_{r}.npy'); E[r] = torch.from_numpy(T.inputs(e, (15,)).astype(np.float16)).to(DEV)
         W[r] = waves(np.load(a.data / f'raw100_{r}.npy'), len(e)); assert len(W[r]) == len(e)
         if vit is not None or a.feats:
-            f = torch.from_numpy(np.load(a.feats / f'hyp_{r}.npy')).to(DEV).float() if a.feats else night_tokens(vit, W[r], (6, 12)); assert len(f) == len(e); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half()
+            f = torch.from_numpy(np.load(a.feats / f'hyp_{r}.npy')).to(DEV).float() if a.feats else night_tokens(vit, W[r], (6, 12), views(names[0])); assert len(f) == len(e); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half()
     del vit
     print(DEV, 'ready', flush=True)
     for s in range(int(lo), int(hi) + 1):
