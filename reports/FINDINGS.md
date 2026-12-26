@@ -1,6 +1,18 @@
 # Beacon research findings
 
-**Latest review** (2026-12-26 10:19 CET). Approach 45 passed with 5 seeds; the public score covers 2 nights only and is mostly luck for small differences.
+**Latest review** (2026-12-26 10:30 CET). Strategist review: half of the wrong seconds are at event edges; shares, thresholds, trees and a duration prior no longer help the mix.
+
+## Half of the wrong seconds are at event edges, and decoding the mix differently is exhausted
+
+**Observed 26 December 2026 (development scores, Approach 45 mix, exact thresholds, LONO).** Of 2,524 wrong seconds, 1,278 (51%) are at the edges of detected events, 694 are in missed events and 552 in false alarms. Perfect edges would raise F1 from 0.837 to 0.920, no false alarms to 0.868, no missed events to 0.887. Starts are exact for 52% of detected events (mean error 0.66 s), ends for 35% (1.08 s). 86 of 190 events of at most 5 s are missed.
+
+**No gain left in recombining saved scores.** The best possible single threshold gives 0.8393 against 0.8374. A pretrained share between 25% and 60% gives 0.8388 to 0.8397. The old trees lower LONO (0.8362 at a 10% share). A duration prior (Approach 27, never run before) gives 0.727 to 0.827, and at most 0.8389 even with the best possible threshold.
+
+**More nights help single models, not the mix.** From 7 fit nights (LONO) to 9 (CV10), the 21 models gain 0.009 AP and 0.007 F1 on average; the mix stays at 0.8374. The two protocols choose thresholds differently, so this is only indicative.
+
+**Our own networks agree with each other** (mean correlation 0.85 of their log-odds where at least one sees something), so one more of them adds little.
+
+**Next hypothesis, untested.** A pretrained model with four outputs per second, and start and end outputs in fine-tuning, will place edges better. Part of the edge error is probably disagreement between human scorers. [Goal](nights/2026-12-27.md) · [Review of all approaches](nights/EXPERIMENT_AUDIT.md) · [Scripts](https://github.com/Farfire/beacon-arousal-detection/tree/experiment/2026-12-26-osf-pretrained/experiments/plan_checks).
 
 ## The public score covers 2 nights: small differences there are luck
 
