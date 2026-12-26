@@ -24,7 +24,8 @@ DEV, HZ, WIN = T.DEV, 64, 30
 COLS = [11, 10, 8, 9, 0, 1, 3, 6, 7]
 SLOT = [0, 1, 8, 9, 10, 11]  # OSF channel order: ECG chin legs(2) | ABD THX NP SN | EOG1 EOG2 C3 C4
 MODELS = {'osf_frozen_tcn': (True, False, True), 'osf_frozen_fuse': (True, True, True), 'osf_ft_tcn': (False, False, True),
-          'osf_ft_fuse': (False, True, True), 'osf_scratch_tcn': (False, False, False)}  # frozen, use o15, pretrained
+          'osf_ft_fuse': (False, True, True), 'osf_scratch_tcn': (False, False, False),
+          'hyp_frozen_tcn': (True, False, True), 'hyp_frozen_fuse': (True, True, True)}  # frozen, use o15, pretrained
 
 
 def sdpa(self, x):
@@ -61,10 +62,10 @@ def layout(w, train):
 
 
 class Net(nn.Module):
-    def __init__(self, frozen, o15, vit=None, w=64, p=.2):
+    def __init__(self, frozen, o15, vit=None, dim=3072, w=64, p=.2):
         super().__init__()
         self.vit, self.frozen, self.o15 = None if frozen else vit, frozen, o15
-        self.inp = nn.Sequential(nn.Linear(3072 if frozen else 1536, w), nn.LayerNorm(w), nn.GELU(), nn.Dropout(p))
+        self.inp = nn.Sequential(nn.Linear(dim if frozen else 1536, w), nn.LayerNorm(w), nn.GELU(), nn.Dropout(p))
         if o15:
             self.one = nn.Sequential(nn.Linear(246, w), nn.LayerNorm(w), nn.GELU(), nn.Dropout(p))
         self.head = T.TCN(w * (1 + o15) + 6, p)
@@ -146,7 +147,7 @@ def train(name, s_idx, proto, cfg, fold, W, E, FEAT, y, mask, path, a):
     vit = None if frozen else load_vit(a.weights, pre, seed)
     truth = y
     torch.manual_seed(seed); rng = np.random.default_rng(seed); t0 = time.time()
-    net = Net(frozen, o15, vit).to(DEV); fit = fold['fit']
+    net = Net(frozen, o15, vit, FEAT[0].shape[1] if frozen else 0).to(DEV); fit = fold['fit']
     ym = np.concatenate([y[r][mask[r]] for r in fit]); pw = float(np.sqrt((ym == 0).sum() / (ym == 1).sum()))
     if a.pseudo:  # Approach 46: every unlabelled night of this fold, with teacher probabilities as soft targets at half weight
         t = np.load(a.pseudo / f"{proto}_fold{fold['fold']}.npz"); extra = [*fold['calibration'], *fold['validation'], *T.TEST]
@@ -190,12 +191,13 @@ def main():
         p.add_argument(k, type=Path)
     p.add_argument('--models', default='osf_frozen_tcn,osf_frozen_fuse,osf_ft_tcn,osf_ft_fuse'); p.add_argument('--protocols', default='v1,lono,cv10')
     p.add_argument('--seeds', default='0-4'); p.add_argument('--folds', default=''); p.add_argument('--tag', default='')
-    p.add_argument('--pseudo', type=Path); p.add_argument('--lr', type=float, default=5e-5); p.add_argument('--epochs', type=int, default=10); p.add_argument('--frozen-epochs', type=int, default=32)
+    p.add_argument('--pseudo', type=Path); p.add_argument('--feats', type=Path, help='saved Hypnos vectors, one file per night'); p.add_argument('--lr', type=float, default=5e-5); p.add_argument('--epochs', type=int, default=10); p.add_argument('--frozen-epochs', type=int, default=32)
     a = p.parse_args(); names = a.models.split(','); lo, hi = (a.seeds.split('-') * 2)[:2]
     torch.backends.cuda.matmul.allow_tf32 = True
     y = {r: np.load(a.data / f'target_{r}.npy').astype(np.int8) for r in T.NIGHTS}
     W, E, FEAT = {}, {}, {}
-    vit = load_vit(a.weights) if any(MODELS[n][0] for n in names) else None
+    vit = load_vit(a.weights) if any(MODELS[n][0] for n in names) and not a.feats else None
+    assert bool(a.feats) == names[0].startswith('hyp')
     if vit is not None:  # our faster attention must equal the authors' code
         q = layout(torch.randn(2, WIN, HZ, 9, device=DEV), False); vit.eval()
         with torch.no_grad():
@@ -204,8 +206,8 @@ def main():
     for r in [*T.NIGHTS, *T.TEST]:
         e = np.load(a.data / f'enriched_v1_{r}.npy'); E[r] = torch.from_numpy(T.inputs(e, (15,)).astype(np.float16)).to(DEV)
         W[r] = waves(np.load(a.data / f'raw100_{r}.npy'), len(e)); assert len(W[r]) == len(e)
-        if vit is not None:
-            f = night_tokens(vit, W[r], (6, 12)); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half()
+        if vit is not None or a.feats:
+            f = torch.from_numpy(np.load(a.feats / f'hyp_{r}.npy')).to(DEV).float() if a.feats else night_tokens(vit, W[r], (6, 12)); assert len(f) == len(e); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half()
     del vit
     print(DEV, 'ready', flush=True)
     for s in range(int(lo), int(hi) + 1):
