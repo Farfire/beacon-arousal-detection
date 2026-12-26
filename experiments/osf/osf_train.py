@@ -17,6 +17,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from scipy.signal import resample_poly
 from sklearn.metrics import average_precision_score
+from torch.utils.checkpoint import checkpoint
 from vit1d_cls import Attention, vit_base
 
 DEV, HZ, WIN = T.DEV, 64, 30
@@ -101,6 +102,8 @@ def encode(vit, x, layers=()):
 
 
 def encode_views(vit, w, train, layers=(), vs=(0,)):
+    if train and len(vs) > 1:  # two passes do not fit in 9.5 GB: recompute each one in the backward pass (same gradients, slower)
+        return torch.cat([checkpoint(encode, vit, layout(w, train, v), layers, use_reentrant=False) for v in vs], -1)
     return torch.cat([encode(vit, layout(w, train, v), layers) for v in vs], -1)
 
 
@@ -164,7 +167,7 @@ def train(name, s_idx, proto, cfg, fold, W, E, FEAT, y, mask, path, a):
         assert set(extra).isdisjoint(fit) and set(t.files) == set(map(str, extra))
         y = {**{q: y[q] for q in fit}, **{q: t[str(q)] for q in extra}}; mask = {**mask, **{q: np.full(len(y[q]), .5) for q in extra}}; fit = [*fit, *extra]
     lens = np.array([len(y[r]) for r in fit]); offs = np.cumsum(np.r_[0, lens[:-1]])
-    e = torch.cat([E[r] for r in fit]); x = torch.cat([(FEAT if frozen else W)[r] for r in fit])
+    e = torch.cat([E[r] for r in fit]); x = torch.cat([(FEAT if frozen else W)[r] for r in fit]).to(DEV)
     yy, mm = (torch.from_numpy(np.concatenate([d[r] for r in fit]).astype(np.float32)).to(DEV) for d in (y, mask)); y = truth
     L, B, ep = (256, 64, a.frozen_epochs) if frozen else (240, 16, a.epochs)
     steps = int(lens.sum()) // (B * L) * ep; span = torch.arange(L, device=DEV)
@@ -183,7 +186,7 @@ def train(name, s_idx, proto, cfg, fold, W, E, FEAT, y, mask, path, a):
                 tok = encode_views(net.vit, x[i].reshape(B * L // WIN, WIN, HZ, 9), True, (), views(name)).reshape(B, L, -1)
         loss = (lossf(net(tok.float(), e[i].float()), yy[i]) * mm[i]).sum() / mm[i].sum().clamp(min=1)
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step(); sched.step()
-    out = {str(r): predict(net, FEAT[r] if frozen else night_tokens(net.vit, W[r], (), views(name)), E[r]) for r in [*fold['calibration'], *fold['validation'], *T.TEST] if r in E}
+    out = {str(r): predict(net, FEAT[r].to(DEV) if frozen else night_tokens(net.vit, W[r], (), views(name)), E[r]) for r in [*fold['calibration'], *fold['validation'], *T.TEST] if r in E}
     assert all(np.isfinite(v).all() for v in out.values())
     ev = fold['calibration'] or fold['validation']
     meta = dict(model=name, seed=seed, seed_idx=s_idx, protocol=proto, fold=fold, pos_weight=pw, batch=B, L=L, epochs=ep, steps=steps, lr=a.lr, pseudo=bool(a.pseudo),
@@ -217,7 +220,7 @@ def main():
         e = np.load(a.data / f'enriched_v1_{r}.npy'); E[r] = torch.from_numpy(T.inputs(e, (15,)).astype(np.float16)).to(DEV)
         W[r] = waves(np.load(a.data / f'raw100_{r}.npy'), len(e)); assert len(W[r]) == len(e)
         if vit is not None or a.feats:
-            f = torch.from_numpy(np.load(a.feats / f'hyp_{r}.npy')).to(DEV).float() if a.feats else night_tokens(vit, W[r], (6, 12), views(names[0]), 'cpu'); assert len(f) == len(e); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half().to(DEV)
+            f = torch.from_numpy(np.load(a.feats / f'hyp_{r}.npy')).to(DEV).float() if a.feats else night_tokens(vit, W[r], (6, 12), views(names[0]), 'cpu'); assert len(f) == len(e); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half().to('cpu' if len(views(names[0])) > 1 else DEV)  # two-pass vectors of 15 nights fill a small slice
     del vit
     print(DEV, 'ready', flush=True)
     for s in range(int(lo), int(hi) + 1):
