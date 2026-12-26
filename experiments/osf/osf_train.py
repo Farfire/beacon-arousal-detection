@@ -109,7 +109,7 @@ def amp():
 
 
 @torch.no_grad()
-def night_tokens(vit, w, layers=(), vs=(0,)):
+def night_tokens(vit, w, layers=(), vs=(0,), dev=None):
     """Whole-night tokens: 30 s windows every 10 s, middle 10 s kept."""
     vit.eval(); n = len(w); m = -(-n // 10)
     pad = torch.cat([w[:1].expand(10, -1, -1), w, w[-1:].expand(m * 10 - n + 10, -1, -1)])
@@ -117,7 +117,7 @@ def night_tokens(vit, w, layers=(), vs=(0,)):
     for j in range(0, m, 64):
         b = torch.stack([pad[i * 10:i * 10 + WIN] for i in range(j, min(j + 64, m))])
         with amp():
-            out.append(encode_views(vit, b, False, layers, vs)[:, 10:20].float())
+            out.append(encode_views(vit, b, False, layers, vs)[:, 10:20].float().to(dev or DEV))
     return torch.cat(out).flatten(0, 1)[:n]
 
 
@@ -217,7 +217,7 @@ def main():
         e = np.load(a.data / f'enriched_v1_{r}.npy'); E[r] = torch.from_numpy(T.inputs(e, (15,)).astype(np.float16)).to(DEV)
         W[r] = waves(np.load(a.data / f'raw100_{r}.npy'), len(e)); assert len(W[r]) == len(e)
         if vit is not None or a.feats:
-            f = torch.from_numpy(np.load(a.feats / f'hyp_{r}.npy')).to(DEV).float() if a.feats else night_tokens(vit, W[r], (6, 12), views(names[0])); assert len(f) == len(e); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half()
+            f = torch.from_numpy(np.load(a.feats / f'hyp_{r}.npy')).to(DEV).float() if a.feats else night_tokens(vit, W[r], (6, 12), views(names[0]), 'cpu'); assert len(f) == len(e); FEAT[r] = ((f - f.mean(0)) / (f.std(0) + 1e-5)).clamp(-10, 10).half().to(DEV)
     del vit
     print(DEV, 'ready', flush=True)
     for s in range(int(lo), int(hi) + 1):
