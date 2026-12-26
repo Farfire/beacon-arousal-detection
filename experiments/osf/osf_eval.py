@@ -13,6 +13,12 @@ OSF = ['osf_frozen_tcn', 'osf_frozen_fuse', 'osf_ft_tcn', 'osf_ft_fuse']
 D.enable43()
 
 
+def exact(s):
+    """Expected-F1 threshold over every score instead of the shared 201-step grid."""
+    s = np.sort(s)[::-1]
+    return s[np.argmax(2 * np.cumsum(s) / (np.arange(1, len(s) + 1) + s.sum()))]
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument('base', type=Path); p.add_argument('osf', type=Path); p.add_argument('proto')
     p.add_argument('--seeds', type=int, default=5); p.add_argument('--members', default=','.join(OSF)); a = p.parse_args()
@@ -37,9 +43,9 @@ def main():
             t = D.fit_cal(cy, A.sigmoid(np.concatenate([q[r] for r in cal_n])), 'temp')[0]
             z['prior'][m] = q; z['prior+temp'][m] = {r: v * t for r, v in q.items()}
         for k, w in mixes.items():
-            for how, mode, ens in (('logit', 'prior+temp', 0), ('prob', 'prior', 1)):
+            for how, mode, ens in (('logit', 'prior+temp', 0), ('prob', 'prior', 1), ('exact', 'prior+temp', 0)):
                 s = {r: (sum(c * A.sigmoid(z[mode][m][r]) for m, c in w.items()) if ens else A.sigmoid(sum(c * z[mode][m][r] for m, c in w.items()))) for r in nights}
-                t = A.calibrate_plugin_ef1(np.concatenate([s[r] for r in cal_n]), cy)[0]
+                cs = np.concatenate([s[r] for r in cal_n]); t = exact(cs) if how == 'exact' else A.calibrate_plugin_ef1(cs, cy)[0]
                 for r in val:
                     aw = st[r] == A.WAKE_IDX; key = f'{k}|{how}'
                     P.setdefault(key, {})[r] = (s[r] >= t) & ~aw; S.setdefault(key, {})[r] = np.where(aw, 0, s[r]); TH.setdefault(key, {})[r] = float(t)

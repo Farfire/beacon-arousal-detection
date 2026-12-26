@@ -144,12 +144,17 @@ def groups(net, lr, decay=.75):
 def train(name, s_idx, proto, cfg, fold, W, E, FEAT, y, mask, path, a):
     frozen, o15, pre = MODELS[name]; seed = 1000 * (cfg['seed'] + fold['fold']) + s_idx
     vit = None if frozen else load_vit(a.weights, pre, seed)
+    truth = y
     torch.manual_seed(seed); rng = np.random.default_rng(seed); t0 = time.time()
     net = Net(frozen, o15, vit).to(DEV); fit = fold['fit']
     ym = np.concatenate([y[r][mask[r]] for r in fit]); pw = float(np.sqrt((ym == 0).sum() / (ym == 1).sum()))
+    if a.pseudo:  # Approach 46: every unlabelled night of this fold, with teacher probabilities as soft targets at half weight
+        t = np.load(a.pseudo / f"{proto}_fold{fold['fold']}.npz"); extra = [*fold['calibration'], *fold['validation'], *T.TEST]
+        assert set(extra).isdisjoint(fit) and set(t.files) == set(map(str, extra))
+        y = {**{q: y[q] for q in fit}, **{q: t[str(q)] for q in extra}}; mask = {**mask, **{q: np.full(len(y[q]), .5) for q in extra}}; fit = [*fit, *extra]
     lens = np.array([len(y[r]) for r in fit]); offs = np.cumsum(np.r_[0, lens[:-1]])
     e = torch.cat([E[r] for r in fit]); x = torch.cat([(FEAT if frozen else W)[r] for r in fit])
-    yy, mm = (torch.from_numpy(np.concatenate([d[r] for r in fit]).astype(np.float32)).to(DEV) for d in (y, mask))
+    yy, mm = (torch.from_numpy(np.concatenate([d[r] for r in fit]).astype(np.float32)).to(DEV) for d in (y, mask)); y = truth
     L, B, ep = (256, 64, a.frozen_epochs) if frozen else (240, 16, a.epochs)
     steps = int(lens.sum()) // (B * L) * ep; span = torch.arange(L, device=DEV)
     g = groups(net, a.lr if pre else 3e-4, .75 if pre else 1.)
@@ -170,7 +175,7 @@ def train(name, s_idx, proto, cfg, fold, W, E, FEAT, y, mask, path, a):
     out = {str(r): predict(net, FEAT[r] if frozen else night_tokens(net.vit, W[r]), E[r]) for r in [*fold['calibration'], *fold['validation'], *T.TEST] if r in E}
     assert all(np.isfinite(v).all() for v in out.values())
     ev = fold['calibration'] or fold['validation']
-    meta = dict(model=name, seed=seed, seed_idx=s_idx, protocol=proto, fold=fold, pos_weight=pw, batch=B, L=L, epochs=ep, steps=steps, lr=a.lr,
+    meta = dict(model=name, seed=seed, seed_idx=s_idx, protocol=proto, fold=fold, pos_weight=pw, batch=B, L=L, epochs=ep, steps=steps, lr=a.lr, pseudo=bool(a.pseudo),
                 params=sum(p.numel() for p in net.parameters()), last_loss=float(loss.item()), ap_on='calibration' if fold['calibration'] else 'validation',
                 ap=float(average_precision_score(np.concatenate([y[r] for r in ev]), np.concatenate([out[str(r)] for r in ev]))),
                 runtime_seconds=round(time.time() - t0, 1), torch=torch.__version__, device=torch.cuda.get_device_name() if DEV == 'cuda' else DEV,
@@ -185,7 +190,7 @@ def main():
         p.add_argument(k, type=Path)
     p.add_argument('--models', default='osf_frozen_tcn,osf_frozen_fuse,osf_ft_tcn,osf_ft_fuse'); p.add_argument('--protocols', default='v1,lono,cv10')
     p.add_argument('--seeds', default='0-4'); p.add_argument('--folds', default=''); p.add_argument('--tag', default='')
-    p.add_argument('--lr', type=float, default=5e-5); p.add_argument('--epochs', type=int, default=10); p.add_argument('--frozen-epochs', type=int, default=32)
+    p.add_argument('--pseudo', type=Path); p.add_argument('--lr', type=float, default=5e-5); p.add_argument('--epochs', type=int, default=10); p.add_argument('--frozen-epochs', type=int, default=32)
     a = p.parse_args(); names = a.models.split(','); lo, hi = (a.seeds.split('-') * 2)[:2]
     torch.backends.cuda.matmul.allow_tf32 = True
     y = {r: np.load(a.data / f'target_{r}.npy').astype(np.int8) for r in T.NIGHTS}
