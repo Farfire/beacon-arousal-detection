@@ -35,8 +35,9 @@ def main():
         mixes = {'reference': share(o, .25), 'A43_plus': dict(D.PLUS43), 'A47_mix': share(o + h, .25), 'A47_half': share(o + h, .5), 'plus_hyp': share(h, .25),
                  'hyp_only': {m: .5 for m in h}, 'osf_only': {m: .5 for m in o}, 'pretrained_only': {m: .25 for m in o + h}}
     if a.a48:
-        n = 'osf4_ft_fuse'; mem = OSF + [n]
-        mixes = {'reference': share(OSF, .25), 'A48_mix': {**share(OSF, .25), **{m: .125 / 4 for m in OSF}, n: .125}, 'only_osf_ft_fuse': {'osf_ft_fuse': 1.}, f'only_{n}': {n: 1.}}
+        n = 'osf4_ft_fuse'; mem = OSF + [n, 'osf4_frozen_fuse']
+        mixes = {'reference': share(OSF, .25), 'A48_mix': {**share(OSF, .25), **{m: .125 / 4 for m in OSF}, n: .125}, 'only_osf_ft_fuse': {'osf_ft_fuse': 1.}, f'only_{n}': {n: 1.},
+                 'only_osf_frozen_fuse': {'osf_frozen_fuse': 1.}, 'only_osf4_frozen_fuse': {'osf4_frozen_fuse': 1.}}
     where = lambda m: a.a47 if m.startswith('hyp') else a.a48 if m.startswith('osf4') else a.osf
     Y, st = {r: A.load_y(r) for r in A.NIGHTS}, {r: A.load_stages(r) for r in A.NIGHTS}
     folds = {} if a.proto == 'cv10' else {f['validation'][0]: f for f in A.load_protocol(a.proto)[0]['folds']}
