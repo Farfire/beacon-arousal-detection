@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** (2026-12-26 14:37 CET). Approach 48 scored: [more channels do not improve the mix](#a-model-pretrained-on-other-peoples-sleep-improves-the-mix-even-without-fine-tuning-it).
+**Latest review** (2026-12-26 18:18 CET). CV10 of Approach 48 stopped early: no new finding.
 
 ## Half of the wrong seconds are at event edges, and decoding the mix differently is exhausted
 
