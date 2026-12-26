@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** (2026-12-26 10:30 CET). Strategist review: half of the wrong seconds are at event edges; shares, thresholds, trees and a duration prior no longer help the mix.
+**Latest review** (2026-12-26 12:15 CET). Memory fix of Approach 48, requeued as job 14386: no new finding.
 
 ## Half of the wrong seconds are at event edges, and decoding the mix differently is exhausted
 
