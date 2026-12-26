@@ -32,7 +32,9 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [42 Fused 4 Hz + 1 Hz models, raw waveforms](approaches/42_fused_and_raw/README.md) | 0.79953 V1 / 0.79998 LONO (AP 0.91115) | 0.83232 | Primary fails its gate; best ranking quality so far |
 | [43 Channel dropout, loss-weight correction](approaches/43_channel_dropout/README.md) | **0.80968 V1 / 0.82979 LONO** (AP 0.91740) | **0.84543** | Best public score; partly post hoc; preregistered primary failed |
 | [44 Second pass for event starts and ends](approaches/44_boundary_refiner/README.md) | 0.80858 V1 / 0.82938 LONO (AP 0.91935) | dropped | No gain over the Approach 43 mix |
-| [45 Pretrained sleep model OSF-Base](approaches/45_pretrained_osf/README.md) | **0.81976 V1 / 0.83860 LONO** (AP 0.92333, frozen heads) | queued first | In progress; best local candidate |
+| [45 Pretrained sleep model OSF-Base](approaches/45_pretrained_osf/README.md) | **0.82096 V1 / 0.84121 LONO** (AP 0.92644, 2 of 5 seeds) | queued first (frozen heads) | In progress; best local candidate |
+| [46 Learn from the unlabelled nights](approaches/46_unlabelled_nights/README.md) | no score yet | not submitted | In progress |
+| [47 Pretrained sleep model Hypnos](approaches/47_pretrained_hypnos/README.md) | 0.82125 V1 / 0.83986 LONO (AP 0.92704) | not submitted | Gate failed, small ranking gain |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |

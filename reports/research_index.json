@@ -2,7 +2,7 @@
   "repository": "https://github.com/Farfire/beacon-arousal-detection",
   "evaluation_protocol": "configs/cv.json",
   "protocol_sha256": "9d5825f10315fc6dee6042eec354459c468b4706ac883f555a2a476ab05e0c15",
-  "updated_at": "2026-12-25T18:07:14+0100",
+  "updated_at": "2026-12-26T03:39:00+01:00",
   "reference_branch": "main",
   "entries": [
     {
@@ -6569,6 +6569,114 @@
       "sources": "reports/boundary_refiner/RESULTS.md",
       "outcome": "dropped_gate_failed",
       "next_step": "None; closed after five seeds."
+    },
+    {
+      "name": "A45_frozen_mix_v1",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "791a751b8c7ba329e413c3c4844ee0658fff1e29",
+      "protocol_version": "v1",
+      "config": "configs/cv.json",
+      "status": "complete",
+      "result_file": "reports/osf_pretrained/summary_frozen_v1_s5.json",
+      "pooled": {
+        "f1": 0.8197566781274795,
+        "average_precision": 0.9122897950506833,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://huggingface.co/yang-ai-lab/OSF-Base",
+      "outcome": "secondary_positive",
+      "next_step": "Finish the fine-tuned seeds."
+    },
+    {
+      "name": "A45_mix_2seeds_v1",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "791a751b8c7ba329e413c3c4844ee0658fff1e29",
+      "protocol_version": "v1",
+      "config": "configs/cv.json",
+      "status": "interim",
+      "result_file": "reports/osf_pretrained/summary_v1_s2.json",
+      "pooled": {
+        "f1": 0.8209606986899564,
+        "average_precision": 0.9147807114198981,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://huggingface.co/yang-ai-lab/OSF-Base",
+      "outcome": "pending_5_seeds",
+      "next_step": "Score with 5 seeds."
+    },
+    {
+      "name": "A47_mix_v1",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "791a751b8c7ba329e413c3c4844ee0658fff1e29",
+      "protocol_version": "v1",
+      "config": "configs/cv.json",
+      "status": "complete",
+      "result_file": "reports/osf_pretrained/summary_a47_v1_s5.json",
+      "pooled": {
+        "f1": 0.8212450790685261,
+        "average_precision": 0.9154263416353824,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://github.com/joncarter1/hypnos",
+      "outcome": "gate_failed",
+      "next_step": "Fine-tune Hypnos."
+    },
+    {
+      "name": "A45_frozen_mix_lono",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "791a751b8c7ba329e413c3c4844ee0658fff1e29",
+      "protocol_version": "lono_v1",
+      "config": "configs/lono_v1.json",
+      "status": "complete",
+      "result_file": "reports/osf_pretrained/summary_frozen_lono_s5.json",
+      "pooled": {
+        "f1": 0.8385962627775245,
+        "average_precision": 0.9233273436793006,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://huggingface.co/yang-ai-lab/OSF-Base",
+      "outcome": "secondary_positive",
+      "next_step": "Finish the fine-tuned seeds."
+    },
+    {
+      "name": "A45_mix_2seeds_lono",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "791a751b8c7ba329e413c3c4844ee0658fff1e29",
+      "protocol_version": "lono_v1",
+      "config": "configs/lono_v1.json",
+      "status": "interim",
+      "result_file": "reports/osf_pretrained/summary_lono_s2.json",
+      "pooled": {
+        "f1": 0.84120786151243,
+        "average_precision": 0.9264447328732875,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://huggingface.co/yang-ai-lab/OSF-Base",
+      "outcome": "pending_5_seeds",
+      "next_step": "Score with 5 seeds."
+    },
+    {
+      "name": "A47_mix_lono",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "791a751b8c7ba329e413c3c4844ee0658fff1e29",
+      "protocol_version": "lono_v1",
+      "config": "configs/lono_v1.json",
+      "status": "complete",
+      "result_file": "reports/osf_pretrained/summary_a47_lono_s5.json",
+      "pooled": {
+        "f1": 0.8398618262399792,
+        "average_precision": 0.9270445951214218,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://github.com/joncarter1/hypnos",
+      "outcome": "gate_failed",
+      "next_step": "Fine-tune Hypnos."
     }
   ],
   "active_ideas": [
@@ -6584,23 +6692,22 @@
     }
   ],
   "public_champion": {
-    "observed_at": "2026-12-12T12:56:21+01:00",
+    "verified_at": "2026-12-26T01:06:00+0100",
     "competition": "beacon-biosignals-arousal-detection-challenge-2026",
-    "filename": "submission_C_neural_only.csv",
-    "sha256": "e47d2d63306f80de44a4a6c07fc2d4e488aedbaf6416946ea4b7dacca5dad8c1",
-    "model": "C_neural_only",
+    "filename": "submission_A43_plus_prior_prob_plugin_cv10.csv",
+    "kaggle_ref": 60467017,
+    "sha256": "95338cfb9cb2b55a2c00ad223643b3f69ab54ae5f063520ced316c3bfa09dc74",
+    "model": "A43_plus, prior, prob, plugin",
     "local_development_f1": {
-      "v1": 0.7277645816838216,
-      "lono_v1": 0.7870305870432525
+      "v1": 0.812,
+      "lono_v1": 0.82856
     },
-    "public_f1": 0.75953,
+    "public_f1": 0.84543,
+    "best_public_f1_after_submit": 0.84543,
     "status": "Complete",
-    "uploaded_by": "Fabian (manual upload)",
-    "source": "User-provided Kaggle submissions screenshot",
-    "quota_before_submit": null,
-    "quota_reset_notice": null,
-    "branch": "experiment/2026-12-11-fullnight-neural",
-    "commit": "b5af0ef"
+    "quota_before_submit": 1,
+    "approach": 43,
+    "uploaded_by": "night run"
   },
   "note": "Main indexes branch results without merging experiment code. Local F1 and public F1 use different data.",
   "branch_commits": {
