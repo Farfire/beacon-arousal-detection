@@ -1,6 +1,18 @@
 # Beacon research findings
 
-**Latest review** (2026-12-25 21:48 CET). Removed the merged Opus research branch. No new finding.
+**Latest review** (2026-12-26 02:25 CET). Approach 45: a pretrained sleep model improves the mix (below). The shared threshold grid is coarse (below).
+
+## A model pretrained on other people's sleep improves the mix, even without fine-tuning it
+
+**Observed 26 December 2026 (exploratory development scores; fine-tuned version still training).** OSF-Base (MIT licence, 85 M parameters, five National Sleep Research Resource cohorts, no Dreem data) reads ECG, chin EMG, two EOG, C3 and C4 and gives one output per second. With its weights frozen and only small heads trained (5 seeds), 25% of it in the Approach 43 mix moves V1 F1 from 0.80968 to 0.81976, LONO F1 from 0.82979 to 0.83860, LONO AP from 0.91740 to 0.92333 and CV10 F1 from 0.82661 to 0.83418. LONO: 7 of 10 nights better, worst -0.004. Alone it is weaker than the mix (LONO F1 0.79667), so the gain comes from being different. A 50% share is worse (LONO 0.82549). Separate scoring code gives V1 0.8198 and LONO 0.8387.
+
+**Caveats.** The preregistered primary includes fine-tuned heads, so this is a secondary result. CV10 has one night (6) that loses 0.035. The EOG reference of our data is undocumented.
+
+**Next hypothesis, untested.** Fine-tuning the whole model helps more: on V1 calibration nights its AP is 0.942/0.932/0.880 against 0.900/0.892/0.844 for the frozen head (seed 0). A second pretrained model (Hypnos) and training on unlabelled nights are running. [Plans](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/PLAN.md) · [LONO scores](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_frozen_lono_s5.json) · [V1 scores](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_frozen_v1_s5.json).
+
+## The shared 201-step threshold grid adds about 0.003 of noise to F1
+
+**Observed 26 December 2026.** For the Approach 43 mix, the grid of 201 quantiles picks thresholds between 0.38 and 0.52 on LONO, while the exact expected-F1 optimum is between 0.39 and 0.42 on every fold: arousals are about 3% of seconds, and each grid step covers 0.5% of them. With exact thresholds LONO goes from 0.82979 to 0.82701 and V1 from 0.80968 to 0.81018. Differences below about 0.005 F1 between two mixes are therefore weak evidence. The frozen OSF gain holds with exact thresholds too (LONO 0.83669, V1 0.81644). The shared grid stays the rule; report the exact version next to it. [Scorer](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/experiments/osf/osf_eval.py).
 
 ## A fine-tuned second pass does not improve event starts and ends
 

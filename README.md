@@ -28,10 +28,11 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [38 Explicit 15 s onset-contrast full-night neural](approaches/38_onset_contrast_neural/README.md) | 0.76347 V1 / 0.80195 LONO (diag 0.76954 / 0.80575; TCN 0.79414) | not submitted | Strong exploratory lead (>0.80 LONO; Kaggle blocked) |
 | [39 5-seed TCN-only onset-contrast & multi-window](approaches/39_tcn_onset_5seed/README.md) | 0.74877 V1 / 0.80002 LONO (both-onset 0.76519 / 0.80225; TCN AP 0.89194) | not submitted | Strong exploratory lead (5-seed TCN +0.0205 LONO, 8/10 nights; Kaggle blocked) |
 | [40 Calibration threshold stabilization & temperature fusion](approaches/40_calib_stabilization/README.md) | 0.78565 V1 / 0.79669 LONO (both_temp_plugin; plateau99 0.80209; AP 0.89590) | **0.79292** | **New public best (+0.03339 over Candidate C)** |
-| [41 More model families, 4 Hz inputs](approaches/41_more_doctors/README.md) | 0.79582 V1 / 0.80163 LONO (AP 0.90673) | queued | Primary misses its LONO gate by 0.00006; not promoted |
-| [42 Fused 4 Hz + 1 Hz models, raw waveforms](approaches/42_fused_and_raw/README.md) | 0.79953 V1 / 0.79998 LONO (AP 0.91115) | queued | Primary fails its gate; best ranking quality so far |
-| [43 Channel dropout, loss-weight correction](approaches/43_channel_dropout/README.md) | **0.80968 V1 / 0.82979 LONO** (AP 0.91740) | queued first | Best local candidate, partly post hoc; preregistered primary failed |
+| [41 More model families, 4 Hz inputs](approaches/41_more_doctors/README.md) | 0.79582 V1 / 0.80163 LONO (AP 0.90673) | 0.80797 | Primary misses its LONO gate by 0.00006; not promoted |
+| [42 Fused 4 Hz + 1 Hz models, raw waveforms](approaches/42_fused_and_raw/README.md) | 0.79953 V1 / 0.79998 LONO (AP 0.91115) | 0.83232 | Primary fails its gate; best ranking quality so far |
+| [43 Channel dropout, loss-weight correction](approaches/43_channel_dropout/README.md) | **0.80968 V1 / 0.82979 LONO** (AP 0.91740) | **0.84543** | Best public score; partly post hoc; preregistered primary failed |
 | [44 Second pass for event starts and ends](approaches/44_boundary_refiner/README.md) | 0.80858 V1 / 0.82938 LONO (AP 0.91935) | dropped | No gain over the Approach 43 mix |
+| [45 Pretrained sleep model OSF-Base](approaches/45_pretrained_osf/README.md) | **0.81976 V1 / 0.83860 LONO** (AP 0.92333, frozen heads) | queued first | In progress; best local candidate |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |
