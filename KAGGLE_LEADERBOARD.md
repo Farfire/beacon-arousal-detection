@@ -4,7 +4,7 @@ Live mirror of **Fabian's (`FARFIRE`) verified submissions** on the [Beacon Bios
 
 - **Current public best:** **`0.84543`** (`A43_plus, prior, prob, plugin`, 2026-12-26)
 - **Last live Kaggle check:** 2026-12-26 01:06 CET (all 5 uploads of the day used; next reset 2026-12-27 01:00 CET)
-- **Public leaderboard (context only, 2026-12-25 10:10 CET):** #1 `0.89843` with 56 entries; teams at `0.857` to `0.862` with only 2 or 3 entries; 25 teams above `0.834`. Public score uses about 36% of the test data.
+- **Public leaderboard (context only, 2026-12-26 10:10 CET):** we are **26th of 60**. #1 `0.89843`, #2 `0.88907`, #3 `0.88437`; the top 10 starts at `0.86766`. The public score covers 2 nights; the final ranking uses 3 others.
 
 ## Ranked Submissions (Best Public F1 First)
 

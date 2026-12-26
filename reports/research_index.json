@@ -2783,7 +2783,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_raw",
@@ -2811,7 +2811,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_context",
@@ -2839,7 +2839,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_blend",
@@ -2867,7 +2867,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "small_gain_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_raw_blend",
@@ -2895,7 +2895,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "mastoid_context_blend",
@@ -2923,7 +2923,7 @@
       "config": "configs/cv.json",
       "sources": "reports/mastoid_pooling/PLAN.md",
       "outcome": "inconsistent_ablation_not_promoted",
-      "next_step": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_step": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "name": "past30_context_centered",
@@ -3837,7 +3837,7 @@
       "results": "reports/fullnight_neural/RESULTS.md",
       "metrics": "reports/fullnight_neural/summary.json",
       "outcome": "Beats matched tree champion under both protocols; gains from fewer false alarms; short events still missed",
-      "kaggle": "Fabian\u2019s screenshot: C neural only 0.75953 (public reference), F 0.73846, D 0.73153, A 0.72714, B 0.71986. Standalone HGB 0.74500.",
+      "kaggle": "Fabian’s screenshot: C neural only 0.75953 (public reference), F 0.73846, D 0.73153, A 0.72714, B 0.71986. Standalone HGB 0.74500.",
       "next_step": "Completed paired TCN input/schedule ablation and short-tree verifier. No candidate clearly improved both protocols; see results. Final-fit test awaits GPU or Colab access.",
       "report": "reports/FINDINGS.md#full-night-neural-ensemble-improves-the-matched-tree-champion-under-v1-and-leave-one-night-out",
       "kaggle_candidate_results": "reports/fullnight_neural/RESULTS.md#public-kaggle-results-for-candidates-b-c-d-and-f",
@@ -6677,6 +6677,42 @@
       "sources": "https://github.com/joncarter1/hypnos",
       "outcome": "gate_failed",
       "next_step": "Fine-tune Hypnos."
+    },
+    {
+      "name": "A45_mix_v1",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "a29eda35116bff906779c7c8549e28889fb99c7c",
+      "protocol_version": "v1",
+      "config": "configs/cv.json",
+      "status": "complete",
+      "result_file": "reports/osf_pretrained/summary_v1_s5.json",
+      "pooled": {
+        "f1": 0.8215394780310539,
+        "average_precision": 0.9146987503827033,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://huggingface.co/yang-ai-lab/OSF-Base",
+      "outcome": "gate_passed",
+      "next_step": "Upload; then Approaches 46 and 48."
+    },
+    {
+      "name": "A45_mix_lono",
+      "branch": "experiment/2026-12-26-osf-pretrained",
+      "commit": "a29eda35116bff906779c7c8549e28889fb99c7c",
+      "protocol_version": "lono_v1",
+      "config": "configs/lono_v1.json",
+      "status": "complete",
+      "result_file": "reports/osf_pretrained/summary_lono_s5.json",
+      "pooled": {
+        "f1": 0.8413524057217165,
+        "average_precision": 0.9265702801645839,
+        "seconds": 281520
+      },
+      "script": "experiments/osf/osf_eval.py",
+      "sources": "https://huggingface.co/yang-ai-lab/OSF-Base",
+      "outcome": "gate_passed",
+      "next_step": "Upload; then Approaches 46 and 48."
     }
   ],
   "active_ideas": [
@@ -6976,7 +7012,7 @@
       "report": "reports/mastoid_pooling/RESULTS.md",
       "submissions": 0,
       "decision": "No promotion; ZERO submissions, no final competition refit/artifact. Best fixed mastoid/CatBoost blend pooled F1 .750189198, +.002901520 over local champion: all three fold gains +.004288922/+.002714791/+.000918812 and8of10 nights improve, but night1 -.004881912/night8 -.002434740. Gain remains small and below prior unpromoted4s blend .754249201 and contrast blend .755843670. Normalized standalone .748467947/context .749262941 each regress on fold2; raw .725401189, rawblend .730115655 and contextblend .738631203 have large fold1 losses. Montage restriction improves the previously weak normalized blend .730632552 to .750189198 but does not establish robust champion improvement. Calibration thirds show substantial cutoff variability and are descriptive, not independent nights. Champions unchanged; no settings/cutoffs tuned after validation.",
-      "next_hypothesis": "Pause further channel-pooling variants. Audit explicit30\u201345Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
+      "next_hypothesis": "Pause further channel-pooling variants. Audit explicit30–45Hz spectral slope validity (signal bandwidth/bins, no-power handling, reference effects and EMG contamination), then preregister a bounded unchangedV1 ablation if compatible. This is proposed, not tested; source/method/license review remains needed as NEXT_HYPOTHESIS.md records. Independent labelled arousal-night provenance remains a priority; no external downloads before compatibility gate. Registry fix57033d7 remains unmerged; avoid main refresh_registry.py."
     },
     {
       "date": "2026-11-23",
@@ -6996,7 +7032,7 @@
       "report": "reports/spectral_slope/RESULTS.md",
       "script": "experiments/spectral_slope_audit.py",
       "submissions": 0,
-      "decision": "Compatibility gate failed in all2560 sampled EEG block/channel pairs: median35\u201345/25\u201330Hz power ratio0.000402702447. Stop30\u201345Hz classifier ablation before fitting; acquisition response unknown. Zero models, no predictive score, no promotion, ZERO submissions.",
+      "decision": "Compatibility gate failed in all2560 sampled EEG block/channel pairs: median35–45/25–30Hz power ratio0.000402702447. Stop30–45Hz classifier ablation before fitting; acquisition response unknown. Zero models, no predictive score, no promotion, ZERO submissions.",
       "next_hypothesis": "Establish original DOD acquisition/resampling/filter response before high-frequency slope modeling. Any lower-band aperiodic method needs primary-method review and a separate preregistration; do not tune interval on these diagnostics. Independent labelled arousal-night provenance unresolved."
     },
     {
@@ -7017,7 +7053,7 @@
       "report": "reports/acquisition_provenance/RESULTS.md",
       "script": "experiments/acquisition_provenance.py",
       "submissions": 0,
-      "decision": "Metadata names match author DOD-O config, six positions differ; correct permutation [0,1,2,3,5,4,6,7,10,11,8,9] recorded for future verification, not applied to models. DOD-O acquisition SomnoHD250Hz distinct from DOD-H Siesta; author0.4\u201318Hz/100Hz benchmark processing does not establish competition NPY transfer function. High-frequency gate stays closed; no fitted models, scores, promotion or upload.",
+      "decision": "Metadata names match author DOD-O config, six positions differ; correct permutation [0,1,2,3,5,4,6,7,10,11,8,9] recorded for future verification, not applied to models. DOD-O acquisition SomnoHD250Hz distinct from DOD-H Siesta; author0.4–18Hz/100Hz benchmark processing does not establish competition NPY transfer function. High-frequency gate stays closed; no fitted models, scores, promotion or upload.",
       "live_verification_attempt": {
         "checked_at": "2026-11-24T09:05:54.510274+01:00",
         "status": "blocked",

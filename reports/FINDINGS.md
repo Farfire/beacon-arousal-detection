@@ -1,14 +1,20 @@
 # Beacon research findings
 
-**Latest review** (2026-12-26 03:39 CET). Approaches 45 and 47: a pretrained sleep model improves the mix; a second one adds little when frozen. The shared threshold grid is coarse.
+**Latest review** (2026-12-26 10:19 CET). Approach 45 passed with 5 seeds; the public score covers 2 nights only and is mostly luck for small differences.
+
+## The public score covers 2 nights: small differences there are luck
+
+**Observed 26 December 2026.** Kaggle's evaluation page says 2 nights are public and 3 other nights decide the final ranking. On our 10 labelled nights, over 2,520 such splits of the best mix, the private score is 0.085 below the public one or worse in 5% of splits and 0.10 above or better in 5% (worst case 0.149 below). Two versions of the same mix with equal local scores swap places between public and private in 61% of splits. A gain spread over all nights (Approach 45 against Approach 43) wins on both parts in every split.
+
+**Caveats.** Nights are weighted by their arousal seconds, which approximates pooled F1 within 0.003. These are the nights used for development, and the 5 test nights may be easier or harder. [Script](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/experiments/public_private_sim.py).
 
 ## A model pretrained on other people's sleep improves the mix, even without fine-tuning it
 
 **Observed 26 December 2026 (exploratory development scores).** OSF-Base (MIT licence, 85 M parameters, five National Sleep Research Resource cohorts, no Dreem data) reads ECG, chin EMG, two EOG, C3 and C4 and gives one output per second. With its weights frozen and only small heads trained (5 seeds), 25% of it in the Approach 43 mix moves V1 F1 from 0.80968 to 0.81976, LONO F1 from 0.82979 to 0.83860, LONO AP from 0.91740 to 0.92333 and CV10 F1 from 0.82661 to 0.83418. LONO: 7 of 10 nights better, worst -0.004. Alone it is weaker than the mix (LONO F1 0.79667), so the gain comes from being different. A 50% share is worse (LONO 0.82549). Separate scoring code gives V1 0.8198 and LONO 0.8387.
 
-**Caveats.** The preregistered primary includes fine-tuned heads, so this is a secondary result. CV10 has one night (6) that loses 0.035. The EOG reference of our data is undocumented.
+**Caveats.** CV10 has one night (6) that loses 0.035. The EOG reference of our data is undocumented.
 
-**Fine-tuned, interim (2 of 5 seeds).** The preregistered mix (frozen and fine-tuned heads, 25%) has V1 0.82096, LONO 0.84121 and LONO AP 0.92644, better on 10 of 10 LONO nights. The fine-tuned model that also reads our own measurements reaches LONO 0.82703 alone, close to the whole 17-model mix.
+**Fine-tuned, 5 seeds: the preregistered rule passes.** The mix with frozen and fine-tuned heads (25%) has V1 F1 0.82154, LONO F1 0.84135 and LONO AP 0.92657, better on 10 of 10 LONO nights (worst +0.001). Exact thresholds: V1 0.81978, LONO 0.83737. The fine-tuned model that also reads our own measurements reaches LONO 0.82774 alone. Without the pretrained weights, the same short training gives LONO 0.254 (1 seed), against 0.811 with them. [LONO scores](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_lono_s5.json) · [Control](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_control_lono_s1.json).
 
 **A second pretrained model adds little when frozen (Approach 47, 5 seeds).** Replacing half of the OSF share by Hypnos heads gives LONO F1 0.83986 (+0.0013) and AP 0.92704 (+0.0037). Its rule fails. Alone, frozen Hypnos (LONO 0.80564) is a little better than frozen OSF (0.79667).
 
