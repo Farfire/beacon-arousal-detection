@@ -21,7 +21,8 @@ def exact(s):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('base', type=Path); p.add_argument('osf', type=Path); p.add_argument('proto')
-    p.add_argument('--seeds', type=int, default=5); p.add_argument('--members', default=','.join(OSF)); p.add_argument('--a47', type=Path, help='Hypnos models: score Approach 47 against the frozen OSF mix'); a = p.parse_args()
+    p.add_argument('--seeds', type=int, default=5); p.add_argument('--members', default=','.join(OSF)); p.add_argument('--a47', type=Path, help='Hypnos models: score Approach 47 against the frozen OSF mix')
+    p.add_argument('--a48', type=Path, help='osf4 models: score Approach 48 against the Approach 45 mix'); a = p.parse_args()
     mem = [m for m in a.members.split(',') if m]
     mixes = {'reference': dict(D.PLUS43)}
     share = lambda ms, q: {**{m: w * (1 - q) for m, w in D.PLUS43.items()}, **{m: q / len(ms) for m in ms}}
@@ -33,7 +34,10 @@ def main():
         o, h = OSF[:2], ['hyp_frozen_tcn', 'hyp_frozen_fuse']; mem = o + h
         mixes = {'reference': share(o, .25), 'A43_plus': dict(D.PLUS43), 'A47_mix': share(o + h, .25), 'A47_half': share(o + h, .5), 'plus_hyp': share(h, .25),
                  'hyp_only': {m: .5 for m in h}, 'osf_only': {m: .5 for m in o}, 'pretrained_only': {m: .25 for m in o + h}}
-    where = lambda m: a.a47 if m.startswith('hyp') else a.osf
+    if a.a48:
+        n = 'osf4_ft_fuse'; mem = OSF + [n]
+        mixes = {'reference': share(OSF, .25), 'A48_mix': {**share(OSF, .25), **{m: .125 / 4 for m in OSF}, n: .125}, 'only_osf_ft_fuse': {'osf_ft_fuse': 1.}, f'only_{n}': {n: 1.}}
+    where = lambda m: a.a47 if m.startswith('hyp') else a.a48 if m.startswith('osf4') else a.osf
     Y, st = {r: A.load_y(r) for r in A.NIGHTS}, {r: A.load_stages(r) for r in A.NIGHTS}
     folds = {} if a.proto == 'cv10' else {f['validation'][0]: f for f in A.load_protocol(a.proto)[0]['folds']}
     oof = {m: {r: D.seed_mean(where(m) / f'cv10_fold{r}', m, a.seeds, [r])[r] for r in A.NIGHTS} for m in mem} if a.proto == 'cv10' else None
@@ -62,7 +66,7 @@ def main():
                       nights_better=int((d > 1e-12).sum()), worst=float(d.min()), per_night=n, thresholds=TH[k])
         print(f"{a.proto} {k:30s} F1 {out[k]['f1']:.5f} AP {out[k]['ap']:.5f} P {out[k]['precision']:.4f} R {out[k]['recall']:.4f} | better {out[k]['nights_better']} worst {d.min():+.4f}")
     if mem:
-        (A.ROOT / ('reports/osf_pretrained/summary_' + ('a47_' if a.a47 else '') + f'{a.proto}_s{a.seeds}.json')).write_text(json.dumps(out, indent=1))
+        (A.ROOT / ('reports/osf_pretrained/summary_' + ('a47_' if a.a47 else 'a48_' if a.a48 else '') + f'{a.proto}_s{a.seeds}.json')).write_text(json.dumps(out, indent=1))
 
 
 if __name__ == '__main__':
