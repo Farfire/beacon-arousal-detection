@@ -62,7 +62,7 @@ def main():
                       nights_better=int((d > 1e-12).sum()), worst=float(d.min()), per_night=n, thresholds=TH[k])
         print(f"{a.proto} {k:30s} F1 {out[k]['f1']:.5f} AP {out[k]['ap']:.5f} P {out[k]['precision']:.4f} R {out[k]['recall']:.4f} | better {out[k]['nights_better']} worst {d.min():+.4f}")
     if mem:
-        (A.ROOT / f'reports/osf_pretrained/summary_{'a47_' if a.a47 else ''}{a.proto}_s{a.seeds}.json').write_text(json.dumps(out, indent=1))
+        (A.ROOT / ('reports/osf_pretrained/summary_' + ('a47_' if a.a47 else '') + f'{a.proto}_s{a.seeds}.json')).write_text(json.dumps(out, indent=1))
 
 
 if __name__ == '__main__':
