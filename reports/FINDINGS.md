@@ -1,6 +1,6 @@
 # Beacon research findings
 
-**Latest review** (2026-12-26 12:15 CET). Memory fix of Approach 48, requeued as job 14386: no new finding.
+**Latest review** (2026-12-26 14:37 CET). Approach 48 scored: [more channels do not improve the mix](#a-model-pretrained-on-other-peoples-sleep-improves-the-mix-even-without-fine-tuning-it).
 
 ## Half of the wrong seconds are at event edges, and decoding the mix differently is exhausted
 
@@ -29,6 +29,8 @@
 **Fine-tuned, 5 seeds: the preregistered rule passes.** The mix with frozen and fine-tuned heads (25%) has V1 F1 0.82154, LONO F1 0.84135 and LONO AP 0.92657, better on 10 of 10 LONO nights (worst +0.001). Exact thresholds: V1 0.81978, LONO 0.83737. The fine-tuned model that also reads our own measurements reaches LONO 0.82774 alone. Without the pretrained weights, the same short training gives LONO 0.254 (1 seed), against 0.811 with them. [LONO scores](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_lono_s5.json) · [Control](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_control_lono_s1.json).
 
 **A second pretrained model adds little when frozen (Approach 47, 5 seeds).** Replacing half of the OSF share by Hypnos heads gives LONO F1 0.83986 (+0.0013) and AP 0.92704 (+0.0037). Its rule fails. Alone, frozen Hypnos (LONO 0.80564) is a little better than frozen OSF (0.79667).
+
+**More channels in the same pretrained model do not improve the mix (Approach 48, 5 seeds).** Giving F3, O1 and O2 to OSF-Base in a second pass and half of the OSF share to that model gives LONO F1 0.84148 (+0.0001), V1 F1 0.82092 (-0.0006) and LONO AP 0.92745 (+0.0009). Its rule fails. Alone, the fine-tuned model gains 0.006 F1 on LONO (0.83414) but loses 0.004 on V1 (0.80385), so the gain is not consistent. [V1 scores](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_a48_v1_s5.json) · [LONO scores](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_a48_lono_s5.json).
 
 **Next hypothesis, untested.** Fine-tuning brings more than adding another frozen model, so fine-tune Hypnos or SleepLM before adding more frozen ones. [Plans](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/PLAN.md) · [LONO scores, 2 seeds](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_lono_s2.json) · [LONO scores, frozen](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_frozen_lono_s5.json) · [Hypnos LONO scores](https://github.com/Farfire/beacon-arousal-detection/blob/experiment/2026-12-26-osf-pretrained/reports/osf_pretrained/summary_a47_lono_s5.json).
 

@@ -35,7 +35,7 @@ Evaluation rules: whole nights are never split, fitting uses fit nights only, cu
 | [45 Pretrained sleep model OSF-Base](approaches/45_pretrained_osf/README.md) | **0.82154 V1 / 0.84135 LONO** (AP 0.92657) | queued first | Kept; best local mix |
 | [46 Learn from the unlabelled nights](approaches/46_unlabelled_nights/README.md) | no score yet | not submitted | In progress |
 | [47 Pretrained sleep model Hypnos](approaches/47_pretrained_hypnos/README.md) | 0.82125 V1 / 0.83986 LONO (AP 0.92704) | not submitted | Gate failed, small ranking gain |
-| [48 Pretrained model on more channels](approaches/48_osf_more_channels/README.md) | no score yet | not submitted | In progress |
+| [48 Pretrained model on more channels](approaches/48_osf_more_channels/README.md) | 0.82092 V1 / 0.84148 LONO (AP 0.92745) | not submitted | Gate failed, no gain over Approach 45 |
 | [15 Spectral contrasts blend](approaches/15_spectral_contrasts/README.md) | 0.7558 | not submitted | dropped, inconsistent |
 | [10 HGB + CatBoost ensemble](approaches/10_normalized_catboost_ensemble/README.md) | 0.7473 | 0.65459 | dropped |
 | [05 Multiscale HGB](approaches/05_multiscale_hgb/README.md) | 0.7433 | 0.74500 | standalone tree backup |
